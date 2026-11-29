@@ -179,7 +179,7 @@ export default class SpareRoom extends Scene {
     const inTunnel = t >= CUE.turnBack && t < CUE.underBedPov;
     rp('wall_b').visible = !inTunnel; this.tunnel.visible = inTunnel;
     // something passes across the light at the far end of the coats
-    const blk = t > 25.3 && t < 25.62 ? 0.04 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
+    const blk = (t > 25.3 && t < 25.62) || (t > 23.1 && t < 23.42) ? 0.04 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
     // ...and comes down the corridor at you: the coats swing as it passes, far to near
     { const u = sstep(24.2, 24.45, t) * (1 - sstep(26.3, 26.55, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
       const g = sstep(25.25, 25.5, t);   // it feels along the beam, then snatches at the lens
@@ -187,7 +187,7 @@ export default class SpareRoom extends Scene {
       H.position.set(lerp(lerp(0.8, 0.04, u), cp.x + 0.03, g), lerp(0.72 - 0.04 * Math.sin(t * 7), cp.y - 0.04, g), lerp(Math.max(4.5 + 0.9 * sstep(24.4, 25.9, t), cp.z + 0.7), cp.z + 0.45, g));   // keeps ahead of you down the corridor, then snatches H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
       if (g > 0) { const qa = H.quaternion.clone(); H.lookAt(new THREE.Vector3(...camAt(t).pos)); H.rotateY(Math.PI / 2); H.rotateZ(-0.35); H.quaternion.slerpQuaternions(qa, H.quaternion.clone(), 0.5 * g); }   // turns its fingers on you
       this.tfing.forEach((b, k) => { const c = lerp(lerp(0.3 + 0.25 * Math.sin(t * 9 + k * 1.3), 0.05, g), 1.25 + 0.08 * k, g2); b.rotation.y = (k - 1.5) * 0.22 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
-    for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; c.rotation.x = 0.5 * sw; c.rotation.z = sw; }
+    for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; const d1 = t - (23.2 + (10.5 - c.position.z) / 9), sw1 = inTunnel && d1 > 0 && c.position.z > 5.5 ? 0.3 * Math.sin(d1 * 10) * Math.exp(-d1 * 2.5) : 0; c.rotation.x = 0.5 * (sw + sw1); c.rotation.z = sw + sw1; }
     this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.ceiling ? 1.5 * (1 - 0.6 * sstep(CUE.lookUp, CUE.ceiling, t)) : 0;
     // the door knob turns by itself (someone on the other side), then stops
     const rk = t > CUE.reach && t < CUE.creak ? Math.sin((t - CUE.reach) * 26) * 0.35 * Math.exp(-(t - CUE.reach) * 1.5) : 0;

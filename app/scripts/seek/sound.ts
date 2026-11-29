@@ -139,6 +139,7 @@ clink(CUE.gap, -18, 0.2); clink(CUE.gap + 0.05, -21, -0.2); clink(CUE.gap + 0.13
 // under the bed: it opens the wardrobe you were in
 rustle(CUE.underBedPov, 0.5, -24, 0);
 // something passes the light at the end of the coats
+{ const r = R(); out(thud(r, 90, 70, 0.1, 0.5), 23.12, -31, 0.1, 0.8); } clink(23.26, -30, 0.15); clink(23.33, -32, -0.1);   // far down the coats, something passes the light
 { const r = R(); out(thud(r, 110, 80, 0.12, 0.5), 25.3, -26, 0, 0.5); creak(25.32, 0.35, 30, 26, -25, 0, 0.5); for (let k = 0; k < 6; k++) rustle(25.45 + 0.14 * k, 0.45, -34 + 1.5 * k, k % 2 ? 0.35 : -0.35); }
 tick(CUE.doorsOpen - 0.05, -18, 0.3); creak(CUE.doorsOpen, 1.4, 42, 30, -13, 0.3, 0.35);
 [0.6, 1.2].forEach((d, k) => step(CUE.doorsOpen + d, -9 - k, 0.25, k === 1));
