@@ -254,11 +254,11 @@ for (const [b, ms, k] of [[room, 0.011, 0.45], [body, 0.017, 0.3]] as [Bus, numb
 }
 // silence first: everything drops to near silence for half a second before each scare, then it hits
 for (let i = 0; i < LEN; i++) {
-  const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.9, a - 0.8, t) * (1 - ramp(a, a + 0.02, t)), v = 1 - 0.94 * Math.max(w(CUE.eyeOpen), w(CUE.lunge));   // not dead air: the wardrobe's own hush stays
+  const t = story((i / SR) % L), w = (a: number, d = 0.9) => ramp(a - d, a - d + 0.1, t) * (1 - ramp(a, a + 0.02, t)), v = 1 - 0.94 * Math.max(w(CUE.eyeOpen), w(CUE.lunge, 0.45));   // not dead air: the wardrobe's own hush stays
   room.l[i]! *= v; room.r[i]! *= v; body.l[i]! *= v; body.r[i]! *= v;
 }
 // ...but the held breath is not a dropout: low wardrobe air (~-50 dBFS) under each gap
-{ const r = R(), nz = new Noise(r, 'pink'), f = new SVF(); for (let i = 0; i < LEN; i++) { const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.9, a - 0.8, t) * (1 - ramp(a, a + 0.02, t)), a = 0.0015 * Math.max(w(CUE.eyeOpen), w(CUE.lunge)), y = f.process(nz.next(), 420, 0.6, 'lp') * a; body.l[i] += y; body.r[i] += y * 0.9; } }
+{ const r = R(), nz = new Noise(r, 'pink'), f = new SVF(); for (let i = 0; i < LEN; i++) { const t = story((i / SR) % L), w = (a: number, d = 0.9) => ramp(a - d, a - d + 0.1, t) * (1 - ramp(a, a + 0.02, t)), a = 0.0015 * Math.max(w(CUE.eyeOpen), w(CUE.lunge, 0.45)), y = f.process(nz.next(), 420, 0.6, 'lp') * a; body.l[i] += y; body.r[i] += y * 0.9; } }
 // heard through the doors until you come out under the bed (darker still from behind the coats)
 {
   const fl = [new SVF(), new SVF()], fc = (t: number) => {
