@@ -74,7 +74,7 @@ export default class SpareRoom extends Scene {
     this.eyeLight = new THREE.PointLight(0xffc898, 0, 1.4, 2); w.add(this.eyeLight);
     // the one lost torch still on in the wardrobe: once the doors open it rims whatever stands there
     this.rim = new THREE.PointLight(0xffb070, 0, 3.5, 2); this.rim.position.set(-0.12, 0.35, 1.75); w.add(this.rim);
-    this.doorKey = new THREE.PointLight(0xffa060, 0, 3, 2); this.doorKey.position.set(1.6, 0.35, -1.45); w.add(this.doorKey);
+    this.doorKey = new THREE.PointLight(0xffa060, 0, 3, 2); this.doorKey.position.set(1.9, 0.25, -1.3); w.add(this.doorKey);
     // the one lost torch that still works: you pick it up and carry it into the back of the wardrobe
     this.beam = new THREE.SpotLight(0xffc890, 0, 7, 0.7, 0.8, 2); this.beam.castShadow = true; this.beam.shadow.mapSize.set(2048, 2048); this.beam.shadow.bias = -0.0005; this.beam.shadow.radius = 4; this.beam.shadow.camera.near = 0.35; w.add(this.beam, this.beam.target);
     w.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
@@ -190,7 +190,7 @@ export default class SpareRoom extends Scene {
       if (g > 0) { const qa = H.quaternion.clone(); H.lookAt(new THREE.Vector3(...camAt(t).pos)); H.rotateY(Math.PI / 2); H.rotateZ(-0.35); H.quaternion.slerpQuaternions(qa, H.quaternion.clone(), 0.78 * g); }   // turns its fingers on you
       this.tfing.forEach((b, k) => { const c = lerp(lerp(0.3 + 0.25 * Math.sin(t * 9 + k * 1.3), 0.05, g), 1.25 + 0.08 * k, g2); b.rotation.y = (k - 1.5) * 0.22 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
     for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; const d1 = t - (23.2 + (10.5 - c.position.z) / 9), sw1 = inTunnel && d1 > 0 && c.position.z > 5.5 ? 0.3 * Math.sin(d1 * 10) * Math.exp(-d1 * 2.5) : 0; c.rotation.x = 0.5 * (sw + sw1); c.rotation.z = sw + sw1; }
-    this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.ceiling ? 1.5 * (1 - 0.6 * sstep(CUE.lookUp, CUE.ceiling, t)) : 0;
+    this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.ceiling ? 0.6 * (1 - 0.6 * sstep(CUE.lookUp, CUE.ceiling, t)) : 0;
     // the door knob turns by itself (someone on the other side), then stops
     const rk = t > CUE.reach && t < CUE.creak ? Math.sin((t - CUE.reach) * 26) * 0.35 * Math.exp(-(t - CUE.reach) * 1.5) : 0;
     rp('knob').rotation.x = rk;

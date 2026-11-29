@@ -288,8 +288,11 @@ const L0 = lufs(l, r); let pk = 0; for (let i = 0; i < NL; i++) pk = Math.max(pk
 for (let i = 0; i < NL; i++) { l[i]! *= gain; r[i]! *= gain; }
 limit(l, r, -1.8);
 const iHit = Math.floor(film(CUE.black) * SR) - Math.floor(0.03 * SR), capPre = (c: number) => { const a = l.slice(0, iHit), b = r.slice(0, iHit); limit(a, b, c); for (let i = 0; i < iHit; i++) { l[i] = a[i]!; r[i] = b[i]!; } };
-for (let pass = 0; pass < 4; pass++) { const g2 = db(Math.max(0, Math.min(8, -19.0 - lufs(l, r)))); for (let i = 0; i < NL; i++) { l[i]! *= g2; r[i]! *= g2; } limit(l, r, -2.0); capPre(-9.0); }
-{ const g3 = db(-2); for (let i = 0; i < iHit; i++) { l[i]! *= g3; r[i]! *= g3; } }   // gentle: the hit owns the top 6 dB, the rest keeps its quiet   // the hit owns the top 3 dB; sample ceiling -2 keeps true peak under -1   // up to Shorts level; only the hit meets the limiter
+for (let pass = 0; pass < 4; pass++) { const g2 = db(Math.max(0, Math.min(8, -17.5 - lufs(l, r)))); for (let i = 0; i < NL; i++) { l[i]! *= g2; r[i]! *= g2; } limit(l, r, -2.0); capPre(-9.0); }
+{ const g3 = db(-2); for (let i = 0; i < iHit; i++) { l[i]! *= g3; r[i]! *= g3; } }
+{ const i0 = Math.floor(film(37.3) * SR), g4 = db(-5); for (let i = i0; i < NL; i++) { const k = g4 * Math.min(1, (i - i0) / (0.3 * SR)); l[i]! *= k; r[i]! *= k; } }   // the loop re-enters at the opening's level, not as a second bang
+{ const rr = R(), f = new SVF(), n = Math.floor(0.09 * SR), i0 = Math.floor(0.015 * SR); for (let i = 0; i < n; i++) { const x = i / SR, y = 1.6 * f.process(rr() * 2 - 1, 2300, 1.4, 'bp') * Math.min(1, x / 0.0008) * Math.exp(-x / 0.022); l[i0 + i]! += y; r[i0 + i]! += 0.9 * y; } }   // the lid snapping open on the hook: a click a phone can play
+limit(l, r, -2.0);   // gentle: the hit owns the top 6 dB, the rest keeps its quiet   // the hit owns the top 3 dB; sample ceiling -2 keeps true peak under -1   // up to Shorts level; only the hit meets the limiter
 const dir = join(import.meta.dir, '../../public/audio'); mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, 'seek_mix.wav'), encodeWav({ l: Float64Array.from(l), r: Float64Array.from(r) }));
 console.log(`[seek sound] ${L} s, ${L0.toFixed(1)} LUFS → ${target}; after limiter ${lufs(l, r).toFixed(1)} LUFS → ${join(dir, 'seek_mix.wav')}`);
