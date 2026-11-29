@@ -20,8 +20,8 @@ float ef(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a 
   // sclera: yellowed, bloodshot toward the lids, veins as ridged noise that thicken outward
   vec3 col = mix(vec3(0.78, 0.72, 0.56), vec3(0.62, 0.5, 0.36), ef(q * 3.0));
   float v1 = 1.0 - abs(ef(q * 4.5 + 3.0) * 2.0 - 1.0), v2 = 1.0 - abs(ef(q * 9.0 + 11.0) * 2.0 - 1.0);
-  float vein = (pow(v1, 14.0) + 0.6 * pow(v2, 18.0)) * smoothstep(0.25, 0.75, r);
-  col = mix(col, vec3(0.5, 0.05, 0.03), clamp(vein * 1.4 + 0.35 * smoothstep(0.55, 0.95, r), 0.0, 0.9));
+  float vein = (pow(v1, 18.0) + 0.6 * pow(v2, 22.0)) * smoothstep(0.5, 0.9, r);
+  col = mix(col, vec3(0.5, 0.05, 0.03), clamp(vein * 0.8 + 0.3 * smoothstep(0.6, 0.95, r), 0.0, 0.85));
   // iris: radial fibres + crypts, a lighter collarette ring, dark limbus
   float ir = 0.42, ri = r / ir;
   float fib = ef(vec2(a * 9.0, ri * 2.0)) * 0.6 + ef(vec2(a * 31.0, ri * 6.0)) * 0.4;

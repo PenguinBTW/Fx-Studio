@@ -27,7 +27,7 @@ const me = (s: Float32Array, t: number, g: number, pan = 0, send = 0.15) => { no
 function scratch(t: number, dur: number, g: number, bright = 1, pan = 0.22) {
   // granular stick-slip: hundreds of 2-8 ms grains of fixed-band noise (no pitch, no sweep), paper tear and plaster crumble under it
   dur *= rate(t);
-  const r = R(), nz = new Noise(r, 'white'), a = new SVF(), b = new SVF(), c = new SVF(), d = new SVF();
+  const r = R(), nz = new Noise(r, 'white'), a = new SVF(), b = new SVF(), c = new SVF(), d = new SVF(), e2 = new SVF(); let ph = 0, wd = r();
   const n = Math.floor(dur * 320), gt = Array.from({ length: n }, () => r() * dur).sort((x, y) => x - y), gl = gt.map(() => 0.002 + 0.006 * r()), ga = gt.map(() => 0.3 + 0.7 * r() ** 2);
   let gi = 0;
   out(gen(dur + 0.1, (x) => {
@@ -35,7 +35,10 @@ function scratch(t: number, dur: number, g: number, bright = 1, pan = 0.22) {
     let e = 0; for (let k = gi; k < n && gt[k]! <= x; k++) { const y = (x - gt[k]!) / gl[k]!; if (y < 1) e += ga[k]! * Math.sin(Math.PI * y); }
     const w = nz.next(), env = x < dur ? Math.min(1, x / 0.01) * (1 - 0.2 * x / dur) : Math.exp(-(x - dur) / 0.012);
     const hi = a.process(w, 2600, 1.4, 'bp') + 0.7 * bright * b.process(w, 4200, 1.8, 'bp'), paper = d.process(w, 1150, 0.9, 'bp'), crumble = c.process(r() < 0.004 ? 6 * (r() - 0.5) : 0, 700, 3, 'bp');
-    return (hi * Math.min(1.5, e) + 0.4 * paper * Math.min(1, e) + 0.5 * crumble) * env;
+    // the nail itself: a narrow stick-slip squeal whose pitch wanders with the stroke
+    wd = Math.max(0, Math.min(1, wd + (r() - 0.5) * 0.01)); ph += (480 + 420 * wd) / SR; let imp = 0; if (ph >= 1) { ph -= 1; if (r() > 0.15) imp = (0.5 + 0.5 * r()) * (r() < 0.5 ? 1 : -1); }
+    const sq = e2.process(imp, 1800 + 1400 * wd, 18, 'bp');
+    return (0.5 * hi * Math.min(1.5, e) + 0.4 * paper * Math.min(1, e) + 0.5 * crumble + 0.9 * sq * Math.min(1, 0.3 + e)) * env;
   }), t, g, pan, 0.22);
   out(thud(r, 260, 150, 0.012, 0.6), t - 0.006, g - 9, pan, 0.2);   // the fingertip landing on the wall
 }
@@ -82,9 +85,9 @@ function rustle(t: number, dur: number, g: number, pan = 0) {
   let tg = r(); const f2 = new SVF();
   me(gen(dur, (x) => { if (r() < 0.0004) tg = r(); a += (tg - a) * 0.0006; const env = Math.sin(Math.PI * x / dur) * (0.25 + 1.2 * a); return f.process(f2.process(nz.next(), 2800, 0.6, 'lp'), 700 + 500 * a, 0.45, 'bp') * env; }), t + 0.12 * (r() - 0.5), g, pan, 0.1);
 }
-const clink = (t: number, g: number, pan = 0) => { const r = R(); me(struck(2350 + 400 * r(), [[1, 1, 0.25], [2.76, 0.5, 0.12], [5.4, 0.3, 0.06], [7.9, 0.15, 0.03]], 0.6, r, 0.3), t, g, pan, 0.25); };
+const clink = (t: number, g: number, pan = 0) => { const r = R(); me(struck(1700 + 300 * r(), [[1, 1, 0.25], [2.76, 0.5, 0.12], [5.4, 0.3, 0.06]], 0.6, r, 0.3), t, g - 10, pan, 0.25); };
 const tick = (t: number, g: number, pan = 0) => { const r = R(); out(struck(1700 + 500 * r(), [[1, 1, 0.012], [2.3, 0.5, 0.008]], 0.05, r, 0.8), t, g, pan, 0.2); };
-function heart(t: number, g: number) { const r = R(), j = 0.04 * (r() - 0.5); for (const [d, k] of [[0, 0], [0.16 + 0.02 * r(), -5]] as const) { me(thud(r, 70, 66, 0.07, 0), t + j + d, g + k, 0, 0); me(thud(r, 420, 400, 0.02, 0.05), t + j + d, g + k - 9, 0, 0); } }   // the 150 Hz knock is what a phone speaker can play
+function heart(t: number, g: number) { const r = R(), j = 0.04 * (r() - 0.5); for (const [d, k] of [[0, 0], [0.16 + 0.02 * r(), -5]] as const) { me(thud(r, 70, 66, 0.07, 0), t + j + d, g + k, 0, 0); me(thud(r, 420, 400, 0.02, 0.05), t + j + d, g + k - 9, 0, 0); me(thud(r, 170, 160, 0.03, 0.05), t + j + d, g + k - 4, 0, 0); } }   // the 150 Hz knock is what a phone speaker can play
 const whoosh = (t: number, dur: number, g: number, pan = 0) => { const r = R(); out(fnoise(r, dur, (x) => 250 + 1800 * (x / dur) ** 2, 0.9, 'bp', (x) => (x / dur) ** 2.2 * Math.min(1, (dur - x) / 0.04), 'pink'), t, g, pan, 0.2); };
 
 // ---------------------------------------------------------------- the count (scratches) and the Seeker
@@ -119,7 +122,7 @@ creak(CUE.close, 0.35, 380, 300, -21, 0, 0.15, true);
 for (let k = 0; k < 5; k++) { const r = R(); me(struck(1300 + 900 * r(), [[1, 1, 0.02], [2.9, 0.4, 0.01]], 0.06, r, 0.6), CUE.torches + 0.04 * k + 0.03 * r(), -24 - 2 * k, -0.1, 0.2); }
 rustle(CUE.turnBack - 0.1, 0.7, -24, 0);
 // you take the one that still works: a stiff plastic switch, and later the same switch off
-const click = (t: number, g: number) => { const r = R(); me(struck(2300 + 300 * r(), [[1, 1, 0.012], [2.7, 0.5, 0.006]], 0.04, r, 0.9), t, g, 0.12, 0.1); me(thud(r, 400, 200, 0.01, 0.6), t + 0.004, g - 6, 0.12, 0.1); };
+const click = (t: number, g: number) => { const r = R(); me(struck(1400 + 200 * r(), [[1, 1, 0.012], [2.7, 0.5, 0.006]], 0.04, r, 0.9), t, g - 10, 0.12, 0.1); me(thud(r, 400, 200, 0.01, 0.6), t + 0.004, g - 6, 0.12, 0.1); };
 click(CUE.torches + 0.3, -16); click(CUE.underBedPov - 0.15, -19);
 [0.5, 0.36, 0.2].forEach((d, k) => click(CUE.gap - d, -22 - 2 * k));   // shaking it when it sputters
 // the back of the wardrobe gives: a long panel groan and colder air from somewhere big
@@ -132,7 +135,7 @@ clink(CUE.gap, -12, 0.2); clink(CUE.gap + 0.05, -15, -0.2); clink(CUE.gap + 0.13
 // under the bed: it opens the wardrobe you were in
 rustle(CUE.underBedPov, 0.5, -24, 0);
 // something passes the light at the end of the coats
-{ const r = R(); out(thud(r, 110, 80, 0.12, 0.5), 25.3, -21, 0, 0.5); creak(25.32, 0.35, 30, 26, -25, 0, 0.5); }
+{ const r = R(); out(thud(r, 110, 80, 0.12, 0.5), 25.3, -21, 0, 0.5); creak(25.32, 0.35, 30, 26, -25, 0, 0.5); for (let k = 0; k < 6; k++) rustle(25.45 + 0.14 * k, 0.45, -31 + 2.5 * k, k % 2 ? 0.35 : -0.35); }
 tick(CUE.doorsOpen - 0.05, -18, 0.3); creak(CUE.doorsOpen, 1.4, 42, 30, -13, 0.3, 0.35);
 [0.6, 1.2].forEach((d, k) => step(CUE.doorsOpen + d, -9 - k, 0.25, k === 1));
 pop(CUE.doorsOpen + 1.55, -17, 0.3); sniff(CUE.doorsOpen + 1.75, -17, 0.3); sniff(CUE.doorsOpen + 1.95, -18, 0.3);
@@ -155,14 +158,14 @@ rasp(CUE.ceiling + 0.1, 0.45, 26, 30, -24, 0, 0.1);
 // impact (post: not hit by the blackout), then nothing but your ears ringing as the world comes back mid-count
 {
   const r = R(), add = (s: Float32Array, t: number, g: number) => { norm(s); post.put(s, film(t), db(g), 0); };
-  add(thud(r, 95, 32, 0.22, 0.9), CUE.black, -2); add(fnoise(r, 0.22, (x) => 3000 - 2500 * x / 0.22, 0.8, 'bp', expEnv(0.001, 0.05)), CUE.black, -6);
+  add(thud(r, 95, 32, 0.22, 0.9), CUE.black, -2); add(thud(r, 150, 80, 0.35, 0.4), CUE.black, -12); add(fnoise(r, 1.4, () => 300, 0.4, 'bp', (x) => Math.min(1, x / 0.01) * Math.exp(-x / 0.45)), CUE.black + 0.01, -24); add(fnoise(r, 0.22, (x) => 3000 - 2500 * x / 0.22, 0.8, 'bp', expEnv(0.001, 0.05)), CUE.black, -6);
 }
 
 // ---------------------------------------------------------------- you: breath and heart
 {
   const B: [number, number, boolean, number, number][] = [];   // [t, dur, inhale, gain, shake]
   const shallow = (a: number, b: number, g: number, per = 1.15) => { for (let t = a; t < b - 0.6; t += per) { B.push([t, 0.38, true, g, 0]); B.push([t + 0.44, 0.5, false, g - 2, 0]); } };
-  shallow(CUE.loop + 0.6, L + 0.9, -27); shallow(0.9, CUE.listen - 0.2, -27);      // circular: the loop's breaths run into the opening
+  shallow(CUE.loop + 0.6, 40.5 + 0.9, -23); shallow(0.9, CUE.listen - 0.2, -27);      // circular: the loop's breaths run into the opening
   B.push([CUE.silence - 0.05, 0.3, true, -24, 0]);                                     // the catch, then held
   B.push([CUE.fold + 0.05, 0.9, false, -30, 0.5]);                                     // let out under the bed noise
   B.push([CUE.rise - 0.4, 0.3, true, -26, 0]);
@@ -188,8 +191,8 @@ rasp(CUE.ceiling + 0.1, 0.45, 26, 30, -24, 0, 0.1);
     const [s0, , m] = LULLABY[k % LULLABY.length]!, next = LULLABY[(k + 1) % LULLABY.length]!;
     const len = ((next[0] - s0 + 48) % 48 || 48) * 0.34 * Math.pow(1.22, slow);
     const ft = (start + tl) % L, r = R();
-    out(struck(mtof(m + 12) * (1 - 0.006 * slow), MUSICBOX, 2.2, r, 0.12), ft, -23 - 1.5 * slow, -0.45, 0.9);
-    if (s0 % 6 === 0) out(struck(mtof(m) * (1 - 0.006 * slow), MUSICBOX, 2.2, r, 0.08), ft, -28 - 1.5 * slow, -0.45, 0.9);
+    out(struck(mtof(m + 12) * (1 - 0.006 * slow), MUSICBOX, 0.7, r, 0.12), ft, -23 - 1.5 * slow, -0.45, 0.9); tick(ft - 0.004, -40, -0.45);
+    if (s0 % 6 === 0) out(struck(mtof(m) * (1 - 0.006 * slow), MUSICBOX, 0.7, r, 0.08), ft, -28 - 1.5 * slow, -0.45, 0.9);
     tl += len; k++; if (tl > slowAt) slow++;
   }
 }
@@ -238,6 +241,8 @@ for (let i = 0; i < LEN; i++) {
   };
   for (let i = 0; i < LEN; i++) { const c = fc(story((i / SR) % L)); room.l[i] = fl[0]!.process(room.l[i]!, c, 0.7, 'lp'); room.r[i] = fl[1]!.process(room.r[i]!, c, 0.7, 'lp'); }
 }
+// everything but the impact sits 3 dB under it, so the hit stands above it
+for (let i = 0; i < LEN; i++) { room.l[i]! *= 0.7; room.r[i]! *= 0.7; body.l[i]! *= 0.7; body.r[i]! *= 0.7; }
 const mix = new Bus(LEN); mixInto(mix, room.l, room.r); mixInto(mix, body.l, body.r);
 // the vacuum before the hit, then dead silence until the world comes back at the loop
 for (let i = 0; i < LEN; i++) {
@@ -250,9 +255,10 @@ for (let i = NL; i < LEN; i++) { mix.l[i - NL] += mix.l[i]!; mix.r[i - NL] += mi
 const l = mix.l.slice(0, NL), r = mix.r.slice(0, NL);
 { const h = [new SVF(), new SVF()]; for (let i = 0; i < NL; i++) { l[i] = h[0]!.process(l[i]!, 40, 0.7, 'hp'); r[i] = h[1]!.process(r[i]!, 40, 0.7, 'hp'); } }
 { const s = [new SVF(), new SVF()]; for (let i = 0; i < NL; i++) { l[i] -= 0.4 * s[0]!.process(l[i]!, 110, 0.6, 'lp'); r[i] -= 0.4 * s[1]!.process(r[i]!, 110, 0.6, 'lp'); } }   // ~-4.4 dB low shelf: phones can't play it, it only eats headroom
-const L0 = lufs(l, r), target = -15, gain = db(target - L0);
+const L0 = lufs(l, r), target = -16, gain = db(target - L0);
 for (let i = 0; i < NL; i++) { l[i]! *= gain; r[i]! *= gain; }
 limit(l, r, -2.0);
+{ const g2 = db(target - lufs(l, r)); for (let i = 0; i < NL; i++) { l[i]! *= g2; r[i]! *= g2; } limit(l, r, -2.0); }   // second pass: transient-heavy foley loses ~3 LU to the first
 const dir = join(import.meta.dir, '../../public/audio'); mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, 'seek_mix.wav'), encodeWav({ l: Float64Array.from(l), r: Float64Array.from(r) }));
 console.log(`[seek sound] ${L} s, ${L0.toFixed(1)} LUFS → ${target}; after limiter ${lufs(l, r).toFixed(1)} LUFS → ${join(dir, 'seek_mix.wav')}`);

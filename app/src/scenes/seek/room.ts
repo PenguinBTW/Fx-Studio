@@ -25,7 +25,7 @@ export default class SpareRoom extends Scene {
   private moon!: THREE.SpotLight; private night!: THREE.PointLight; private nightMat!: THREE.MeshStandardMaterial;
   private crack!: THREE.SpotLight; private crackMat!: THREE.MeshStandardMaterial;
   private tunnel = new THREE.Group(); private torches: THREE.Group[] = []; private lostLens!: THREE.MeshStandardMaterial;
-  private eyeLight!: THREE.PointLight; private slitMat!: THREE.MeshStandardMaterial; private slitLight!: THREE.PointLight;
+  private eyeLight!: THREE.PointLight; private rim!: THREE.PointLight; private doorKey!: THREE.PointLight; private tcoats: THREE.Object3D[] = []; private slitMat!: THREE.MeshStandardMaterial; private slitLight!: THREE.PointLight;
 
   constructor(ctx: SceneCtx) {
     super(ctx);
@@ -71,6 +71,9 @@ export default class SpareRoom extends Scene {
     // the Seeker
     await this.seeker.load(); this.holder.add(this.seeker.root); w.add(this.holder); this.holder.scale.setScalar(0.92); prepareAct(this.seeker, this.holder);
     this.eyeLight = new THREE.PointLight(0xffc898, 0, 1.4, 2); w.add(this.eyeLight);
+    // the one lost torch still on in the wardrobe: once the doors open it rims whatever stands there
+    this.rim = new THREE.PointLight(0xffb070, 0, 3.5, 2); this.rim.position.set(-0.12, 0.35, 1.75); w.add(this.rim);
+    this.doorKey = new THREE.PointLight(0xffa060, 0, 3, 2); this.doorKey.position.set(1.6, 0.35, -1.45); w.add(this.doorKey);
     // the one lost torch that still works: you pick it up and carry it into the back of the wardrobe
     this.beam = new THREE.SpotLight(0xffc890, 0, 7, 0.7, 0.8, 2); this.beam.castShadow = true; this.beam.shadow.mapSize.set(1024, 1024); this.beam.shadow.bias = -0.0005; this.beam.shadow.camera.near = 0.35; w.add(this.beam, this.beam.target);
     w.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
@@ -83,7 +86,7 @@ export default class SpareRoom extends Scene {
     const src = [0, 1, 2, 3, 4].map((k) => this.room.part(`coat${k}`));
     for (let i = 0; i < 26; i++) {
       const c = src[(i * 3) % 5]!.clone(); const z = w0 + 0.25 + i * 0.31, side = i % 2 ? 1 : -1;
-      c.position.set(side * (0.34 + 0.06 * hash(i, 5)), 0.06, z); c.rotation.set(0, Math.PI / 2 + (hash(i, 6) - 0.5) * 0.4, 0); T.add(c);
+      c.position.set(side * (0.34 + 0.06 * hash(i, 5)), 0.06, z); c.rotation.set(0, Math.PI / 2 + (hash(i, 6) - 0.5) * 0.4, 0); T.add(c); this.tcoats.push(c);
     }
     // far end: a low warm slit (light under a bed, seen from underneath)
     const slit = this.slitMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffa860, emissiveIntensity: 0.9 });
@@ -114,7 +117,7 @@ export default class SpareRoom extends Scene {
         const [e0, e1] = s.ease ?? [0, 1], d = lerp(d0, s.rel[2], sstep(e0, e1, clamp((t - s.t0) / (s.t1 - s.t0))) ** 1.6);
         const j = new THREE.Vector3(c.pos[0] - s.pos[0][0], c.pos[1] - s.pos[0][1], c.pos[2] - s.pos[0][2]).multiplyScalar(0.25);
         c.pos = [q.x + fz.x * d + j.x, q.y + fz.y * d + j.y, q.z + fz.z * d + j.z]; c.look = [q.x, q.y, q.z];
-        this.eyeLight.position.copy(q).addScaledVector(fz, 0.45); this.eyeLight.intensity = 0.1;
+        this.eyeLight.position.copy(q).addScaledVector(fz, 0.45).add(new THREE.Vector3(0.12, 0.08, 0)); this.eyeLight.intensity = 0.1;
       }
     }
     this.cam.position.set(...c.pos); this.cam.up.set(Math.sin(c.roll), Math.cos(c.roll), 0); this.cam.lookAt(...c.look);
@@ -154,6 +157,9 @@ export default class SpareRoom extends Scene {
     rp('wall_b').visible = !inTunnel; this.tunnel.visible = inTunnel;
     // something passes across the light at the far end of the coats
     const blk = t > 25.3 && t < 25.62 ? 0.04 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
+    // ...and comes down the corridor at you: the coats swing as it passes, far to near
+    for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; c.rotation.x = 0.5 * sw; c.rotation.z = sw; }
+    this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.creak ? 1.5 : 0;
     // the door knob turns by itself (someone on the other side), then stops
     const rk = t > CUE.reach && t < CUE.creak ? Math.sin((t - CUE.reach) * 26) * 0.35 * Math.exp(-(t - CUE.reach) * 1.5) : 0;
     rp('knob').rotation.x = rk;
@@ -172,12 +178,13 @@ export default class SpareRoom extends Scene {
     if (a.visible) {
       this.holder.position.set(...a.pos); this.holder.rotation.set(a.flip ? Math.PI / 2 : 0, a.yaw, 0, 'YXZ');
       this.seeker.pose(a.rots); this.seeker.eye.scale.set(1, Math.max(0.03, a.eye), 1);   // the lid: shut is a slit
-      this.seeker.eyeMat.emissive.setRGB(0.35, 0.12, 0.05); this.seeker.eyeMat.emissiveIntensity = 0.12 * a.eye;
+      this.seeker.eyeMat.emissive.setRGB(0.35, 0.12, 0.05); this.seeker.eyeMat.emissiveIntensity = 0.02 * a.eye;
       this.holder.updateMatrixWorld(true);
       this.eye.setFromMatrixPosition(this.seeker.eye.matrixWorld);
       // a breath of nightlight caught on its knuckles when it is close to you
       const near = sstep(CUE.fingers - 0.3, CUE.fingers + 0.3, t) * (1 - sstep(CUE.close, CUE.away + 0.3, t)) + sstep(CUE.doorsOpen, CUE.doorsOpen + 0.5, t) * (1 - sstep(CUE.crawlOut - 0.3, CUE.crawlOut, t)) + sstep(CUE.lookUp, CUE.lunge, t) * (t < CUE.black ? 1 : 0) + sstep(CUE.gap - 0.1, CUE.gap + 0.1, t) * (t < CUE.underBedPov ? 1 : 0);
       this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.25, -0.2, 0.3)); this.eyeLight.intensity = 0.1 * near;
+      if (t >= CUE.ceiling && t < CUE.lunge) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.1, -0.55, 0)); this.eyeLight.intensity = 0.6; }   // lit from below in the hold
     }
   }
   private eye = new THREE.Vector3(); private beam!: THREE.SpotLight;

@@ -166,10 +166,10 @@ export function seekerAt(t: number): Act {
   } else {
     // the ceiling: it was above you the whole time. Lunge: drops its head at you and the fingers fly open
     flip = true; yaw = Math.PI * 0.5;
-    const L = sstep5(CUE.lunge, CUE.lunge + 0.1, t);
+    const L = sstep5(CUE.lunge, CUE.lunge + 0.1, t), H = sstep(CUE.ceiling, CUE.ceiling + 0.4, t);   // H: the head already hangs at you, hands parted, through the hold
     // above the door: body along the ceiling toward it, head hanging upside down in front of the door, face back at you
     pos = [lerp(-0.6, -0.92, L), lerp(2.2, 2.08, L), -1.8];
-    p = add(CEIL, { 'neck0.x': -0.9 - 0.45 * L, 'neck1.x': -0.35 - 0.3 * L, 'upperR.x': 0.9 * L, 'upperL.x': 0.9 * L }, part(0.3 * L, L), breathe(t, 2), twitch(t)); eye = L;
+    p = add(CEIL, { 'neck0.x': -0.9 - 0.45 * H, 'neck1.x': -0.35 - 0.3 * H, 'upperR.x': 0.9 * L, 'upperL.x': 0.9 * L }, part(0.3 + 0.6 * H, H), breathe(t, 2), twitch(t)); eye = sstep(CUE.ceiling + 0.3, CUE.ceiling + 0.45, t);
   }
   return { visible: true, pos, yaw, flip, rots: rots(p), eye: clamp(eye) };
 }

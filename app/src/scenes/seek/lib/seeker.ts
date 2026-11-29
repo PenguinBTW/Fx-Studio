@@ -10,7 +10,7 @@ export type Rot = [string, 'x' | 'y' | 'z', number];
 const AX = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
 
 function skinMat(bare: boolean) {
-  const m = new THREE.MeshPhysicalMaterial({ color: bare ? 0x564f47 : 0x5f6272, roughness: bare ? 0.72 : 0.8, specularIntensity: bare ? 0.35 : 0.5, sheen: bare ? 0.2 : 0.6, sheenColor: new THREE.Color(0xd8ccb8),
+  const m = new THREE.MeshPhysicalMaterial({ color: bare ? 0x3d3631 : 0x5f6272, roughness: bare ? 0.72 : 0.8, specularIntensity: bare ? 0.35 : 0.5, sheen: bare ? 0.2 : 0.6, sheenColor: new THREE.Color(0xd8ccb8),
     clearcoat: bare ? 0.0 : 0.05, clearcoatRoughness: 0.55, vertexColors: true });
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
