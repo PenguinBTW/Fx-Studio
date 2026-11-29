@@ -25,7 +25,7 @@ export default class SpareRoom extends Scene {
   private moon!: THREE.SpotLight; private night!: THREE.PointLight; private nightMat!: THREE.MeshStandardMaterial;
   private crack!: THREE.SpotLight; private crackMat!: THREE.MeshStandardMaterial;
   private tunnel = new THREE.Group(); private torches: THREE.Group[] = []; private lostLens!: THREE.MeshStandardMaterial;
-  private eyeLight!: THREE.PointLight;
+  private eyeLight!: THREE.PointLight; private slitMat!: THREE.MeshStandardMaterial; private slitLight!: THREE.PointLight;
 
   constructor(ctx: SceneCtx) {
     super(ctx);
@@ -86,9 +86,9 @@ export default class SpareRoom extends Scene {
       c.position.set(side * (0.34 + 0.06 * hash(i, 5)), 0.06, z); c.rotation.set(0, Math.PI / 2 + (hash(i, 6) - 0.5) * 0.4, 0); T.add(c);
     }
     // far end: a low warm slit (light under a bed, seen from underneath)
-    const slit = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffa860, emissiveIntensity: 0.9 });
+    const slit = this.slitMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffa860, emissiveIntensity: 0.9 });
     box(T, [-0.5, 0.08, w1 - 0.05], [0.5, 0.3, w1], slit);
-    const fl = new THREE.PointLight(0xffa060, 0.5, 6, 2); fl.position.set(0, 0.3, w1 - 0.4); T.add(fl);
+    const fl = this.slitLight = new THREE.PointLight(0xffa060, 0.5, 6, 2); fl.position.set(0, 0.3, w1 - 0.4); T.add(fl);
     T.visible = false; this.world.add(T);
   }
 
@@ -120,7 +120,7 @@ export default class SpareRoom extends Scene {
     this.cam.position.set(...c.pos); this.cam.up.set(Math.sin(c.roll), Math.cos(c.roll), 0); this.cam.lookAt(...c.look);
     if (Math.abs(this.cam.fov - c.fov) > 1e-4) { this.cam.fov = c.fov; this.cam.updateProjectionMatrix(); }
     // the torch rides just under your eye line and points where you look; it sputters right before the coats part
-    const held = t >= CUE.turnBack - 0.5 && t < CUE.loop, lit = t >= CUE.turnBack - 0.35 && t < CUE.underBedPov - 0.15;
+    const held = t >= CUE.torches + 0.2 && t < CUE.loop, lit = t >= CUE.torches + 0.3 && t < CUE.underBedPov - 0.15;
     const sput = t > CUE.gap - 0.55 && t < CUE.gap - 0.04 ? (hash(Math.floor(t * 14), 9) > 0.45 ? 0.08 : 0.6) : 1;
     this.torches[3]!.visible = !held;
     const fwd = new THREE.Vector3(...c.look).sub(this.cam.position).normalize(), right = new THREE.Vector3().crossVectors(fwd, this.cam.up).normalize();
@@ -146,10 +146,12 @@ export default class SpareRoom extends Scene {
     // fingers in the slats push the doors a breath inward
     const press = sstep(CUE.fingers, CUE.fingers + 0.4, t) * (1 - sstep(CUE.away - 0.2, CUE.away + 0.2, t));
     rp('wdoorL').rotation.y -= 0.012 * press; rp('wdoorR').rotation.y += 0.012 * press;
-    const back = t >= CUE.backOpen && t < CUE.underBedPov ? sstep(CUE.backOpen, CUE.backOpen + 1.4, t) : 0;
+    const back = t >= CUE.backOpen && t < CUE.underBedPov ? sstep(CUE.backOpen, CUE.backOpen + 0.8, t) : 0;
     rp('wback').rotation.y = -1.35 * back;
     const inTunnel = t >= CUE.turnBack && t < CUE.underBedPov;
     rp('wall_b').visible = !inTunnel; this.tunnel.visible = inTunnel;
+    // something passes across the light at the far end of the coats
+    const blk = t > 25.3 && t < 25.62 ? 0.04 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
     // the door knob turns by itself (someone on the other side), then stops
     const rk = t > CUE.reach && t < CUE.creak ? Math.sin((t - CUE.reach) * 26) * 0.35 * Math.exp(-(t - CUE.reach) * 1.5) : 0;
     rp('knob').rotation.x = rk;
@@ -167,7 +169,7 @@ export default class SpareRoom extends Scene {
     this.holder.visible = a.visible;
     if (a.visible) {
       this.holder.position.set(...a.pos); this.holder.rotation.set(a.flip ? Math.PI / 2 : 0, a.yaw, 0, 'YXZ');
-      this.seeker.pose(a.rots);
+      this.seeker.pose(a.rots); this.seeker.eye.scale.set(1, Math.max(0.03, a.eye), 1);   // the lid: shut is a slit
       this.seeker.eyeMat.emissive.setRGB(0.35, 0.12, 0.05); this.seeker.eyeMat.emissiveIntensity = 0.12 * a.eye;
       this.holder.updateMatrixWorld(true);
       this.eye.setFromMatrixPosition(this.seeker.eye.matrixWorld);

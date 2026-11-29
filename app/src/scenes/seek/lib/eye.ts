@@ -1,7 +1,7 @@
 // Don't forget to ground yourself when its time USE THE SKILL and REREAD IT ALL
 import * as THREE from 'three';
 
-/** The one eye: yellowed, veined sclera, a dirty amber iris of crypts and fibres, a dark limbal ring and a goat-slit pupil,
+/** The one eye: yellowed, veined sclera, a dull hazel human iris of crypts and fibres, a dark limbal ring and a wide round pupil,
  *  under a wet clearcoat (front = local +z). Built to survive a full-frame close-up. */
 export function eyeMat() {
   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.02 });
@@ -26,14 +26,13 @@ float ef(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a 
   float ir = 0.42, ri = r / ir;
   float fib = ef(vec2(a * 9.0, ri * 2.0)) * 0.6 + ef(vec2(a * 31.0, ri * 6.0)) * 0.4;
   float crypt = smoothstep(0.55, 0.75, ef(vec2(a * 6.0, ri * 4.0) + 5.0));
-  vec3 iris = mix(vec3(0.36, 0.22, 0.06), vec3(0.62, 0.44, 0.14), fib) * (1.0 - 0.45 * crypt);
+  vec3 iris = mix(vec3(0.2, 0.2, 0.15), vec3(0.42, 0.4, 0.28), fib) * (1.0 - 0.45 * crypt);
   iris = mix(iris, vec3(0.7, 0.55, 0.22), 0.5 * smoothstep(0.42, 0.5, ri) * (1.0 - smoothstep(0.5, 0.6, ri)));
   iris *= mix(1.0, 0.25, smoothstep(0.78, 1.0, ri));
   float inIris = 1.0 - smoothstep(0.97, 1.02, ri);
   col = mix(col, iris, inIris * step(0.0, c));
-  // goat pupil: a horizontal-ish slit gone vertical, ragged edge
-  float px = abs(n.x) / (0.06 + 0.03 * (1.0 - smoothstep(0.0, 0.35, abs(n.y)))) + 0.15 * en(vec2(n.y * 40.0, 3.0));
-  float pupil = (1.0 - smoothstep(0.85, 1.05, px)) * (1.0 - smoothstep(0.34, 0.4, abs(n.y))) * step(0.0, c);
+  // a human pupil, blown wide in the dark, edge slightly ragged
+  float pupil = (1.0 - smoothstep(0.36, 0.4, ri + 0.03 * en(vec2(a * 6.0, 1.0)))) * step(0.0, c);
   col = mix(col, vec3(0.008, 0.005, 0.004), pupil);
   diffuseColor.rgb = col;
 }`);

@@ -45,7 +45,7 @@ float sk_h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.545
           float hgt = ribs * 0.8 + spine + wr;
           vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float dhx = dFdx(hgt), dhy = dFdy(hgt);
           vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx); float det = dot(dpx, r1);
-          normal = normalize(abs(det) * normal - sign(det) * (dhx * r1 + dhy * r2) * ${bare ? '0.008' : '0.012'}); }`);
+          normal = normalize(abs(det) * normal - sign(det) * (dhx * r1 + dhy * r2) * ${bare ? '0.003' : '0.012'}); }`);
   };
   m.customProgramCacheKey = () => 'seekerskin' + bare;
   return m;

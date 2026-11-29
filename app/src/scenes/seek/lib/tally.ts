@@ -45,7 +45,7 @@ vec2 tl_mark(vec2 p, vec2 a, vec2 b, float w, float wob) {
         ${o.strokes ? `for (int i = 0; i < 10; i++) { if (uK[i] <= 0.0) continue; vec2 a = uS[i].xy, b = mix(a, uS[i].zw, uK[i]);
           g = max(g, tl_mark(p, a, b, 0.0042, 1.0)); }` : ''}
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.82, 0.7), 0.35 * g.y);        // paper torn up white along the edges
-        diffuseColor.rgb = mix(diffuseColor.rgb, ${o.pale ? 'vec3(0.92, 0.86, 0.72)' : 'vec3(0.13, 0.08, 0.05)'}, 0.92 * g.x);       // gouged to the plaster underneath
+        diffuseColor.rgb = mix(diffuseColor.rgb, ${o.pale ? 'vec3(1.0, 0.96, 0.86)' : 'vec3(0.13, 0.08, 0.05)'}, 0.92 * g.x);       // gouged to the plaster underneath
         roughnessFactor = mix(roughnessFactor, 1.0, g.x); }`);
   };
   m.customProgramCacheKey = () => 'tally' + o.axis + o.old + o.strokes + o.seed + (o.pale ? 'p' : '') + (o.cell ?? '');
