@@ -166,7 +166,7 @@ export default class SpareRoom extends Scene {
 
   private update(t: number) {
     // no slat shadows striping it when it is at the slats (reads as a broken mesh on a phone)
-    const noSh = t >= CUE.fingers - 0.3 && t < CUE.lookDown; this.seeker.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.receiveShadow = !noSh; });
+    const noSh = (t >= CUE.fingers - 0.3 && t < CUE.lookDown) || t >= CUE.lunge; this.seeker.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.receiveShadow = !noSh; });
     const rp = (n: string) => this.room.part(n);
     // wardrobe doors: shut, except when it opens them (27.8) until the loop
     const open = t >= CUE.doorsOpen && t < CUE.loop ? sstep(CUE.doorsOpen, CUE.doorsOpen + 0.9, t) : 0;
@@ -179,7 +179,7 @@ export default class SpareRoom extends Scene {
     const inTunnel = t >= CUE.turnBack && t < CUE.underBedPov;
     rp('wall_b').visible = !inTunnel; this.tunnel.visible = inTunnel;
     // something passes across the light at the far end of the coats
-    const blk = (t > 25.3 && t < 25.62) || (t > 23.1 && t < 23.42) ? 0.04 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
+    const blk = t > 23.1 && t < 25.62 ? (t < 23.7 || t > 25.3 ? 0.04 : 0.25 + 0.15 * Math.sin(t * 23) * Math.sin(t * 7.3)) : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
     // ...and comes down the corridor at you: the coats swing as it passes, far to near
     { const u = sstep(24.2, 24.45, t) * (1 - sstep(26.3, 26.55, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
       const g = sstep(25.25, 25.5, t);   // it feels along the beam, then snatches at the lens
@@ -237,7 +237,7 @@ export default class SpareRoom extends Scene {
     const p = punch(t, [[CUE.headTurn, 0.35], [CUE.eyeOpen, 0.9], [CUE.gap, 0.6], [CUE.lunge, 1.5], [CUE.loop, 0.3]]);
     const scared = sstep(CUE.fingers, CUE.eyeOpen, t) * (1 - sstep(CUE.away, CUE.lookDown, t)) + sstep(CUE.lookUp, CUE.lunge, t);
     return {
-      exposure: ((this.ctx.params?.exposure as number | undefined) ?? 4.0) * (shotAt(t).ex ?? 1) * (t >= CUE.black && t < CUE.black + 0.04 ? 2.4 : 1), grain: 0.07 + 0.03 * scared, ca: 1.3 + 1.5 * scared, vignette: 0.55 + 0.1 * scared,
+      exposure: ((this.ctx.params?.exposure as number | undefined) ?? 4.0) * (shotAt(t).ex ?? 1) * (t >= CUE.black && t < CUE.black + 0.04 ? 2.4 : 1), grain: 0.07 + 0.03 * scared, ca: 1.3 + 1.5 * scared, vignette: t >= CUE.lunge && t < CUE.black + 0.18 ? 1.15 : 0.55 + 0.1 * scared,
       bloom: t >= CUE.lunge && t < CUE.black + 0.18 ? 0.12 : 0.3, bloomThreshold: 1.0, bloomKnee: 0.6, bloomRadius: 0.7, halation: t >= CUE.lunge && t < CUE.black + 0.18 ? 0 : 0.15, toneMap: 'agx', toneMapHue: 0.35,
       hud: 0, frame: 0, metricReadout: 0, fade: id === 's18_black' ? 1 : 0, ...p,
     } as PostOverrides;

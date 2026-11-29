@@ -95,8 +95,13 @@ function heart(t: number, g: number) { const r = R(), j = 0.04 * (r() - 0.5); fo
 const whoosh = (t: number, dur: number, g: number, pan = 0) => { const r = R(); out(fnoise(r, dur, (x) => 250 + 1800 * (x / dur) ** 2, 0.9, 'bp', (x) => (x / dur) ** 2.2 * Math.min(1, (dur - x) / 0.04), 'pink'), t, g, pan, 0.2); };
 
 // ---------------------------------------------------------------- the count (scratches) and the Seeker
-CUE.scratch.forEach((t, i) => scratch(t, i === 3 ? 0.5 : 0.42, i === 3 ? -23 : i === 1 ? -21 : -22, i === 1 ? 1.3 : 1));
-scratch(CUE.scratchEnd, 0.42, -19);                                        // #6 after the loop → #7 at frame 0
+CUE.scratch.forEach((t, i) => scratch(t, i === 3 ? 0.5 : 0.42, i === 3 ? -16 : i === 1 ? -14 : -15, i === 1 ? 1.4 : 1.2));
+scratch(CUE.scratchEnd, 0.42, -13, 1.2);
+// the search in the phone band: cloth dragging, nails ticking the boards, a joint going
+creak(7.8, 0.4, 420, 330, -19, 0.2, 0.3);
+CUE.steps.forEach((t, k) => rustle(t - 0.05, 0.55, -18 - k, 0.15 - 0.15 * k));
+scratch(CUE.fold + 0.25, 0.35, -23, 0.8, 0.3); scratch(CUE.underBed + 0.2, 0.5, -24, 0.8, 0.1); scratch(CUE.underBed + 0.9, 0.4, -25, 0.7, -0.1);
+rustle(CUE.underBed - 0.1, 1.2, -23, 0); CUE.approach.forEach((t, k) => rustle(t, 0.5, -19 - k, -0.1));                                        // #6 after the loop → #7 at frame 0
 rasp(CUE.scratch[3]! + 0.55, 0.9, 32, 26, -24, 0.2, 0.15);                 // after ten: a long dry exhale
 pop(CUE.headTurn, -18, 0.2); pop(CUE.headTurn + 0.21, -21, 0.2); creak(CUE.headTurn + 0.05, 0.7, 60, 40, -26, 0.2, 0.3);
 pop(CUE.bodyTurn, -19, 0.15); pop(CUE.bodyTurn + 0.33, -22, 0.1); creak(CUE.bodyTurn + 0.02, 0.55, 280, 210, -21, 0.15, 0.3);
@@ -168,8 +173,8 @@ rasp(CUE.ceiling + 0.1, 0.45, 26, 30, -24, 0, 0.1);
   add(thud(r, 95, 32, 0.22, 0.9), CUE.black, -8); add(thud(r, 260, 140, 0.3, 0.4), CUE.black, -1);   // a body you hear on a phone, not just feel
   add(fnoise(r, 0.5, (x) => 1800 - 900 * x / 0.5, 1.1, 'bp', (x) => Math.min(1, x / 0.002) * Math.exp(-x / 0.07), 'pink'), CUE.black, 1);   // the crack of wood and bone in it
   // the tear: a dry ripping shriek of cloth and wood in the phone band, held under the crack
-  add(fnoise(r, 0.45, (x) => 2600 - 1300 * Math.min(1, x / 0.4), 2.2, 'bp', (x) => Math.min(1, x / 0.004) * (0.55 + 0.45 * Math.exp(-x / 0.05)) * Math.exp(-x / 0.3), 'pink'), CUE.black, 7);
-  add(fnoise(r, 0.4, (x) => 1700 - 700 * Math.min(1, x / 0.35), 5, 'bp', (x) => Math.min(1, x / 0.006) * Math.exp(-x / 0.22), 'white'), CUE.black + 0.01, 1);
+  add(fnoise(r, 0.45, (x) => 2600 - 1300 * Math.min(1, x / 0.4), 2.2, 'bp', (x) => Math.min(1, x / 0.004) * (0.55 + 0.45 * Math.exp(-x / 0.05)) * Math.exp(-x / 0.14), 'pink'), CUE.black, 7); add(fnoise(r, 0.04, () => 3200, 0.6, 'bp', (x) => Math.min(1, x / 0.0004) * Math.exp(-x / 0.008), 'white'), CUE.black, 19);   // the snap itself: a hard attack over the body
+  add(fnoise(r, 0.4, (x) => 1700 - 700 * Math.min(1, x / 0.35), 5, 'bp', (x) => Math.min(1, x / 0.006) * Math.exp(-x / 0.12), 'white'), CUE.black + 0.01, 1);
   add(fnoise(r, 0.4, () => 450, 1.2, 'bp', (x) => Math.min(1, x / 0.003) * Math.exp(-x / 0.12), 'brown'), CUE.black, -2);   // the wood body of the crack
   add(fnoise(r, 0.35, () => 1500, 0.6, 'bp', (x) => Math.min(1, x / 0.002) * Math.exp(-x / 0.09), 'pink'), CUE.black, 4);   // and its split, where a phone can hear it
   for (let k = 0; k < 14; k++) add(knock(500 + 1100 * r(), [[1, 1, 0.03], [2.3 + 0.4 * r(), 0.5, 0.02]], 0.08, r, 0.5), CUE.black + 0.05 + 0.028 * k + 0.012 * r(), -12 - 0.7 * k);   // splinters falling
@@ -245,7 +250,7 @@ for (const [b, ms, k] of [[room, 0.011, 0.45], [body, 0.017, 0.3]] as [Bus, numb
 }
 // silence first: everything drops to near silence for half a second before each scare, then it hits
 for (let i = 0; i < LEN; i++) {
-  const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.9, a - 0.8, t) * (1 - ramp(a, a + 0.02, t)), v = 1 - 0.995 * Math.max(w(CUE.eyeOpen), w(CUE.lunge));   // not dead air: the wardrobe's own hush stays
+  const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.9, a - 0.8, t) * (1 - ramp(a, a + 0.02, t)), v = 1 - 0.982 * Math.max(w(CUE.eyeOpen), w(CUE.lunge));   // not dead air: the wardrobe's own hush stays
   room.l[i]! *= v; room.r[i]! *= v; body.l[i]! *= v; body.r[i]! *= v;
 }
 // ...but the held breath is not a dropout: low wardrobe air (~-50 dBFS) under each gap
