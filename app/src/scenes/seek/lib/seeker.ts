@@ -25,8 +25,8 @@ float sk_h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.545
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.45, 0.3, 0.3), 0.25 * smoothstep(0.02, 0.0, abs(fract(q.y * 18.0) - 0.5) - 0.46));` : `
           // faded star print, stretched vertically (the pyjama was made for a child)
           vec2 g = vec2(atan(q.x, q.z) * 1.6, q.y * 3.2); float row = floor(g.y); g.x += 0.5 * mod(row, 2.0); vec2 f = fract(g) - 0.5; f.y *= 0.45;
-          float ang = atan(f.y, f.x), rr = length(f); float star = 1.0 - smoothstep(0.0, 0.02, rr - (0.1 + 0.05 * cos(5.0 * ang + 1.57)));
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.78, 0.62, 0.24), 0.7 * star);
+          float ang = atan(f.y, f.x), rr = length(f); float star = 1.0 - smoothstep(0.0, 0.02, rr - (0.15 + 0.07 * cos(5.0 * ang + 1.57)));
+          diffuseColor.rgb = mix(diffuseColor.rgb * 0.7, vec3(0.9, 0.72, 0.26), 0.92 * star);
           float seam = 1.0 - smoothstep(0.0, 0.004, abs(q.x) - 0.003); diffuseColor.rgb *= 1.0 - 0.25 * seam * step(1.3, q.y);
           float stain = smoothstep(0.55, 0.85, sk_h(floor(q.xy * 7.0)) * 0.6 + 0.4 * sin(q.y * 5.0 + q.x * 9.0)); diffuseColor.rgb *= 1.0 - 0.18 * stain;
           // the pyjama stops at the collar: neck, skull and the hands over its face are bare grey skin
@@ -43,7 +43,7 @@ float sk_h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.545
           float hgt = ribs * 0.8 + spine + wr;
           vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float dhx = dFdx(hgt), dhy = dFdy(hgt);
           vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx); float det = dot(dpx, r1);
-          normal = normalize(abs(det) * normal - sign(det) * (dhx * r1 + dhy * r2) * ${bare ? '0.03' : '0.012'}); }`);
+          normal = normalize(abs(det) * normal - sign(det) * (dhx * r1 + dhy * r2) * ${bare ? '0.008' : '0.012'}); }`);
   };
   m.customProgramCacheKey = () => 'seekerskin' + bare;
   return m;

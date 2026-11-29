@@ -15,7 +15,7 @@ export function strokeK(i: number, t: number): number {
   if (i < 6) return 1;
   const s = CUE.scratch[i - 6]!; return sstep(s, s + (i === 9 ? 0.5 : 0.42), t);
 }
-export interface TallyOpts { axis: 'xy' | 'zy'; old: number; strokes: boolean; seed: number; rect?: [number, number, number, number] }
+export interface TallyOpts { axis: 'xy' | 'zy'; old: number; strokes: boolean; seed: number; rect?: [number, number, number, number]; pale?: boolean; cell?: [number, number] }
 export function tally(m: THREE.MeshStandardMaterial, o: TallyOpts) {
   const uS = { value: STROKES.map((s) => new THREE.Vector4(...s)) }, uK = { value: new Array(10).fill(0) as number[] };
   const prev = m.onBeforeCompile;
@@ -34,7 +34,7 @@ vec2 tl_mark(vec2 p, vec2 a, vec2 b, float w, float wob) {
       { vec2 p = ${o.axis === 'xy' ? 'vLW.xy' : 'vec2(-vLW.z, vLW.y)'}; vec2 g = vec2(0.0);
         ${o.rect ? `bool inR = p.x > ${o.rect[0].toFixed(3)} && p.x < ${o.rect[2].toFixed(3)} && p.y > ${o.rect[1].toFixed(3)} && p.y < ${o.rect[3].toFixed(3)};` : 'bool inR = true;'}
         if (inR && ${o.old.toFixed(3)} > 0.0) {
-          vec2 cs = vec2(0.36, 0.42); vec2 c = floor(p / cs); vec2 f = p - c * cs;
+          vec2 cs = vec2(${(o.cell?.[0] ?? 0.36).toFixed(3)}, ${(o.cell?.[1] ?? 0.42).toFixed(3)}); vec2 c = floor(p / cs); vec2 f = p - c * cs;
           float pres = step(1.0 - ${o.old.toFixed(3)}, tl_h(c)) * smoothstep(0.35, 0.9, p.y) * smoothstep(2.3, 2.0, p.y);
           if (pres > 0.0) {
             float age = tl_h(c + 7.0); float sl = (tl_h(c + 3.0) - 0.5) * 0.12; vec2 o0 = vec2(0.04 + 0.03 * tl_h(c + 5.0), 0.05);
@@ -45,9 +45,9 @@ vec2 tl_mark(vec2 p, vec2 a, vec2 b, float w, float wob) {
         ${o.strokes ? `for (int i = 0; i < 10; i++) { if (uK[i] <= 0.0) continue; vec2 a = uS[i].xy, b = mix(a, uS[i].zw, uK[i]);
           g = max(g, tl_mark(p, a, b, 0.0042, 1.0)); }` : ''}
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.82, 0.7), 0.35 * g.y);        // paper torn up white along the edges
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.13, 0.08, 0.05), 0.92 * g.x);       // gouged to the plaster underneath
+        diffuseColor.rgb = mix(diffuseColor.rgb, ${o.pale ? 'vec3(0.92, 0.86, 0.72)' : 'vec3(0.13, 0.08, 0.05)'}, 0.92 * g.x);       // gouged to the plaster underneath
         roughnessFactor = mix(roughnessFactor, 1.0, g.x); }`);
   };
-  m.customProgramCacheKey = () => 'tally' + o.axis + o.old + o.strokes + o.seed;
+  m.customProgramCacheKey = () => 'tally' + o.axis + o.old + o.strokes + o.seed + (o.pale ? 'p' : '') + (o.cell ?? '');
   return { mat: m, update(t: number) { for (let i = 0; i < 10; i++) uK.value[i] = o.strokes ? strokeK(i, t) : 0; } };
 }

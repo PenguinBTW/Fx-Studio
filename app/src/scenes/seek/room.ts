@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { Scene, type Frame, type PostOverrides, type SceneCtx } from '../../engine/scene';
 import type { GLTFInstance } from '../../engine/gltf';
-import { CUE, FILM_END, camAt, shotAt, type CamPose } from './film';
+import { CUE, FILM_END, camAt, shotAt, story, type CamPose } from './film';
 import { clamp, sstep, hash, noise1, lerp } from './lib/math';
 import { LIB, loadAsset, wear } from './lib/mats';
 import { tally } from './lib/tally';
@@ -29,7 +29,7 @@ export default class SpareRoom extends Scene {
 
   constructor(ctx: SceneCtx) {
     super(ctx);
-    this.cam = new THREE.PerspectiveCamera(44, ctx.W / ctx.H, 0.02, 60);
+    this.cam = new THREE.PerspectiveCamera(44, ctx.W / ctx.H, 0.01, 60);
     this.cam.rotation.order = 'YXZ';
   }
 
@@ -48,7 +48,7 @@ export default class SpareRoom extends Scene {
     }
     // the inside of the wardrobe back: every hider before you counted too
     const wbk = this.room.part('wback'); wbk.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.material = tally(wear((m.material as THREE.MeshStandardMaterial).clone(), { scuff: 0.3, grime: 0.9, mottle: 0.1, scale: 3 }), { axis: 'xy', old: 1.0, strokes: false, seed: 23 }).mat; });
-    const dt = tally(wear(new THREE.MeshStandardMaterial({ color: 0xcfc8b8, roughness: 0.42, vertexColors: true }), { scuff: 0.35, grime: 0.85, mottle: 0.08, scale: 2.5 }), { axis: 'zy', old: 1.0, strokes: false, seed: 11 });
+    const dt = tally(wear(new THREE.MeshStandardMaterial({ color: 0xcfc8b8, roughness: 0.42, vertexColors: true }), { scuff: 0.35, grime: 0.85, mottle: 0.08, scale: 2.5 }), { axis: 'zy', old: 1.0, strokes: false, seed: 11, pale: true, cell: [0.17, 0.3] });
     this.room.part('door').traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.name !== 'knob' && !(m.parent && m.parent.name === 'knob')) m.material = dt.mat; });
     // light: cold moon through the window (left wall), the moon nightlight low on the right, warm hall light under the door
     this.moon = new THREE.SpotLight(0x8fa6d8, 70, 14, 0.55, 0.6, 1.2); this.moon.position.set(-4.6, 3.6, -0.3); this.moon.target.position.set(0.4, 0, -0.6);
@@ -60,9 +60,9 @@ export default class SpareRoom extends Scene {
     this.crackMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc070, emissiveIntensity: 1.6 });
     box(w, [1.96, 0.0, -2.26], [1.99, 0.008, -1.46], this.crackMat);
     w.add(new THREE.HemisphereLight(0x405070, 0x0a0806, 0.12));
-    // the lost torches on the wardrobe floor (the others who hid here); one still glows, almost dead
-    for (let k = 0; k < 7; k++) {
-      const g = makeTorchObject(); g.position.set(-0.45 + 0.15 * k + 0.05 * hash(k, 1), 0.098, 1.62 + 0.42 * hash(k, 2)); g.rotation.set(0, hash(k, 3) * 6.28, Math.PI / 2 * Math.round(hash(k, 4)));
+    // a heap of lost torches on the wardrobe floor (all the others who hid here); one still glows, almost dead
+    for (let k = 0; k < 34; k++) {
+      const g = makeTorchObject(), ly = Math.floor(k / 11); g.position.set(k === 3 ? -0.12 : -0.52 + 1.04 * hash(k, 1), 0.098 + 0.03 * ly * hash(k, 6), k === 3 ? 1.78 : 1.48 + 0.66 * hash(k, 2)); g.rotation.set(0.3 * (hash(k, 5) - 0.5) * ly, hash(k, 3) * 6.28, Math.PI / 2 * Math.round(hash(k, 4)));
       w.add(g); this.torches.push(g);
     }
     this.lostLens = this.torches[3]!.userData.lens as THREE.MeshStandardMaterial;
@@ -94,7 +94,7 @@ export default class SpareRoom extends Scene {
 
   override render(f: Frame, out: THREE.WebGLRenderTarget): PostOverrides {
     const P = this.ctx.params ?? {};
-    const t = clamp(P.at !== undefined ? P.at + f.lt : f.t, 0, FILM_END - 1e-4), s = shotAt(t);
+    const t = story(clamp(P.at !== undefined ? P.at + f.lt : f.t, 0, FILM_END - 1e-4)), s = shotAt(t);
     const c: CamPose = P.cam ? { pos: P.cam.pos, look: P.cam.look, fov: P.cam.fov, roll: 0 } : camAt(t);
     this.update(t);
     if (!P.cam && s.track) {
@@ -120,7 +120,7 @@ export default class SpareRoom extends Scene {
     this.cam.position.set(...c.pos); this.cam.up.set(Math.sin(c.roll), Math.cos(c.roll), 0); this.cam.lookAt(...c.look);
     if (Math.abs(this.cam.fov - c.fov) > 1e-4) { this.cam.fov = c.fov; this.cam.updateProjectionMatrix(); }
     // the torch rides just under your eye line and points where you look; it sputters right before the coats part
-    const held = t >= CUE.turnBack && t < CUE.loop, lit = t >= CUE.turnBack + 0.25 && t < CUE.underBedPov - 0.15;
+    const held = t >= CUE.turnBack - 0.5 && t < CUE.loop, lit = t >= CUE.turnBack - 0.35 && t < CUE.underBedPov - 0.15;
     const sput = t > CUE.gap - 0.55 && t < CUE.gap - 0.04 ? (hash(Math.floor(t * 14), 9) > 0.45 ? 0.08 : 0.6) : 1;
     this.torches[3]!.visible = !held;
     const fwd = new THREE.Vector3(...c.look).sub(this.cam.position).normalize(), right = new THREE.Vector3().crossVectors(fwd, this.cam.up).normalize();
@@ -137,6 +137,8 @@ export default class SpareRoom extends Scene {
   }
 
   private update(t: number) {
+    // no slat shadows striping it when it is at the slats (reads as a broken mesh on a phone)
+    const noSh = t >= CUE.fingers - 0.3 && t < CUE.lookDown; this.seeker.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.receiveShadow = !noSh; });
     const rp = (n: string) => this.room.part(n);
     // wardrobe doors: shut, except when it opens them (27.8) until the loop
     const open = t >= CUE.doorsOpen && t < CUE.loop ? sstep(CUE.doorsOpen, CUE.doorsOpen + 0.9, t) : 0;
@@ -155,7 +157,7 @@ export default class SpareRoom extends Scene {
     // lights: the nightlight hums; the hall light under the door goes out when it leaves the room
     const hum = 0.92 + 0.08 * noise1(t * 7, 5);
     const nl = t > CUE.black && t < CUE.loop ? 0 : 1;
-    this.night.intensity = 2.5 * hum * nl * (t >= CUE.underBedPov && t < CUE.crawlOut ? 2.2 : 1); this.nightMat.emissiveIntensity = 2.2 * hum * nl;
+    this.night.intensity = 2.5 * hum * nl * (t >= CUE.underBedPov && t < CUE.crawlOut ? 1.15 : 1); this.nightMat.emissiveIntensity = 2.2 * hum * nl;
     const hall = t < CUE.black || t >= CUE.loop ? 1 : 0.0;
     this.crack.intensity = 6.0 * hall; this.crackMat.emissiveIntensity = 1.6 * hall;
     const dying = hash(Math.floor(t * 9), 7) > 0.8 ? 0.2 : 1; this.lostLens.emissive.setRGB(1, 0.75, 0.45); this.lostLens.emissiveIntensity = 0.35 * dying;
