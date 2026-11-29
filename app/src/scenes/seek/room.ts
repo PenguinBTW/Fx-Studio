@@ -97,7 +97,7 @@ export default class SpareRoom extends Scene {
     const wrapC = document.createElement('canvas'); wrapC.width = 8; wrapC.height = 128; { const g = wrapC.getContext('2d')!; let y = 0, k = 0; while (y < 128) { const h = 3 + ((k * 7919) % 6); g.fillStyle = k % 2 ? '#2a231d' : '#4e4438'; g.fillRect(0, y, 8, h); y += h; k++; } }   // the Seeker's own wrappings
     const wrapT = new THREE.CanvasTexture(wrapC); wrapT.wrapS = wrapT.wrapT = THREE.RepeatWrapping; wrapT.repeat.set(1, 3); wrapT.colorSpace = THREE.SRGBColorSpace;
     const skin = new THREE.MeshStandardMaterial({ map: wrapT, color: 0x3a332b, roughness: 0.9 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
-    skin.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `outgoingLight = 0.5 * outgoingLight / (1.0 + 40.0 * outgoingLight); outgoingLight += vec3(0.32, 0.27, 0.21) * 0.02 * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 6.0);
+    skin.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `outgoingLight = 0.3 * outgoingLight / (1.0 + 60.0 * outgoingLight); outgoingLight += vec3(0.32, 0.27, 0.21) * 0.012 * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 8.0);
 #include <opaque_fragment>`); };   // a near-silhouette in the beam, rim only
     const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.07, 8, 20), skin); palm.scale.set(1, 1, 0.42); palm.rotation.z = Math.PI / 2; H.add(palm);
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 18), skin); arm.rotation.z = Math.PI / 2; arm.position.x = 0.5; H.add(arm);   // back into the coats
