@@ -185,11 +185,12 @@ export default class SpareRoom extends Scene {
     { const u = sstep(24.2, 24.45, t) * (1 - sstep(26.3, 26.55, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
       const g = sstep(25.25, 25.5, t);   // it feels along the beam, then snatches at the lens
       const cp = H.parent ? H.parent.worldToLocal(new THREE.Vector3(...camAt(t).pos)) : new THREE.Vector3(0, 0.7, 3), g2 = sstep(25.62, 25.74, t);
-      H.position.set(lerp(lerp(0.8, 0.04, u), cp.x + 0.03, g), lerp(0.72 - 0.04 * Math.sin(t * 7), cp.y - 0.04, g), lerp(Math.max(4.5 + 0.9 * sstep(24.4, 25.9, t), cp.z + 0.7), cp.z + 0.4, g)); H.scale.setScalar(1 + 0.7 * g);   // keeps ahead of you down the corridor, then snatches H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
+      H.position.set(lerp(lerp(0.8, 0.04, u), cp.x + 0.03, g), lerp(0.72 - 0.04 * Math.sin(t * 7), cp.y - 0.04, g), lerp(Math.max(4.5 + 0.9 * sstep(24.4, 25.9, t), cp.z + 0.7), cp.z + 0.4, g)); H.scale.setScalar(1 + 0.7 * g);   // keeps ahead of you down the corridor, then snatches
+      H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
       if (g > 0) { const qa = H.quaternion.clone(); H.lookAt(new THREE.Vector3(...camAt(t).pos)); H.rotateY(Math.PI / 2); H.rotateZ(-0.35); H.quaternion.slerpQuaternions(qa, H.quaternion.clone(), 0.78 * g); }   // turns its fingers on you
       this.tfing.forEach((b, k) => { const c = lerp(lerp(0.3 + 0.25 * Math.sin(t * 9 + k * 1.3), 0.05, g), 1.25 + 0.08 * k, g2); b.rotation.y = (k - 1.5) * 0.22 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
     for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; const d1 = t - (23.2 + (10.5 - c.position.z) / 9), sw1 = inTunnel && d1 > 0 && c.position.z > 5.5 ? 0.3 * Math.sin(d1 * 10) * Math.exp(-d1 * 2.5) : 0; c.rotation.x = 0.5 * (sw + sw1); c.rotation.z = sw + sw1; }
-    this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.ceiling ? 0.6 * (1 - 0.6 * sstep(CUE.lookUp, CUE.ceiling, t)) : 0;
+    this.rim.position.set(-0.12, 0.35, 1.75); this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.ceiling ? 0.6 * (1 - 0.6 * sstep(CUE.lookUp, CUE.ceiling, t)) : 0;
     // the door knob turns by itself (someone on the other side), then stops
     const rk = t > CUE.reach && t < CUE.creak ? Math.sin((t - CUE.reach) * 26) * 0.35 * Math.exp(-(t - CUE.reach) * 1.5) : 0;
     rp('knob').rotation.x = rk;
@@ -246,6 +247,7 @@ export default class SpareRoom extends Scene {
   }
 
   override dispose() {
-    this.world.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); const mt = m.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mt)) mt.forEach((x) => x.dispose()); else mt?.dispose(); });
+    const free = (x: THREE.Material) => { (x as THREE.MeshStandardMaterial).map?.dispose(); x.dispose(); };
+    for (const sc of [this.world, this.hud]) sc.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); const mt = m.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mt)) mt.forEach(free); else if (mt) free(mt); (o as THREE.Light & { shadow?: THREE.LightShadow }).shadow?.dispose(); });
   }
 }
