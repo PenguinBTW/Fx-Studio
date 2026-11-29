@@ -47,8 +47,8 @@ export const SHOTS: Shot[] = [
   { id: 's13_coats', t0: 24.0, t1: 27.0, pos: [W(0.0, 0.7, 2.3), W(0.0, 0.62, 5.6)], look: [W(0.0, 0.68, 4.0), W(0.0, 0.55, 8.0)], fov: [58, 60], shake: 1.5, ex: 2.0 },
   { id: 's14_underpov', t0: 27.0, t1: 30.0, pos: [W(-1.15, 0.12, 0.15), W(-1.12, 0.12, 0.1)], look: [W(-0.4, 0.3, 1.4), W(-0.38, 0.32, 1.4)], fov: [58, 54], shake: 0.8, track: ['shinL', 0.25, 0.25], ex: 3.0 },
   { id: 's15_out', t0: 30.0, t1: 32.4, pos: [W(-0.9, 0.5, -0.9), W(1.2, 1.55, -1.5)], look: [W(0.2, 0.9, -1.4), W(0.0, 1.0, 1.4)], fov: [54, 50], shake: 2, ease: [0, 0.75], ex: 2.5 },
-  { id: 's16_door', t0: 32.4, t1: 34.4, pos: [W(1.2, 1.55, -1.5), W(1.05, 1.52, -1.76)], look: [W(2.0, 1.3, -1.86), W(2.0, 1.1, -1.86)], fov: [64, 56], shake: 1.2, ex: 4.2 },
-  { id: 's17_ceiling', t0: 34.4, t1: 35.0, pos: [W(1.05, 1.52, -1.76), W(0.9, 1.46, -1.76)], look: [W(2.0, 1.1, -1.86), W(1.9, 2.05, -1.8)], fov: [46, 60], shake: 1.5, ease: [0.3, 0.7], track: ['eye', 0, 1], ex: 2.4 },
+  { id: 's16_door', t0: 32.4, t1: 34.72, pos: [W(1.2, 1.55, -1.5), W(1.05, 1.52, -1.76)], look: [W(2.0, 1.3, -1.86), W(2.0, 1.1, -1.86)], fov: [64, 56], shake: 1.2, ex: 4.2 },
+  { id: 's17_ceiling', t0: 34.72, t1: 35.0, pos: [W(1.05, 1.52, -1.76), W(0.9, 1.46, -1.76)], look: [W(2.0, 1.1, -1.86), W(1.9, 2.05, -1.8)], fov: [46, 60], shake: 1.5, ease: [0.1, 0.8], track: ['eye', 0, 1], ex: 2.4 },
   // the lunge: the camera rides the face's own axis, so whatever it does it comes straight down the lens
   // the hold: face-on to it, lit from below, creeping in on its own axis
   { id: 's17_hold', t0: 35.0, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [50, 42], shake: 1.2, ex: 0.32, rel: ['eye', 0.28, 0.26, 0.22] },
