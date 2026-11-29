@@ -29,7 +29,7 @@ export default class SpareRoom extends Scene {
 
   constructor(ctx: SceneCtx) {
     super(ctx);
-    this.cam = new THREE.PerspectiveCamera(44, ctx.W / ctx.H, 0.01, 60);
+    this.cam = new THREE.PerspectiveCamera(44, ctx.W / ctx.H, 0.01, 60); this.buildHud();
     this.cam.rotation.order = 'YXZ';
   }
 
@@ -94,7 +94,7 @@ export default class SpareRoom extends Scene {
 
   override render(f: Frame, out: THREE.WebGLRenderTarget): PostOverrides {
     const P = this.ctx.params ?? {};
-    const t = story(clamp(P.at !== undefined ? P.at + f.lt : f.t, 0, FILM_END - 1e-4)), s = shotAt(t);
+    const ft = clamp(P.at !== undefined ? P.at + f.lt : f.t, 0, FILM_END - 1e-4), t = story(ft), s = shotAt(t);
     const c: CamPose = P.cam ? { pos: P.cam.pos, look: P.cam.look, fov: P.cam.fov, roll: 0 } : camAt(t);
     this.update(t);
     if (!P.cam && s.track) {
@@ -132,6 +132,8 @@ export default class SpareRoom extends Scene {
     const r = this.ctx.renderer;
     r.setRenderTarget(out); r.setClearColor(0x000000, 1); r.clear(true, true, true);
     if (s.id !== 's18_black') r.render(this.world, this.cam);
+    const cap = (1 - sstep(3.25, 3.6, ft)) + sstep(FILM_END - 0.75, FILM_END - 0.45, ft);
+    if (cap > 0.001) { this.hudMat.opacity = Math.min(1, cap); const ac = r.autoClear; r.autoClear = false; r.render(this.hud, this.hudCam); r.autoClear = ac; }
     r.resetState();
     return this.post(t, s.id);
   }
@@ -179,6 +181,16 @@ export default class SpareRoom extends Scene {
     }
   }
   private eye = new THREE.Vector3(); private beam!: THREE.SpotLight;
+  // the premise, on screen from frame 0 (no narration): one line in the safe core, back again for the loop's last beat
+  private hud = new THREE.Scene(); private hudCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); private hudMat!: THREE.MeshBasicMaterial;
+  private buildHud() {
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256; const g = cv.getContext('2d')!;
+    g.font = 'italic 92px Georgia, "Times New Roman", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 18; g.fillStyle = '#ece3cf'; g.fillText('it counts to ten.', 512, 128); g.fillText('it counts to ten.', 512, 128);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    this.hudMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.21), this.hudMat); m.position.set(0, 0.5, -0.5); this.hud.add(m);
+  }
 
   private post(t: number, id: string): PostOverrides {
     const p = punch(t, [[CUE.headTurn, 0.35], [CUE.eyeOpen, 0.9], [CUE.gap, 0.6], [CUE.lunge, 1.5], [CUE.loop, 0.3]]);
