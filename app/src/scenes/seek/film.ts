@@ -31,9 +31,9 @@ export interface Shot { id: string; t0: number; t1: number; pos: [V3, V3]; look:
 const W = (x: number, y: number, z: number): V3 => [x, y, z];
 const EYE = W(-0.3, 1.2, 1.6);                 // crouched in the wardrobe
 export const SHOTS: Shot[] = [
-  { id: 's1_count7', t0: 0, t1: 1.9, pos: [W(-0.3, 1.46, 1.72), W(-0.29, 1.47, 1.68)], look: [W(0.5, 2.0, -2.6), W(0.52, 2.0, -2.6)], fov: [28, 26], shake: 1, track: ['head', 0.85, 0.85], ex: 2.6 },
+  { id: 's1_count7', t0: 0, t1: 1.9, pos: [W(-0.3, 1.46, 1.72), W(-0.29, 1.47, 1.68)], look: [W(0.5, 2.0, -2.6), W(0.52, 2.0, -2.6)], fov: [22, 20], shake: 1, track: ['head', 0.85, 0.85], ex: 2.6 },
   { id: 's2_nail8', t0: 1.9, t1: 3.6, pos: [W(-0.24, 1.22, 1.70), W(-0.24, 1.22, 1.68)], look: [W(0.62, 1.6, -2.6), W(0.62, 1.58, -2.6)], fov: [20, 17], shake: 1.4, track: ['nail_index', 1, 1], ex: 1.8 },
-  { id: 's3_listen9', t0: 3.6, t1: 5.2, pos: [W(-0.2, 0.5, 1.66), W(-0.2, 0.48, 1.64)], look: [W(0.5, 2.0, -2.4), W(0.5, 2.05, -2.4)], fov: [50, 46], shake: 1, track: ['head', 0.7, 0.8], ex: 1.6 },
+  { id: 's3_listen9', t0: 3.6, t1: 5.2, pos: [W(-0.2, 0.5, 1.66), W(-0.2, 0.48, 1.64)], look: [W(0.5, 2.0, -2.4), W(0.5, 2.05, -2.4)], fov: [40, 36], shake: 1, track: ['head', 0.7, 0.8], ex: 1.6 },
   { id: 's4_strike10', t0: 5.2, t1: 6.6, pos: [W(-0.3, 1.2, 1.70), W(-0.3, 1.2, 1.69)], look: [W(0.45, 1.75, -2.6), W(0.45, 1.75, -2.6)], fov: [30, 27], shake: 0.8, track: ['head', 0.7, 0.7], ex: 1.6 },
   { id: 's5_turn', t0: 6.6, t1: 9.0, pos: [W(-0.3, 1.2, 1.68), W(-0.3, 1.18, 1.72)], look: [W(0.35, 2.05, -2.2), W(0.35, 2.0, -2.2)], fov: [20, 24], shake: 1.2, track: ['head', 1, 1], ex: 1.4 },
   { id: 's6_unfold', t0: 9.0, t1: 11.4, pos: [W(1.68, 1.12, 1.1), W(1.62, 1.08, 0.98)], look: [W(0.2, 1.4, -1.2), W(-0.4, 1.3, -0.6)], fov: [62, 58], shake: 0.8, track: ['chest', 0.5, 0.6] },
