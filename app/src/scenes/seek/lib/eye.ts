@@ -23,7 +23,7 @@ gl_FragColor.rgb *= 1.0 - 0.9 * eyePupil;`).replace('#include <color_fragment>',
   vec2 q = n.xy / max(1.0 - c * 0.35, 0.2);                    // roughly flat coords over the front
   float r = length(n.xy), a = atan(n.y, n.x);
   // sclera: yellowed, bloodshot toward the lids, veins as ridged noise that thicken outward
-  vec3 col = mix(vec3(0.92, 0.88, 0.78), vec3(0.74, 0.64, 0.5), ef(q * 3.0));
+  vec3 col = mix(vec3(0.7, 0.62, 0.48), vec3(0.5, 0.38, 0.26), ef(q * 3.0));
   float v1 = 1.0 - abs(ef(q * 4.5 + 3.0) * 2.0 - 1.0), v2 = 1.0 - abs(ef(q * 9.0 + 11.0) * 2.0 - 1.0);
   float vein = (pow(v1, 18.0) + 0.6 * pow(v2, 22.0)) * smoothstep(0.5, 0.9, r);
   col = mix(col, vec3(0.5, 0.05, 0.03), clamp(vein * 0.8 + 0.3 * smoothstep(0.6, 0.95, r), 0.0, 0.85));

@@ -134,7 +134,7 @@ const twitch = (t: number): P => ({ 'x1aL.z': 0.04 * noise1(t * 3, 1), 'x2aR.z':
 const HIDDEN: Act = { visible: false, pos: [0, -50, 0], yaw: 0, flip: false, rots: [], eye: 0 };
 
 export function seekerAt(t: number): Act {
-  if ((t >= 19.2 && t < 27.0) || (t >= CUE.crawlOut && t < CUE.creak) || (t >= CUE.black + 0.18 && t < CUE.loop)) return HIDDEN;
+  if ((t >= 19.2 && t < 27.0) || (t >= CUE.crawlOut && t < CUE.creak) || (t >= CUE.black + 0.38 && t < CUE.loop)) return HIDDEN;
   const tr = track(t); let pos: V3 = [tr[1], tr[4], tr[2]], yaw = tr[3], p: P, eye = 0, flip = false;
   if (t < 6.6 || t >= CUE.loop) {
     const listen = 0.38 * sstep(CUE.listen, CUE.listen + 0.35, t) * (1 - sstep(4.95, 5.3, t));

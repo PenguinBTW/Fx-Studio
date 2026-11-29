@@ -167,22 +167,23 @@ rasp(CUE.ceiling + 0.1, 0.45, 26, 30, -24, 0, 0.1);
   const r = R(), D = CUE.black - CUE.lunge;
   const Dw = D - 0.19; out(fnoise(r, Dw, (x) => 300 + 2500 * (x / Dw) ** 1.5, 0.5, 'bp', (x) => (x / Dw) ** 2.5 * Math.min(1, (Dw - x) / 0.02), 'pink'), CUE.lunge + 0.02, -27, 0, 0.25);   // rises, then a 0.17 s vacuum before the hit
   out(fnoise(r, 0.42, (x) => 2200 - 1200 * Math.min(1, x / 0.42), 0.45, 'bp', (x) => Math.min(1, x / 0.003) * Math.exp(-x / 0.3) * Math.min(1, (0.42 - x) / 0.06), 'pink'), CUE.black, -8, 0, 0.3);   // the hit's body lives where a phone speaker can play it
-  out(knock(170, [[1, 1, 0.08], [2.3, 0.6, 0.05], [3.9, 0.3, 0.03]], 0.3, r, 0.5), CUE.lunge, -21, 0, 0.4);
+  out(knock(170, [[1, 1, 0.08], [2.3, 0.6, 0.05], [3.9, 0.3, 0.03]], 0.3, r, 0.5), CUE.lunge, -31, 0, 0.4);
   out(fnoise(r, 0.08, () => 2400, 1.2, 'bp', expEnv(0.001, 0.02)), CUE.lunge, -24, 0, 0.4);
 }
 // impact (post: not hit by the blackout), then nothing but your ears ringing as the world comes back mid-count
 {
   const r = R(), add = (s: Float32Array, t: number, g: number) => { norm(s); post.put(s, film(t), db(g), 0); };
-  add(thud(r, 95, 32, 0.22, 0.9), CUE.black, -8); add(thud(r, 260, 140, 0.3, 0.4), CUE.black, -1);   // a body you hear on a phone, not just feel
+  add(thud(r, 95, 32, 0.22, 0.9), CUE.black, -8); add(thud(r, 260, 140, 0.3, 0.4), CUE.black, -6);   // a body you hear on a phone, not just feel
   add(fnoise(r, 0.5, (x) => 1800 - 900 * x / 0.5, 1.1, 'bp', (x) => Math.min(1, x / 0.002) * Math.exp(-x / 0.07), 'pink'), CUE.black, 1);   // the crack of wood and bone in it
   // the tear: a dry ripping shriek of cloth and wood in the phone band, held under the crack
   add(fnoise(r, 0.45, (x) => 2600 - 1300 * Math.min(1, x / 0.4), 2.2, 'bp', (x) => Math.min(1, x / 0.004) * (0.55 + 0.45 * Math.exp(-x / 0.05)) * Math.exp(-x / 0.14), 'pink'), CUE.black, 7); add(fnoise(r, 0.04, () => 3200, 0.6, 'bp', (x) => Math.min(1, x / 0.0004) * Math.exp(-x / 0.008), 'white'), CUE.black, 19);   // the snap itself: a hard attack over the body
   add(fnoise(r, 0.4, (x) => 1700 - 700 * Math.min(1, x / 0.35), 5, 'bp', (x) => Math.min(1, x / 0.006) * Math.exp(-x / 0.12), 'white'), CUE.black + 0.01, 1);
-  add(fnoise(r, 0.4, () => 450, 1.2, 'bp', (x) => Math.min(1, x / 0.003) * Math.exp(-x / 0.12), 'brown'), CUE.black, -2);   // the wood body of the crack
+  add(fnoise(r, 0.4, () => 450, 1.2, 'bp', (x) => Math.min(1, x / 0.003) * Math.exp(-x / 0.12), 'brown'), CUE.black, -6);
+  add(fnoise(r, 0.9, (x) => 3400 - 1100 * x / 0.9 + 140 * Math.sin(2 * Math.PI * 7 * x), 5, 'bp', (x) => Math.min(1, x / 0.005) * Math.min(1, (0.9 - x) / 0.3) * (0.75 + 0.25 * Math.exp(-x / 0.08)), 'pink'), CUE.black, 8); add(fnoise(r, 0.9, (x) => 2300 - 700 * x / 0.9 + 90 * Math.sin(2 * Math.PI * 5.3 * x + 1), 6, 'bp', (x) => Math.min(1, x / 0.008) * Math.min(1, (0.9 - x) / 0.35), 'pink'), CUE.black + 0.01, 5);   // its shriek: 2-4 kHz held for half a second, where a phone speaker lives   // the wood body of the crack
   add(fnoise(r, 0.35, () => 1500, 0.6, 'bp', (x) => Math.min(1, x / 0.002) * Math.exp(-x / 0.09), 'pink'), CUE.black, 4);   // and its split, where a phone can hear it
   for (let k = 0; k < 14; k++) add(knock(500 + 1100 * r(), [[1, 1, 0.03], [2.3 + 0.4 * r(), 0.5, 0.02]], 0.08, r, 0.5), CUE.black + 0.05 + 0.028 * k + 0.012 * r(), -12 - 0.7 * k);   // splinters falling
   for (let k = 0; k < 7; k++) add(fnoise(r, 0.05, () => 1600 + 2400 * r(), 1.4, 'bp', expEnv(0.0008, 0.008 + 0.01 * r()), 'white'), CUE.black + 0.012 * k + 0.02 * r(), -6 - 2 * k);   // splinters
-  add(fnoise(r, 0.6, (x) => 320 + 200 * Math.exp(-x * 6), 1.6, 'bp', (x) => Math.min(1, x / 0.004) * Math.exp(-x / 0.18), 'brown'), CUE.black + 0.003, -9); add(fnoise(r, 1.4, () => 300, 0.4, 'bp', (x) => Math.min(1, x / 0.01) * Math.exp(-x / 0.45)), CUE.black + 0.01, -24); add(fnoise(r, 0.22, (x) => 3000 - 2500 * x / 0.22, 0.8, 'bp', expEnv(0.001, 0.05)), CUE.black, -6);
+  add(fnoise(r, 0.6, (x) => 320 + 200 * Math.exp(-x * 6), 1.6, 'bp', (x) => Math.min(1, x / 0.004) * Math.exp(-x / 0.18), 'brown'), CUE.black + 0.003, -13); add(fnoise(r, 1.4, () => 300, 0.4, 'bp', (x) => Math.min(1, x / 0.01) * Math.exp(-x / 0.45)), CUE.black + 0.01, -24); add(fnoise(r, 0.22, (x) => 3000 - 2500 * x / 0.22, 0.8, 'bp', expEnv(0.001, 0.05)), CUE.black, -6);
 }
 
 // ---------------------------------------------------------------- you: breath and heart
@@ -290,7 +291,7 @@ limit(l, r, -1.8);
 const iHit = Math.floor(film(CUE.black) * SR) - Math.floor(0.03 * SR), capPre = (c: number) => { const a = l.slice(0, iHit), b = r.slice(0, iHit); limit(a, b, c); for (let i = 0; i < iHit; i++) { l[i] = a[i]!; r[i] = b[i]!; } };
 for (let pass = 0; pass < 4; pass++) { const g2 = db(Math.max(0, Math.min(8, -17.5 - lufs(l, r)))); for (let i = 0; i < NL; i++) { l[i]! *= g2; r[i]! *= g2; } limit(l, r, -2.0); capPre(-9.0); }
 { const g3 = db(-2); for (let i = 0; i < iHit; i++) { l[i]! *= g3; r[i]! *= g3; } }
-{ const i0 = Math.floor(film(37.3) * SR), g4 = db(-5); for (let i = i0; i < NL; i++) { const k = g4 * Math.min(1, (i - i0) / (0.3 * SR)); l[i]! *= k; r[i]! *= k; } }   // the loop re-enters at the opening's level, not as a second bang
+{ const i0 = Math.floor(film(CUE.loop) * SR), g4 = db(-5); for (let i = i0; i < NL; i++) { const k = g4 * Math.min(1, (i - i0) / (0.3 * SR)); l[i]! *= k; r[i]! *= k; } }   // the loop re-enters at the opening's level, not as a second bang
 { const rr = R(), f = new SVF(), n = Math.floor(0.2 * SR), i0 = Math.floor(0.015 * SR); for (let i = 0; i < n; i++) { const x = i / SR, y = (1.2 * Math.exp(-x / 0.012) + 1.3 * Math.exp(-x / 0.08)) * f.process(rr() * 2 - 1, 1900, 1.2, 'bp') * Math.min(1, x / 0.0008); l[i0 + i]! += y; r[i0 + i]! += 0.9 * y; } }   // the lid snapping open on the hook: a click a phone can play
 limit(l, r, -2.0);   // gentle: the hit owns the top 6 dB, the rest keeps its quiet   // the hit owns the top 3 dB; sample ceiling -2 keeps true peak under -1   // up to Shorts level; only the hit meets the limiter
 const dir = join(import.meta.dir, '../../public/audio'); mkdirSync(dir, { recursive: true });

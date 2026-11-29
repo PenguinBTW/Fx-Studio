@@ -97,18 +97,17 @@ export default class SpareRoom extends Scene {
     const wrapC = document.createElement('canvas'); wrapC.width = 8; wrapC.height = 128; { const g = wrapC.getContext('2d')!; let y = 0, k = 0; while (y < 128) { const h = 3 + ((k * 7919) % 6); g.fillStyle = k % 2 ? '#2a231d' : '#4e4438'; g.fillRect(0, y, 8, h); y += h; k++; } }   // the Seeker's own wrappings
     const wrapT = new THREE.CanvasTexture(wrapC); wrapT.wrapS = wrapT.wrapT = THREE.RepeatWrapping; wrapT.repeat.set(1, 3); wrapT.colorSpace = THREE.SRGBColorSpace;
     const skin = new THREE.MeshStandardMaterial({ map: wrapT, color: 0x3a332b, roughness: 0.9 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
+    skin.fog = false;
     skin.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `outgoingLight = 0.3 * outgoingLight / (1.0 + 60.0 * outgoingLight); outgoingLight += vec3(0.32, 0.27, 0.21) * 0.012 * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 8.0);
 #include <opaque_fragment>`); };   // a near-silhouette in the beam, rim only
     const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.07, 8, 20), skin); palm.scale.set(1, 1, 0.42); palm.rotation.z = Math.PI / 2; H.add(palm);
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 18), skin); arm.rotation.z = Math.PI / 2; arm.position.x = 0.5; H.add(arm);   // back into the coats
-    const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.026, 16, 12), skin); wrist.position.x = 0.06; H.add(wrist);
-    for (let k = 0; k < 4; k++) {
+        for (let k = 0; k < 4; k++) {
       const base = new THREE.Group(); base.position.set(-0.075, 0, (k - 1.5) * 0.024); H.add(base); this.tfing.push(base); base.scale.x = [1, 1.12, 1.04, 0.84][k]!;
       let par: THREE.Object3D = base;
       for (const [q, [len, rad]] of ([[0.13, 0.0105], [0.1, 0.0085], [0.075, 0.0065]] as [number, number][]).entries()) {
-        const seg = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.8, rad, len, 16), skin); seg.rotation.z = Math.PI / 2; seg.position.x = -len / 2;
-        const kn = new THREE.Mesh(new THREE.SphereGeometry(rad * 1.4, 16, 10), skin); kn.scale.set(1, 0.85, 1);   // knuckle
-        const j = new THREE.Group(); j.add(seg, kn); par.add(j); if (par !== base) j.position.x = -(par.userData.len as number); j.userData.len = len; par = j;
+        const seg = new THREE.Mesh(new THREE.CapsuleGeometry(rad * 0.85, len, 6, 14), skin); seg.scale.set(1, 1, 0.8); seg.rotation.z = Math.PI / 2; seg.position.x = -len / 2;
+                const j = new THREE.Group(); j.add(seg); par.add(j); if (par !== base) j.position.x = -(par.userData.len as number); j.userData.len = len; par = j;
         if (q === 2) { const nl = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.9, 0.03, 6), nailM); nl.rotation.z = Math.PI / 2; nl.position.x = -len - 0.012; j.add(nl); }
       }
     }
@@ -197,9 +196,9 @@ export default class SpareRoom extends Scene {
     rp('curtain_a').rotation.z = 0.01 * noise1(t * 0.4, 3); rp('curtain_b').rotation.z = 0.01 * noise1(t * 0.4, 4);
     // lights: the nightlight hums; the hall light under the door goes out when it leaves the room
     const hum = 0.92 + 0.08 * noise1(t * 7, 5);
-    const nl = t > CUE.black + 0.18 && t < CUE.loop ? 0 : 1;
+    const nl = t > CUE.black + 0.38 && t < CUE.loop ? 0 : 1;
     this.night.intensity = 2.5 * hum * nl * (t >= CUE.underBedPov && t < CUE.crawlOut ? 1.15 : 1); this.nightMat.emissiveIntensity = 2.2 * hum * nl;
-    const hall = t < CUE.black + 0.18 || t >= CUE.loop ? 1 : 0.0;
+    const hall = t < CUE.black + 0.38 || t >= CUE.loop ? 1 : 0.0;
     this.crack.intensity = 6.0 * hall; this.crackMat.emissiveIntensity = 1.6 * hall;
     const dying = hash(Math.floor(t * 9), 7) > 0.8 ? 0.2 : 1; this.lostLens.emissive.setRGB(1, 0.75, 0.45); this.lostLens.emissiveIntensity = 0.35 * dying;
     // the Seeker
@@ -209,15 +208,16 @@ export default class SpareRoom extends Scene {
     if (a.visible) {
       this.holder.position.set(...a.pos); this.holder.rotation.set(a.flip ? Math.PI / 2 : 0, a.yaw, 0, 'YXZ');
       this.seeker.pose(a.rots); this.seeker.eye.scale.set(1, Math.max(0.03, a.eye), 1);   // the lid: shut is a slit
-      const pu = this.seeker.eyeMat.userData.pupil as { value: number } | undefined; if (pu) pu.value = t >= CUE.ceiling && t < CUE.black + 0.18 ? (t >= CUE.black ? 1.25 : lerp(0.32, 1.2, sstep(CUE.lunge, CUE.lunge + 0.08, t))) : t >= CUE.eyeOpen && t < CUE.close ? lerp(0.4, 1.15, sstep(CUE.eyeOpen + 0.5, CUE.eyeOpen + 0.58, t)) : 1;   // pinned, then it sees you
+      const pu = this.seeker.eyeMat.userData.pupil as { value: number } | undefined; if (pu) pu.value = t >= CUE.ceiling && t < CUE.black + 0.38 ? (t >= CUE.black ? lerp(1.2, 0.34, sstep(CUE.black, CUE.black + 0.05, t)) : lerp(0.32, 1.2, sstep(CUE.lunge, CUE.lunge + 0.08, t))) : t >= CUE.eyeOpen && t < CUE.close ? lerp(0.4, 1.15, sstep(CUE.eyeOpen + 0.5, CUE.eyeOpen + 0.58, t)) : 1;   // pinned, then it sees you
       this.seeker.eyeMat.emissive.setRGB(0.35, 0.12, 0.05); this.seeker.eyeMat.emissiveIntensity = 0.02 * a.eye;
       this.holder.updateMatrixWorld(true);
       this.eye.setFromMatrixPosition(this.seeker.eye.matrixWorld);
       // a breath of nightlight caught on its knuckles when it is close to you
       const near = sstep(CUE.fingers - 0.3, CUE.fingers + 0.3, t) * (1 - sstep(CUE.close, CUE.away + 0.3, t)) + sstep(CUE.doorsOpen, CUE.doorsOpen + 0.5, t) * (1 - sstep(CUE.crawlOut - 0.3, CUE.crawlOut, t)) + sstep(CUE.lookUp, CUE.lunge, t) * (t < CUE.black ? 1 : 0) + sstep(CUE.gap - 0.1, CUE.gap + 0.1, t) * (t < CUE.underBedPov ? 1 : 0);
       this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.25, -0.2, 0.3)); this.eyeLight.intensity = 0.1 * near;
-      if (t >= CUE.ceiling && t < CUE.black + 0.18) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.08, -0.24, 0)); this.eyeLight.intensity = 2.6 + 1.2 * sstep(CUE.lunge, CUE.lunge + 0.2, t) + 7 * sstep(CUE.black - 0.06, CUE.black, t); this.eyeLight.color.setHex(t >= CUE.black - 0.06 ? 0xffd8c0 : 0xffc898); this.rim.position.copy(this.eye).add(new THREE.Vector3(0.4, 0.3, 0.15)); this.rim.intensity = 5; }   // and a cold edge off the plaster behind it
-      this.rim.color.setHex(t >= CUE.ceiling && t < CUE.black + 0.18 ? 0x9ab0e0 : 0xffb070);   // lit from below in the hold
+      if (t >= CUE.ceiling && t < CUE.black + 0.38) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.08, -0.24, 0)); this.eyeLight.intensity = 0.9 + 0.5 * sstep(CUE.lunge, CUE.lunge + 0.2, t) + 0.6 * sstep(CUE.black - 0.06, CUE.black, t); this.eyeLight.color.setHex(t >= CUE.black - 0.06 ? 0xff9050 : 0xffc898); this.rim.position.copy(this.eye).add(new THREE.Vector3(0.4, 0.3, 0.15)); this.rim.intensity = 5; }   // and a cold edge off the plaster behind it
+      this.eyeLight.distance = t >= CUE.ceiling && t < CUE.black + 0.38 ? 0.55 : 1.4;
+      this.rim.color.setHex(t >= CUE.ceiling && t < CUE.black + 0.38 ? 0x9ab0e0 : 0xffb070);   // lit from below in the hold
     }
   }
   private eye = new THREE.Vector3(); private beam!: THREE.SpotLight;
@@ -239,8 +239,8 @@ export default class SpareRoom extends Scene {
     const p = punch(t, [[CUE.headTurn, 0.35], [CUE.eyeOpen, 0.9], [CUE.gap, 0.6], [CUE.lunge, 1.5], [CUE.loop, 0.3]]);
     const scared = sstep(CUE.fingers, CUE.eyeOpen, t) * (1 - sstep(CUE.away, CUE.lookDown, t)) + sstep(CUE.lookUp, CUE.lunge, t);
     return {
-      exposure: ((this.ctx.params?.exposure as number | undefined) ?? 4.0) * (shotAt(t).ex ?? 1) * (t >= CUE.black && t < CUE.black + 0.04 ? 1.5 : 1), grain: 0.07 + 0.03 * scared, ca: 1.3 + 1.5 * scared, vignette: t >= CUE.lunge && t < CUE.black + 0.18 ? 1.15 : 0.55 + 0.1 * scared,
-      bloom: t >= CUE.lunge && t < CUE.black + 0.18 ? 0.12 : 0.3, bloomThreshold: 1.0, bloomKnee: 0.6, bloomRadius: 0.7, halation: t >= CUE.lunge && t < CUE.black + 0.18 ? 0 : 0.15, toneMap: 'agx', toneMapHue: 0.35,
+      exposure: ((this.ctx.params?.exposure as number | undefined) ?? 4.0) * (shotAt(t).ex ?? 1) * (t >= CUE.black && t < CUE.black + 0.04 ? 1.5 : 1), grain: 0.07 + 0.03 * scared, ca: 1.3 + 1.5 * scared, vignette: t >= CUE.lunge && t < CUE.black + 0.38 ? 1.15 : 0.55 + 0.1 * scared,
+      bloom: t >= CUE.lunge && t < CUE.black + 0.38 ? 0.12 : 0.3, bloomThreshold: 1.0, bloomKnee: 0.6, bloomRadius: 0.7, halation: t >= CUE.lunge && t < CUE.black + 0.38 ? 0 : 0.15, toneMap: 'agx', toneMapHue: 0.35,
       hud: 0, frame: 0, metricReadout: 0, fade: id === 's18_black' ? 1 : 0, ...p,
     } as PostOverrides;
   }

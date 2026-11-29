@@ -8,7 +8,7 @@ export type V3 = [number, number, number];
  *  a 0.55 s flash of the eye first (a flash-forward, so it has no inverse), the count told at 1.8x, the head turn at 1.2x,
  *  the crawl-out and the door tightened, the lunge stretched so it reads, then after 0.25 s of black it smashes back into the count. */
 const SEG: [number, number, number, number][] = [];
-{ let f = 0; for (const [s0, s1, d] of [[17.0, 17.35, 0.55], [0, 6.6, 3.1], [6.6, 9.0, 2.0], [9.0, 12.2, 3.6], [12.2, 23.45, 12.05], [24.6, 27.0, 2.4], [27.0, 30.0, 2.8], [30.0, 32.4, 2.35], [32.4, 34.4, 1.05], [34.4, 34.9, 0.9], [35.5, 36.25, 1.55], [36.25, 36.6, 0.45], [36.6, 37.3, 0.7], [39.0, 40.5, 1.5]] as [number, number, number][]) { SEG.push([f, f + d, s0, s1]); f += d; } }
+{ let f = 0; for (const [s0, s1, d] of [[17.0, 17.35, 0.55], [0, 6.6, 3.1], [6.6, 9.0, 2.0], [9.0, 12.2, 3.6], [12.2, 23.45, 12.05], [24.6, 27.0, 2.4], [27.0, 30.0, 2.8], [30.0, 32.4, 2.35], [32.4, 34.4, 1.05], [34.4, 34.9, 0.9], [35.5, 36.25, 1.55], [36.25, 36.6, 0.45], [36.6, 37.1, 0.75], [39.0, 40.5, 1.45]] as [number, number, number][]) { SEG.push([f, f + d, s0, s1]); f += d; } }
 const INV = SEG.slice(1);                       // the flash-forward is not where the story happens
 const at = (g: [number, number, number, number], t: number) => g[2] + (t - g[0]) * (g[3] - g[2]) / (g[1] - g[0]);
 const ta = (g: [number, number, number, number], s: number) => g[0] + (s - g[2]) * (g[1] - g[0]) / (g[3] - g[2]);
@@ -51,9 +51,9 @@ export const SHOTS: Shot[] = [
   { id: 's17_ceiling', t0: 34.72, t1: 35.0, pos: [W(1.05, 1.52, -1.76), W(0.9, 1.46, -1.76)], look: [W(2.0, 1.1, -1.86), W(1.9, 2.05, -1.8)], fov: [46, 60], shake: 1.5, ease: [0.1, 0.8], track: ['eye', 0, 1], ex: 2.4 },
   // the lunge: the camera rides the face's own axis, so whatever it does it comes straight down the lens
   // the hold: face-on to it, lit from below, creeping in on its own axis
-  { id: 's17_hold', t0: 35.0, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [54, 36], shake: 1.2, ex: 0.32, rel: ['eye', 0.28, 0.26, 0.22] },
-  { id: 's17_lunge', t0: 36.3, t1: 36.78, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [50, 30], shake: 2.4, ease: [0, 0.42], ex: 2.2, rel: ['eye', 0.42, 0.42, 0.21, 1] },
-  { id: 's18_black', t0: 36.78, t1: 37.1, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [60, 60], shake: 0 },
+  { id: 's17_hold', t0: 35.0, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [54, 36], shake: 1.2, ex: 0.26, rel: ['eye', 0.28, 0.26, 0.22] },
+  { id: 's17_lunge', t0: 36.3, t1: 36.98, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [50, 20], shake: 2.4, ease: [0, 0.42], ex: 0.85, rel: ['eye', 0.42, 0.42, 0.21, 1] },
+  { id: 's18_black', t0: 36.98, t1: 37.1, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [60, 60], shake: 0 },
   { id: 's19_loop', t0: 39.0, t1: STORY_END, pos: [W(-0.29, 1.48, 1.66), W(-0.3, 1.46, 1.72)], look: [W(0.45, 1.95, -2.6), W(0.5, 2.0, -2.6)], fov: [24, 22], shake: 1, track: ['head', 0.85, 0.85], ex: 2.6 },
 ];
 void EYE;
