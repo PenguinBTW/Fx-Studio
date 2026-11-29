@@ -238,6 +238,11 @@ function loopBed(gDb: number, f: (t: number) => number, target: Bus) {
 const mixInto = (dst: Bus, l: Float32Array, r: Float32Array) => { for (let i = 0; i < LEN; i++) { dst.l[i] += l[i]!; dst.r[i] += r[i]!; } };
 { const [l, r] = freeverb(roomW.l, roomW.r, 0.78, 0.45, 1); mixInto(room, l, r); }
 { const [l, r] = freeverb(bodyW.l, bodyW.r, 0.35, 0.8, 1); mixInto(body, l, r); }
+// the room is around you, not in front of you: a short decorrelated side signal (no lows) widens room and coats
+for (const [b, ms, k] of [[room, 0.011, 0.45], [body, 0.017, 0.3]] as [Bus, number, number][]) {
+  const d = Math.round(ms * SR), f = new SVF(), m = new Float32Array(LEN); for (let i = 0; i < LEN; i++) m[i] = 0.5 * (b.l[i]! + b.r[i]!);
+  for (let i = 0; i < LEN; i++) { const x = f.process(i >= d ? m[i - d]! : 0, 350, 0.7, 'hp') * k; b.l[i]! += x; b.r[i]! -= x; }
+}
 // silence first: everything drops to near silence for half a second before each scare, then it hits
 for (let i = 0; i < LEN; i++) {
   const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.6, a - 0.5, t) * (1 - ramp(a, a + 0.02, t)), v = 1 - 0.965 * Math.max(w(CUE.eyeOpen), w(CUE.lunge));   // not dead air: the wardrobe's own hush stays

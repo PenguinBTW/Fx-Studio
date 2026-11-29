@@ -10,7 +10,7 @@ from _bl import *
 from mathutils import Vector
 reset()
 skin = mat('seeker_skin', (0.78, 0.74, 0.66), 0.7)
-hand = mat('seeker_hand', (0.55, 0.55, 0.53), 0.55)
+hand = mat('seeker_hand', (0.6, 0.53, 0.45), 0.55)
 nail = mat('seeker_nail', (0.42, 0.38, 0.3), 0.35)
 J, R, E = {}, {}, []
 def j(n, p, r, rr=None): J[n] = Vector(p); R[n] = (r, rr if rr else r)
