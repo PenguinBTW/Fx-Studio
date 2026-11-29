@@ -20,7 +20,7 @@ You are hiding in the wardrobe. Beat sheet and retention notes: `plan.md`.
 blender -b -P src/scenes/seek/assets/room/build.py
 blender -b -P src/scenes/seek/assets/seeker/build.py
 bun run assets:check seek
-# audio (procedural, deterministic; output is gitignored)
+# audio (procedural, deterministic; committed at app/public/audio/seek_mix.wav)
 bun scripts/seek/sound.ts            # -> public/audio/seek_mix.wav
 # stills / video
 bun scripts/render.ts stills --project seek --t 0.8,16.6,36.4 --out out/seek

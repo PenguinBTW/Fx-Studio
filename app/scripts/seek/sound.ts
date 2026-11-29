@@ -4,7 +4,7 @@
 // hangers, doors, the Lull lullaby on a music box winding down in another room, and the impact. Reads film.ts (one clock).
 // Everything outside the wardrobe is heard through its doors (muffled) until you crawl out under the bed. The mix is
 // circular: whatever rings past FILM_END is folded onto the start, so the end plays straight into the opening.
-//   bun scripts/seek/sound.ts   →  app/public/audio/seek_mix.wav (gitignored)
+//   bun scripts/seek/sound.ts   →  app/public/audio/seek_mix.wav (committed, like lull_mix.wav; force-add after regenerating)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { encodeWav, SVF, Noise } from '../sfx/synth';
