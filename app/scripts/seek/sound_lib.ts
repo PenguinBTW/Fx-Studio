@@ -56,6 +56,19 @@ export function struck(f: number, partials: [number, number, number][], dur: num
     return s * Math.min(1, t / 0.0015) + (i < c.length ? c[i]! * clickAmt : 0);
   });
 }
+/** Struck object with the physics of one: a short noise burst rings a few damped 2-pole modes, each detuned per hit,
+ *  so wood, plastic and wire knock rather than beep. Same arguments as struck(). */
+export function knock(f: number, partials: [number, number, number][], dur: number, rng: Rng, clickAmt = 0.15) {
+  const n = N(dur), o = new Float32Array(n), ex = fnoise(rng, 0.004 + 0.003 * rng(), () => 3000 + 3000 * rng(), 0.6, 'lp', expEnv(0.0004, 0.0012), 'pink');
+  for (const [r, a, d] of partials) {
+    const fr = f * r * (1 + 0.06 * (rng() - 0.5)), w = TAU * Math.min(fr, SR * 0.45) / SR, dd = Math.min(d, 0.06) * (0.7 + 0.6 * rng()), R = Math.exp(-1 / (dd * SR)), c1 = 2 * R * Math.cos(w), c2 = -R * R, g = a * (1 - R) * 4;
+    let y1 = 0, y2 = 0;
+    for (let i = 0; i < n; i++) { const x = i < ex.length ? ex[i]! : 0, y = c1 * y1 + c2 * y2 + x; y2 = y1; y1 = y; o[i] += y * g; }
+  }
+  const c = fnoise(rng, 0.006, () => 3500, 0.7, 'lp', expEnv(0.0004, 0.0015), 'pink');
+  for (let i = 0; i < c.length && i < n; i++) o[i] += c[i]! * clickAmt * 0.5;
+  return o;
+}
 export const MUSICBOX: [number, number, number][] = [[1, 1, 1.6], [2.01, 0.18, 0.7], [5.43, 0.26, 0.32], [8.93, 0.1, 0.16], [13.3, 0.05, 0.08]];
 export const CHIME: [number, number, number][] = [[1, 1, 2.6], [2.76, 0.45, 1.2], [5.4, 0.25, 0.6], [8.93, 0.12, 0.3]];
 

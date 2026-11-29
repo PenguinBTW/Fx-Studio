@@ -94,17 +94,21 @@ export default class SpareRoom extends Scene {
     box(T, [-0.5, 0.08, w1 - 0.05], [0.5, 0.3, w1], slit);
     const fl = this.slitLight = new THREE.PointLight(0xffa060, 0.5, 6, 2); fl.position.set(0, 0.3, w1 - 0.4); T.add(fl);
     // a long grey hand that slides out from between the coats into your beam, fingers feeling for you
-    const skin = new THREE.MeshStandardMaterial({ color: 0x5e5850, roughness: 0.7 }), H = this.thand;
-    const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.09, 6, 12), skin); palm.scale.set(1, 1, 0.45); palm.rotation.z = Math.PI / 2; H.add(palm);
+    const skin = new THREE.MeshStandardMaterial({ color: 0x6b6156, roughness: 0.62 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
+    const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.07, 6, 12), skin); palm.scale.set(1, 1, 0.42); palm.rotation.z = Math.PI / 2; H.add(palm);
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 10), skin); arm.rotation.z = Math.PI / 2; arm.position.x = 0.5; H.add(arm);   // back into the coats
+    const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), skin); wrist.position.x = 0.06; H.add(wrist);
     for (let k = 0; k < 4; k++) {
-      const base = new THREE.Group(); base.position.set(-0.09, 0, (k - 1.5) * 0.026); H.add(base); this.tfing.push(base);
+      const base = new THREE.Group(); base.position.set(-0.075, 0, (k - 1.5) * 0.024); H.add(base); this.tfing.push(base);
       let par: THREE.Object3D = base;
-      for (const [len, rad] of [[0.15, 0.01], [0.12, 0.0085], [0.09, 0.007]] as [number, number][]) {
-        const seg = new THREE.Mesh(new THREE.CapsuleGeometry(rad, len, 4, 10), skin); seg.rotation.z = Math.PI / 2; seg.position.x = -len / 2;
-        const j = new THREE.Group(); j.add(seg); par.add(j); if (par !== base) j.position.x = -(par.userData.len as number); j.userData.len = len; par = j;
+      for (const [q, [len, rad]] of ([[0.13, 0.0105], [0.1, 0.0085], [0.075, 0.0065]] as [number, number][]).entries()) {
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.8, rad, len, 8), skin); seg.rotation.z = Math.PI / 2; seg.position.x = -len / 2;
+        const kn = new THREE.Mesh(new THREE.SphereGeometry(rad * 1.4, 8, 6), skin); kn.scale.set(1, 0.85, 1);   // knuckle
+        const j = new THREE.Group(); j.add(seg, kn); par.add(j); if (par !== base) j.position.x = -(par.userData.len as number); j.userData.len = len; par = j;
+        if (q === 2) { const nl = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.9, 0.03, 6), nailM); nl.rotation.z = Math.PI / 2; nl.position.x = -len - 0.012; j.add(nl); }
       }
     }
-    H.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.castShadow = true; }); H.visible = false; T.add(H);
+    H.visible = false; T.add(H);
     T.visible = false; this.world.add(T);
   }
 
@@ -176,8 +180,9 @@ export default class SpareRoom extends Scene {
     const blk = t > 25.3 && t < 25.62 ? 0.04 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
     // ...and comes down the corridor at you: the coats swing as it passes, far to near
     { const u = sstep(24.35, 24.6, t) * (1 - sstep(25.45, 25.7, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
-      H.position.set(lerp(0.52, 0.16, u), 0.74 - 0.04 * Math.sin(t * 7), 4.4); H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
-      this.tfing.forEach((b, k) => { const c = 0.35 + 0.25 * Math.sin(t * 9 + k * 1.3); b.rotation.y = (k - 1.5) * 0.22 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
+      const g = sstep(25.0, 25.3, t);   // it feels along the beam, then snatches at the lens
+      H.position.set(lerp(0.52, 0.16, u) - 0.06 * g, 0.74 - 0.04 * Math.sin(t * 7) * (1 - g), lerp(4.4, 4.05, g)); H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
+      this.tfing.forEach((b, k) => { const c = lerp(0.3 + 0.25 * Math.sin(t * 9 + k * 1.3), 1.15 + 0.08 * k, g); b.rotation.y = (k - 1.5) * 0.22 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
     for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; c.rotation.x = 0.5 * sw; c.rotation.z = sw; }
     this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.ceiling ? 1.5 * (1 - 0.6 * sstep(CUE.lookUp, CUE.ceiling, t)) : 0;
     // the door knob turns by itself (someone on the other side), then stops
@@ -198,7 +203,7 @@ export default class SpareRoom extends Scene {
     if (a.visible) {
       this.holder.position.set(...a.pos); this.holder.rotation.set(a.flip ? Math.PI / 2 : 0, a.yaw, 0, 'YXZ');
       this.seeker.pose(a.rots); this.seeker.eye.scale.set(1, Math.max(0.03, a.eye), 1);   // the lid: shut is a slit
-      const pu = this.seeker.eyeMat.userData.pupil as { value: number } | undefined; if (pu) pu.value = t >= CUE.ceiling && t < CUE.black ? lerp(0.32, 1.2, sstep(CUE.lunge, CUE.lunge + 0.08, t)) : 1;
+      const pu = this.seeker.eyeMat.userData.pupil as { value: number } | undefined; if (pu) pu.value = t >= CUE.ceiling && t < CUE.black ? lerp(0.32, 1.2, sstep(CUE.lunge, CUE.lunge + 0.08, t)) : t >= CUE.eyeOpen && t < CUE.close ? lerp(0.4, 1.15, sstep(CUE.eyeOpen + 0.5, CUE.eyeOpen + 0.58, t)) : 1;   // pinned, then it sees you
       this.seeker.eyeMat.emissive.setRGB(0.35, 0.12, 0.05); this.seeker.eyeMat.emissiveIntensity = 0.02 * a.eye;
       this.holder.updateMatrixWorld(true);
       this.eye.setFromMatrixPosition(this.seeker.eye.matrixWorld);
