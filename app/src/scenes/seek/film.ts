@@ -8,7 +8,7 @@ export type V3 = [number, number, number];
  *  a 0.55 s flash of the eye first (a flash-forward, so it has no inverse), the count told at 1.8x, the head turn at 1.2x,
  *  the crawl-out and the door tightened, the lunge stretched so it reads, then after 0.25 s of black it smashes back into the count. */
 const SEG: [number, number, number, number][] = [];
-{ let f = 0; for (const [s0, s1, d] of [[17.0, 17.35, 0.55], [0, 6.6, 3.6], [6.6, 9.0, 2.0], [9.0, 27.0, 18.0], [27.0, 30.0, 2.2], [30.0, 32.4, 2.35], [32.4, 34.4, 1.65], [34.4, 36.25, 2.45], [36.25, 36.6, 0.45], [36.6, 36.85, 0.25], [39.0, 40.5, 1.5]] as [number, number, number][]) { SEG.push([f, f + d, s0, s1]); f += d; } }
+{ let f = 0; for (const [s0, s1, d] of [[17.0, 17.35, 0.55], [0, 6.6, 3.1], [6.6, 9.0, 2.0], [9.0, 27.0, 18.0], [27.0, 30.0, 2.7], [30.0, 32.4, 2.35], [32.4, 34.4, 1.65], [34.4, 36.25, 2.45], [36.25, 36.6, 0.45], [36.6, 36.85, 0.25], [39.0, 40.5, 1.5]] as [number, number, number][]) { SEG.push([f, f + d, s0, s1]); f += d; } }
 const INV = SEG.slice(1);                       // the flash-forward is not where the story happens
 const at = (g: [number, number, number, number], t: number) => g[2] + (t - g[0]) * (g[3] - g[2]) / (g[1] - g[0]);
 const ta = (g: [number, number, number, number], s: number) => g[0] + (s - g[2]) * (g[1] - g[0]) / (g[3] - g[2]);
@@ -39,7 +39,7 @@ export const SHOTS: Shot[] = [
   { id: 's6_unfold', t0: 9.0, t1: 11.4, pos: [W(1.68, 1.12, 1.1), W(1.62, 1.08, 0.98)], look: [W(0.2, 1.4, -1.2), W(-0.4, 1.3, -0.6)], fov: [62, 58], shake: 0.8, track: ['chest', 0.5, 0.6] },
   { id: 's7_underbed', t0: 11.4, t1: 13.6, ex: 3.4, pos: [W(-0.12, 0.62, 1.62), W(-0.12, 0.6, 1.6)], look: [W(-1.3, 0.35, 0.2), W(-1.35, 0.3, 0.3)], fov: [34, 30], shake: 1, track: ['head', 0.9, 0.9] },
   { id: 's8_rise', t0: 13.6, t1: 15.4, pos: [W(-0.3, 1.2, 1.7), W(-0.3, 1.2, 1.72)], look: [W(-0.9, 1.9, 0.0), W(0.0, 1.8, 0.6)], fov: [46, 54], shake: 1.6, track: ['head', 0.8, 0.8], ex: 2.0 },
-  { id: 's9_eye', t0: 15.4, t1: 18.4, pos: [W(-0.34, 1.24, 1.70), W(-0.34, 1.25, 1.72)], look: [W(-0.34, 1.3, 1.2), W(-0.34, 1.32, 1.2)], fov: [60, 52], shake: 1.8, track: ['eye', 1, 1], ex: 0.75 },
+  { id: 's9_eye', t0: 15.4, t1: 18.4, pos: [W(-0.34, 1.24, 1.70), W(-0.34, 1.25, 1.72)], look: [W(-0.34, 1.3, 1.2), W(-0.34, 1.32, 1.2)], fov: [58, 38], shake: 1.8, track: ['eye', 1, 1], ex: 0.75 },
   { id: 's10_away', t0: 18.4, t1: 19.2, pos: [W(-0.34, 1.24, 1.70), W(-0.36, 1.16, 1.66)], look: [W(-0.34, 1.3, 1.2), W(-0.2, 1.5, -0.6)], fov: [52, 50], shake: 1.2, track: ['head', 0.6, 0] },
   { id: 's11_torches', t0: 19.2, t1: 21.6, pos: [W(-0.28, 1.1, 1.66), W(0.02, 0.92, 1.7)], look: [W(0.05, 0.4, 1.3), W(0.0, 0.08, 1.75)], fov: [52, 56], shake: 0.9 },
   { id: 's12_back', t0: 21.6, t1: 24.0, pos: [W(0.0, 0.62, 1.62), W(0.0, 0.52, 1.86)], look: [W(0.25, 0.5, 2.3), W(0.1, 0.45, 3.0)], fov: [70, 62], shake: 1, ex: 2.2 },
@@ -50,7 +50,7 @@ export const SHOTS: Shot[] = [
   { id: 's17_ceiling', t0: 34.4, t1: 35.0, pos: [W(1.05, 1.52, -1.76), W(0.9, 1.46, -1.76)], look: [W(2.0, 1.1, -1.86), W(1.9, 2.05, -1.8)], fov: [46, 60], shake: 1.5, ease: [0.3, 0.7], track: ['eye', 0, 1], ex: 2.4 },
   // the lunge: the camera rides the face's own axis, so whatever it does it comes straight down the lens
   // the hold: face-on to it, lit from below, creeping in on its own axis
-  { id: 's17_hold', t0: 35.0, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [62, 56], shake: 1.2, ex: 0.55, rel: ['eye', 0.5, 0.42, 0.22] },
+  { id: 's17_hold', t0: 35.0, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [62, 56], shake: 1.2, ex: 0.4, rel: ['eye', 0.5, 0.42, 0.22] },
   { id: 's17_lunge', t0: 36.3, t1: 36.6, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [50, 30], shake: 2.4, ease: [0, 0.5], ex: 1.5, rel: ['eye', 0.42, 0.42, 0.22, 1] },
   { id: 's18_black', t0: 36.6, t1: 37.1, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [60, 60], shake: 0 },
   { id: 's19_loop', t0: 39.0, t1: STORY_END, pos: [W(-0.29, 1.48, 1.66), W(-0.3, 1.46, 1.72)], look: [W(0.45, 1.95, -2.6), W(0.5, 2.0, -2.6)], fov: [33, 28], shake: 1, track: ['head', 0.85, 0.85], ex: 2.6 },

@@ -37,7 +37,7 @@ function scratch(t: number, dur: number, g: number, bright = 1, pan = 0.22) {
     const hi = a.process(w, 2600, 1.4, 'bp') + 0.7 * bright * b.process(w, 4200, 1.8, 'bp'), paper = d.process(w, 1150, 0.9, 'bp'), crumble = c.process(r() < 0.004 ? 6 * (r() - 0.5) : 0, 700, 3, 'bp');
     // the nail itself: a narrow stick-slip squeal whose pitch wanders with the stroke
     wd = Math.max(0, Math.min(1, wd + (r() - 0.5) * 0.01)); ph += (480 + 420 * wd) / SR; let imp = 0; if (ph >= 1) { ph -= 1; if (r() > 0.15) imp = (0.5 + 0.5 * r()) * (r() < 0.5 ? 1 : -1); }
-    const sq = e2.process(imp, 1800 + 1400 * wd, 18, 'bp');
+    const sq = e2.process(imp, 1800 + 1400 * wd, 5, 'bp');
     return (0.5 * hi * Math.min(1.5, e) + 0.4 * paper * Math.min(1, e) + 0.5 * crumble + 0.9 * sq * Math.min(1, 0.3 + e)) * env;
   }), t, g, pan, 0.22);
   out(thud(r, 260, 150, 0.012, 0.6), t - 0.006, g - 9, pan, 0.2);   // the fingertip landing on the wall
@@ -95,8 +95,8 @@ function heart(t: number, g: number) { const r = R(), j = 0.04 * (r() - 0.5); fo
 const whoosh = (t: number, dur: number, g: number, pan = 0) => { const r = R(); out(fnoise(r, dur, (x) => 250 + 1800 * (x / dur) ** 2, 0.9, 'bp', (x) => (x / dur) ** 2.2 * Math.min(1, (dur - x) / 0.04), 'pink'), t, g, pan, 0.2); };
 
 // ---------------------------------------------------------------- the count (scratches) and the Seeker
-CUE.scratch.forEach((t, i) => scratch(t, i === 3 ? 0.5 : 0.42, i === 3 ? -8 : i === 1 ? -9 : -11, i === 1 ? 1.3 : 1));
-scratch(CUE.scratchEnd, 0.42, -8);                                        // #6 after the loop → #7 at frame 0
+CUE.scratch.forEach((t, i) => scratch(t, i === 3 ? 0.5 : 0.42, i === 3 ? -17 : i === 1 ? -15 : -16, i === 1 ? 1.3 : 1));
+scratch(CUE.scratchEnd, 0.42, -13);                                        // #6 after the loop → #7 at frame 0
 rasp(CUE.scratch[3]! + 0.55, 0.9, 32, 26, -24, 0.2, 0.15);                 // after ten: a long dry exhale
 pop(CUE.headTurn, -18, 0.2); pop(CUE.headTurn + 0.21, -21, 0.2); creak(CUE.headTurn + 0.05, 0.7, 60, 40, -26, 0.2, 0.3);
 pop(CUE.bodyTurn, -19, 0.15); pop(CUE.bodyTurn + 0.33, -22, 0.1);
@@ -164,6 +164,8 @@ rasp(CUE.ceiling + 0.1, 0.45, 26, 30, -24, 0, 0.1);
   const r = R(), add = (s: Float32Array, t: number, g: number) => { norm(s); post.put(s, film(t), db(g), 0); };
   add(thud(r, 95, 32, 0.22, 0.9), CUE.black, -8); add(thud(r, 260, 140, 0.3, 0.4), CUE.black, -1);   // a body you hear on a phone, not just feel
   add(fnoise(r, 0.5, (x) => 1800 - 900 * x / 0.5, 1.1, 'bp', (x) => Math.min(1, x / 0.002) * Math.exp(-x / 0.07), 'pink'), CUE.black, 1);   // the crack of wood and bone in it
+  add(fnoise(r, 0.4, () => 450, 1.2, 'bp', (x) => Math.min(1, x / 0.003) * Math.exp(-x / 0.12), 'brown'), CUE.black, -2);   // the wood body of the crack
+  for (let k = 0; k < 14; k++) add(knock(500 + 1100 * r(), [[1, 1, 0.03], [2.3 + 0.4 * r(), 0.5, 0.02]], 0.08, r, 0.5), CUE.black + 0.05 + 0.028 * k + 0.012 * r(), -12 - 0.7 * k);   // splinters falling
   for (let k = 0; k < 7; k++) add(fnoise(r, 0.05, () => 1600 + 2400 * r(), 1.4, 'bp', expEnv(0.0008, 0.008 + 0.01 * r()), 'white'), CUE.black + 0.012 * k + 0.02 * r(), -6 - 2 * k);   // splinters
   add(fnoise(r, 0.6, (x) => 320 + 200 * Math.exp(-x * 6), 1.6, 'bp', (x) => Math.min(1, x / 0.004) * Math.exp(-x / 0.18), 'brown'), CUE.black + 0.003, -9); add(fnoise(r, 1.4, () => 300, 0.4, 'bp', (x) => Math.min(1, x / 0.01) * Math.exp(-x / 0.45)), CUE.black + 0.01, -24); add(fnoise(r, 0.22, (x) => 3000 - 2500 * x / 0.22, 0.8, 'bp', expEnv(0.001, 0.05)), CUE.black, -6);
 }
@@ -181,7 +183,7 @@ rasp(CUE.ceiling + 0.1, 0.45, 26, 30, -24, 0, 0.1);
   for (let t = CUE.crawl; t < CUE.underBedPov - 0.4; t += 1.1) { B.push([t, 0.3, true, -22, 0]); B.push([t + 0.45, 0.35, false, -24, 0]); }
   B.push([CUE.gap + 0.08, 0.25, true, -16, 0]);
   B.push([CUE.lookBack + 0.05, 1.1, false, -21, 0.9]); shallow(CUE.gone + 1.0, CUE.creak - 0.2, -25, 0.9);
-  B.push([CUE.lookUp - 0.05, 0.32, true, -11, 0.3]);                                    // the gasp
+  B.push([CUE.lookUp - 0.05, 0.32, true, -17, 0.3]);                                    // the gasp
   for (const [t, d, i, g, s] of B) breath(t, d, i, g, s);
   // heart: only once you start holding your breath; races at the slats and under the ceiling
   const bpm = (t: number) => (t < CUE.silence ? 0 : t < CUE.fingers ? 70 + 25 * ramp(CUE.silence, CUE.fingers, t) : t < CUE.away ? 120 : t < CUE.crawl ? 110 - 20 * ramp(CUE.away, CUE.crawl, t) : t < CUE.creak ? 95 : t < CUE.black ? 140 : 0);
@@ -217,7 +219,11 @@ function bowed(a: number, b: number, notes: number[], lvl: (t: number) => number
 
 // the flash of the eye at frame 0 (a flash-forward: placed in film time) - your gasp, the lid, a dull knock in the wood
 { const r = R(), at = (b: Bus, x: Float32Array, ft: number, g: number) => { norm(x); b.put(x, ft, db(g), 0); };
-  at(body, fnoise(r, 0.34, () => 1300, 0.9, 'bp', (x) => Math.min(1, x / 0.02) * Math.exp(-x / 0.11), 'pink'), 0.0, -12); at(room, fnoise(r, 0.05, () => 900, 2, 'bp', expEnv(0.002, 0.012)), 0.02, -22); at(room, thud(r, 120, 70, 0.08, 0.1), 0.0, -14); }
+  at(body, fnoise(r, 0.34, () => 1700, 0.5, 'lp', (x) => Math.min(1, x / 0.03) * Math.exp(-x / 0.1), 'pink'), 0.0, -17); at(room, thud(r, 120, 70, 0.08, 0.1), 0.0, -14); }
+
+// the hand in the coats: cloth dragged, then the knuckles as it snatches
+out(fnoise(R(), 0.5, () => 1100, 0.7, 'bp', (x) => Math.sin(Math.PI * x / 0.5) ** 2 * (0.6 + 0.4 * Math.sin(x * 47)), 'pink'), 24.3, -21, 0.3, 0.2);
+for (let k = 0; k < 3; k++) pop(25.25 + 0.05 * k, -17 - 2 * k, 0.15);
 
 // ---------------------------------------------------------------- beds (made circular so the seam has no join)
 function loopBed(gDb: number, f: (t: number) => number, target: Bus) {
@@ -246,11 +252,11 @@ for (const [b, ms, k] of [[room, 0.011, 0.45], [body, 0.017, 0.3]] as [Bus, numb
 }
 // silence first: everything drops to near silence for half a second before each scare, then it hits
 for (let i = 0; i < LEN; i++) {
-  const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.6, a - 0.5, t) * (1 - ramp(a, a + 0.02, t)), v = 1 - 0.965 * Math.max(w(CUE.eyeOpen), w(CUE.lunge));   // not dead air: the wardrobe's own hush stays
+  const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.9, a - 0.8, t) * (1 - ramp(a, a + 0.02, t)), v = 1 - 0.995 * Math.max(w(CUE.eyeOpen), w(CUE.lunge));   // not dead air: the wardrobe's own hush stays
   room.l[i]! *= v; room.r[i]! *= v; body.l[i]! *= v; body.r[i]! *= v;
 }
 // ...but the held breath is not a dropout: low wardrobe air (~-50 dBFS) under each gap
-{ const r = R(), nz = new Noise(r, 'pink'), f = new SVF(); for (let i = 0; i < LEN; i++) { const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.6, a - 0.5, t) * (1 - ramp(a, a + 0.02, t)), a = 0.006 * Math.max(w(CUE.eyeOpen), w(CUE.lunge)), y = f.process(nz.next(), 420, 0.6, 'lp') * a; body.l[i] += y; body.r[i] += y * 0.9; } }
+{ const r = R(), nz = new Noise(r, 'pink'), f = new SVF(); for (let i = 0; i < LEN; i++) { const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.9, a - 0.8, t) * (1 - ramp(a, a + 0.02, t)), a = 0.0015 * Math.max(w(CUE.eyeOpen), w(CUE.lunge)), y = f.process(nz.next(), 420, 0.6, 'lp') * a; body.l[i] += y; body.r[i] += y * 0.9; } }
 // heard through the doors until you come out under the bed (darker still from behind the coats)
 {
   const fl = [new SVF(), new SVF()], fc = (t: number) => {
@@ -260,7 +266,7 @@ for (let i = 0; i < LEN; i++) {
   for (let i = 0; i < LEN; i++) { const c = fc(story((i / SR) % L)); room.l[i] = fl[0]!.process(room.l[i]!, c, 0.7, 'lp'); room.r[i] = fl[1]!.process(room.r[i]!, c, 0.7, 'lp'); }
 }
 // everything but the impact sits 6 dB under it, so only the scares reach the limiter
-for (let i = 0; i < LEN; i++) { room.l[i]! *= 1.3; room.r[i]! *= 1.3; body.l[i]! *= 1.3; body.r[i]! *= 1.3; }
+for (let i = 0; i < LEN; i++) { room.l[i]! *= 2.2; room.r[i]! *= 2.2; body.l[i]! *= 2.2; body.r[i]! *= 2.2; }
 { let p0 = 0; for (let i = 0; i < LEN; i++) p0 = Math.max(p0, Math.abs(post.l[i]!), Math.abs(post.r[i]!)); limit(post.l, post.r, 20 * Math.log10(p0) - 5, 2, 120); }   // the hit's crack is all crest: tame it so its body is what reaches the ceiling
 { let p = 0; for (let i = 0; i < LEN; i++) p = Math.max(p, Math.abs(post.l[i]!), Math.abs(post.r[i]!)); const fc = 20 * Math.log10(p) - 13;
   const fol = new Bus(LEN); mixInto(fol, room.l, room.r); mixInto(fol, body.l, body.r); limit(fol.l, fol.r, fc, 3, 160); room.l.set(fol.l); room.r.set(fol.r); body.l.fill(0); body.r.fill(0); }   // foley transients held 10 dB under the hit
@@ -280,6 +286,7 @@ const l = mix.l.slice(0, NL), r = mix.r.slice(0, NL);
 const L0 = lufs(l, r); let pk = 0; for (let i = 0; i < NL; i++) pk = Math.max(pk, Math.abs(l[i]!), Math.abs(r[i]!)); const gain = db(-1.5 + 3.5) / pk, target = 0;   // +3.5 dB into the limiter: only the hit's first transient is touched
 for (let i = 0; i < NL; i++) { l[i]! *= gain; r[i]! *= gain; }
 limit(l, r, -1.8);
+{ const g2 = db(Math.max(0, Math.min(4, -17.5 - lufs(l, r)))); for (let i = 0; i < NL; i++) { l[i]! *= g2; r[i]! *= g2; } limit(l, r, -1.8); }   // up to Shorts level; only the hit meets the limiter
 const dir = join(import.meta.dir, '../../public/audio'); mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, 'seek_mix.wav'), encodeWav({ l: Float64Array.from(l), r: Float64Array.from(r) }));
 console.log(`[seek sound] ${L} s, ${L0.toFixed(1)} LUFS → ${target}; after limiter ${lufs(l, r).toFixed(1)} LUFS → ${join(dir, 'seek_mix.wav')}`);

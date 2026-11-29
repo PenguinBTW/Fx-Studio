@@ -94,7 +94,9 @@ export default class SpareRoom extends Scene {
     box(T, [-0.5, 0.08, w1 - 0.05], [0.5, 0.3, w1], slit);
     const fl = this.slitLight = new THREE.PointLight(0xffa060, 0.5, 6, 2); fl.position.set(0, 0.3, w1 - 0.4); T.add(fl);
     // a long grey hand that slides out from between the coats into your beam, fingers feeling for you
-    const skin = new THREE.MeshStandardMaterial({ color: 0x6b6156, roughness: 0.62 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
+    const wrapC = document.createElement('canvas'); wrapC.width = 8; wrapC.height = 128; { const g = wrapC.getContext('2d')!; let y = 0, k = 0; while (y < 128) { const h = 3 + ((k * 7919) % 6); g.fillStyle = k % 2 ? '#5a4c3c' : '#a8987e'; g.fillRect(0, y, 8, h); y += h; k++; } }   // the Seeker's own wrappings
+    const wrapT = new THREE.CanvasTexture(wrapC); wrapT.wrapS = wrapT.wrapT = THREE.RepeatWrapping; wrapT.repeat.set(1, 3); wrapT.colorSpace = THREE.SRGBColorSpace;
+    const skin = new THREE.MeshStandardMaterial({ map: wrapT, roughness: 0.75 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
     const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.07, 6, 12), skin); palm.scale.set(1, 1, 0.42); palm.rotation.z = Math.PI / 2; H.add(palm);
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 10), skin); arm.rotation.z = Math.PI / 2; arm.position.x = 0.5; H.add(arm);   // back into the coats
     const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), skin); wrist.position.x = 0.06; H.add(wrist);
@@ -179,9 +181,9 @@ export default class SpareRoom extends Scene {
     // something passes across the light at the far end of the coats
     const blk = t > 25.3 && t < 25.62 ? 0.04 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
     // ...and comes down the corridor at you: the coats swing as it passes, far to near
-    { const u = sstep(24.35, 24.6, t) * (1 - sstep(25.45, 25.7, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
-      const g = sstep(25.0, 25.3, t);   // it feels along the beam, then snatches at the lens
-      H.position.set(lerp(0.52, 0.16, u) - 0.06 * g, 0.74 - 0.04 * Math.sin(t * 7) * (1 - g), lerp(4.4, 4.05, g)); H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
+    { const u = sstep(24.2, 24.45, t) * (1 - sstep(25.85, 26.1, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
+      const g = sstep(25.25, 25.5, t);   // it feels along the beam, then snatches at the lens
+      H.position.set(lerp(0.52, 0.04, u) - 0.04 * g, 0.72 - 0.04 * Math.sin(t * 7) * (1 - g), 4.5 + 0.9 * sstep(24.4, 25.9, t) - 0.35 * g);   // keeps ahead of you down the corridor, then snatches H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
       this.tfing.forEach((b, k) => { const c = lerp(0.3 + 0.25 * Math.sin(t * 9 + k * 1.3), 1.15 + 0.08 * k, g); b.rotation.y = (k - 1.5) * 0.22 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
     for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; c.rotation.x = 0.5 * sw; c.rotation.z = sw; }
     this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.ceiling ? 1.5 * (1 - 0.6 * sstep(CUE.lookUp, CUE.ceiling, t)) : 0;
@@ -210,7 +212,7 @@ export default class SpareRoom extends Scene {
       // a breath of nightlight caught on its knuckles when it is close to you
       const near = sstep(CUE.fingers - 0.3, CUE.fingers + 0.3, t) * (1 - sstep(CUE.close, CUE.away + 0.3, t)) + sstep(CUE.doorsOpen, CUE.doorsOpen + 0.5, t) * (1 - sstep(CUE.crawlOut - 0.3, CUE.crawlOut, t)) + sstep(CUE.lookUp, CUE.lunge, t) * (t < CUE.black ? 1 : 0) + sstep(CUE.gap - 0.1, CUE.gap + 0.1, t) * (t < CUE.underBedPov ? 1 : 0);
       this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.25, -0.2, 0.3)); this.eyeLight.intensity = 0.1 * near;
-      if (t >= CUE.ceiling && t < CUE.black) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.05, -0.32, 0)); this.eyeLight.intensity = 1.5 + 1.5 * sstep(CUE.lunge, CUE.lunge + 0.2, t); }   // lit from below in the hold
+      if (t >= CUE.ceiling && t < CUE.black) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.08, -0.24, 0)); this.eyeLight.intensity = 2.6 + 1.2 * sstep(CUE.lunge, CUE.lunge + 0.2, t); }   // lit from below in the hold
     }
   }
   private eye = new THREE.Vector3(); private beam!: THREE.SpotLight;

@@ -170,7 +170,7 @@ export function seekerAt(t: number): Act {
     const L = sstep5(CUE.lunge, CUE.lunge + 0.26, t), H = sstep(CUE.ceiling, CUE.ceiling + 0.4, t);   // H: the head already hangs at you, hands parted, through the hold
     // above the door: body along the ceiling toward it, head hanging upside down in front of the door, face back at you
     pos = [lerp(-0.6, -0.75, L), lerp(2.2, 1.78, L), -1.8];   // drops off the plaster at you
-    p = add(CEIL, { 'neck0.x': -0.9 + 0.55 * H, 'neck1.x': -0.35 + 0.6 * H, 'head.x': 0.55 * H, 'upperR.x': 1.3 * L, 'upperL.x': 1.3 * L, 'foreL.z': -0.6 * L, 'foreR.z': 0.6 * L }, part(0.3 + 0.6 * H + 0.4 * L, 0.3 * H + 0.9 * L), breathe(t, 2), twitch(t)); eye = sstep(CUE.ceiling + 0.3, CUE.ceiling + 0.45, t);
+    p = add(CEIL, { 'neck0.x': -0.9 + 0.55 * H, 'neck1.x': -0.35 + 0.6 * H, 'head.x': 0.55 * H, 'upperR.x': 1.3 * L, 'upperL.x': 1.3 * L, 'foreL.z': -0.6 * L, 'foreR.z': 0.6 * L, 'head.z': 0.22 * H }, part(0.3 + 0.6 * H + 0.4 * L, 0.85 * H + 0.4 * L), breathe(t, 2), twitch(t)); eye = sstep(CUE.ceiling + 0.3, CUE.ceiling + 0.45, t);
   }
   return { visible: true, pos, yaw, flip, rots: rots(p), eye: clamp(eye) };
 }
