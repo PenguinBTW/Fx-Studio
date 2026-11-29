@@ -1,0 +1,192 @@
+// Don't forget to ground yourself when its time USE THE SKILL and REREAD IT ALL
+// SEEK — the Spare Room (one scene, the whole short). You are hiding in the wardrobe. The Seeker counts to ten by
+// gouging tallies in the wallpaper, then hunts: under the bed, your slats, the coats, the door, the ceiling.
+// Lit only by a moon nightlight, cold window light and whatever leaks under the door. Pure function of t.
+import * as THREE from 'three';
+import { Scene, type Frame, type PostOverrides, type SceneCtx } from '../../engine/scene';
+import type { GLTFInstance } from '../../engine/gltf';
+import { CUE, FILM_END, camAt, shotAt, type CamPose } from './film';
+import { clamp, sstep, hash, noise1, lerp } from './lib/math';
+import { LIB, loadAsset, wear } from './lib/mats';
+import { tally } from './lib/tally';
+import { makeTorchObject } from './lib/torch3';
+import { punch } from './lib/scare';
+import { Seeker, type Rot } from './lib/seeker';
+import { seekerAt, prepareAct } from './act';
+import { box } from './lib/kit';
+
+export default class SpareRoom extends Scene {
+  readonly world = new THREE.Scene();
+  readonly cam: THREE.PerspectiveCamera;
+  private room!: GLTFInstance;
+  private seeker = new Seeker();
+  private holder = new THREE.Group();
+  private tallies: { update(t: number): void }[] = [];
+  private moon!: THREE.SpotLight; private night!: THREE.PointLight; private nightMat!: THREE.MeshStandardMaterial;
+  private crack!: THREE.SpotLight; private crackMat!: THREE.MeshStandardMaterial;
+  private tunnel = new THREE.Group(); private torches: THREE.Group[] = []; private lostLens!: THREE.MeshStandardMaterial;
+  private eyeLight!: THREE.PointLight;
+
+  constructor(ctx: SceneCtx) {
+    super(ctx);
+    this.cam = new THREE.PerspectiveCamera(44, ctx.W / ctx.H, 0.02, 60);
+    this.cam.rotation.order = 'YXZ';
+  }
+
+  override async init() {
+    const r = this.ctx.renderer; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+    const w = this.world; w.add(this.cam);
+    this.room = await loadAsset('room'); w.add(this.room.root);
+    // the count wall (three z = -2.6): wallpaper + this round's tallies + old rounds
+    const cw = tally(LIB.wallpaper!() as THREE.MeshStandardMaterial, { axis: 'xy', old: 0.32, strokes: true, seed: 1 });
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 2.35, 1, 1), cw.mat); wall.position.set(0, 1.175, -2.6); wall.receiveShadow = true; w.add(wall);
+    this.tallies.push(cw);
+    // side walls and the back wall carry old rounds too (sparser); the door is solid with them
+    for (const n of ['wall_l', 'wall_r', 'wall_b']) {
+      const part = this.room.part(n); const tw = tally(LIB.wallpaper!() as THREE.MeshStandardMaterial, { axis: n === 'wall_b' ? 'xy' : 'zy', old: n === 'wall_b' ? 0.08 : 0.12, strokes: false, seed: n.length + 3 });
+      part.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.material = tw.mat; });
+    }
+    // the inside of the wardrobe back: every hider before you counted too
+    const wbk = this.room.part('wback'); wbk.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.material = tally(wear((m.material as THREE.MeshStandardMaterial).clone(), { scuff: 0.3, grime: 0.9, mottle: 0.1, scale: 3 }), { axis: 'xy', old: 1.0, strokes: false, seed: 23 }).mat; });
+    const dt = tally(wear(new THREE.MeshStandardMaterial({ color: 0xcfc8b8, roughness: 0.42, vertexColors: true }), { scuff: 0.35, grime: 0.85, mottle: 0.08, scale: 2.5 }), { axis: 'zy', old: 1.0, strokes: false, seed: 11 });
+    this.room.part('door').traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.name !== 'knob' && !(m.parent && m.parent.name === 'knob')) m.material = dt.mat; });
+    // light: cold moon through the window (left wall), the moon nightlight low on the right, warm hall light under the door
+    this.moon = new THREE.SpotLight(0x8fa6d8, 70, 14, 0.55, 0.6, 1.2); this.moon.position.set(-4.6, 3.6, -0.3); this.moon.target.position.set(0.4, 0, -0.6);
+    this.moon.castShadow = true; this.moon.shadow.mapSize.set(2048, 2048); this.moon.shadow.bias = -0.0004; this.moon.shadow.normalBias = 0.02; w.add(this.moon, this.moon.target);
+    this.night = new THREE.PointLight(0xffb060, 0.55, 0, 2); this.night.position.set(1.9, 0.33, 0.95); this.night.castShadow = true; this.night.shadow.mapSize.set(1024, 1024);
+    this.night.shadow.bias = -0.0015; this.night.shadow.normalBias = 0.03; w.add(this.night);
+    this.room.root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.name.startsWith('nightlight')) this.nightMat = m.material as THREE.MeshStandardMaterial; });
+    this.crack = new THREE.SpotLight(0xffc890, 2.0, 4, 1.3, 0.9, 2); this.crack.position.set(2.15, 0.012, -1.86); this.crack.target.position.set(0.5, 0, -1.86); w.add(this.crack, this.crack.target);
+    this.crackMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc070, emissiveIntensity: 1.6 });
+    box(w, [1.96, 0.0, -2.26], [1.99, 0.008, -1.46], this.crackMat);
+    w.add(new THREE.HemisphereLight(0x405070, 0x0a0806, 0.12));
+    // the lost torches on the wardrobe floor (the others who hid here); one still glows, almost dead
+    for (let k = 0; k < 7; k++) {
+      const g = makeTorchObject(); g.position.set(-0.45 + 0.15 * k + 0.05 * hash(k, 1), 0.098, 1.62 + 0.42 * hash(k, 2)); g.rotation.set(0, hash(k, 3) * 6.28, Math.PI / 2 * Math.round(hash(k, 4)));
+      w.add(g); this.torches.push(g);
+    }
+    this.lostLens = this.torches[3]!.userData.lens as THREE.MeshStandardMaterial;
+    // the coat tunnel: behind the wardrobe back, the wardrobe keeps going (coats both sides, dark wood, a far warm slit)
+    await this.buildTunnel();
+    // the Seeker
+    await this.seeker.load(); this.holder.add(this.seeker.root); w.add(this.holder); this.holder.scale.setScalar(0.92); prepareAct(this.seeker, this.holder);
+    this.eyeLight = new THREE.PointLight(0xffc898, 0, 1.4, 2); w.add(this.eyeLight);
+    // the one lost torch that still works: you pick it up and carry it into the back of the wardrobe
+    this.beam = new THREE.SpotLight(0xffc890, 0, 7, 0.7, 0.8, 2); this.beam.castShadow = true; this.beam.shadow.mapSize.set(1024, 1024); this.beam.shadow.bias = -0.0005; this.beam.shadow.camera.near = 0.35; w.add(this.beam, this.beam.target);
+    w.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  }
+
+  private async buildTunnel() {
+    const T = this.tunnel, wood = LIB.wood_dark!(), w0 = 2.24, w1 = 10.5;
+    box(T, [-0.62, -0.02, w0], [0.62, 0.08, w1], wood); box(T, [-0.66, 0, w0], [-0.62, 2.1, w1], wood); box(T, [0.62, 0, w0], [0.66, 2.1, w1], wood);
+    box(T, [-0.66, 2.06, w0], [0.66, 2.12, w1], wood); box(T, [-0.62, 1.74, w0], [0.62, 1.76, w1], LIB.brass!());
+    const src = [0, 1, 2, 3, 4].map((k) => this.room.part(`coat${k}`));
+    for (let i = 0; i < 26; i++) {
+      const c = src[(i * 3) % 5]!.clone(); const z = w0 + 0.25 + i * 0.31, side = i % 2 ? 1 : -1;
+      c.position.set(side * (0.34 + 0.06 * hash(i, 5)), 0.06, z); c.rotation.set(0, Math.PI / 2 + (hash(i, 6) - 0.5) * 0.4, 0); T.add(c);
+    }
+    // far end: a low warm slit (light under a bed, seen from underneath)
+    const slit = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffa860, emissiveIntensity: 0.9 });
+    box(T, [-0.5, 0.08, w1 - 0.05], [0.5, 0.3, w1], slit);
+    const fl = new THREE.PointLight(0xffa060, 0.5, 6, 2); fl.position.set(0, 0.3, w1 - 0.4); T.add(fl);
+    T.visible = false; this.world.add(T);
+  }
+
+  override render(f: Frame, out: THREE.WebGLRenderTarget): PostOverrides {
+    const P = this.ctx.params ?? {};
+    const t = clamp(P.at !== undefined ? P.at + f.lt : f.t, 0, FILM_END - 1e-4), s = shotAt(t);
+    const c: CamPose = P.cam ? { pos: P.cam.pos, look: P.cam.look, fov: P.cam.fov, roll: 0 } : camAt(t);
+    this.update(t);
+    if (!P.cam && s.track) {
+      // the frame follows the part of it you cannot stop looking at (a pure function of t: the pose is)
+      const o = this.seeker.root.getObjectByName(s.track[0]);
+      if (o && this.holder.visible) {
+        const q = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), u = clamp((t - s.t0) / (s.t1 - s.t0));
+        const w = lerp(s.track[1], s.track[2], sstep(0, 1, u));
+        c.look = [lerp(c.look[0], q.x, w), lerp(c.look[1], q.y, w), lerp(c.look[2], q.z, w)];
+      }
+    }
+    if (!P.cam && s.rel && this.holder.visible) {
+      const o = this.seeker.root.getObjectByName(s.rel[0]);
+      if (o) {
+        // along your line of sight to it: the shot starts where you stand and the face closes the distance
+        const q = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), fz = s.rel[1] < 0 ? new THREE.Vector3(...s.pos[0]).sub(q) : new THREE.Vector3().setFromMatrixColumn(o.matrixWorld, 2), d0 = s.rel[1] < 0 ? fz.length() : s.rel[1]; fz.normalize();
+        const [e0, e1] = s.ease ?? [0, 1], d = lerp(d0, s.rel[2], sstep(e0, e1, clamp((t - s.t0) / (s.t1 - s.t0))) ** 1.6);
+        const j = new THREE.Vector3(c.pos[0] - s.pos[0][0], c.pos[1] - s.pos[0][1], c.pos[2] - s.pos[0][2]).multiplyScalar(0.25);
+        c.pos = [q.x + fz.x * d + j.x, q.y + fz.y * d + j.y, q.z + fz.z * d + j.z]; c.look = [q.x, q.y, q.z];
+        this.eyeLight.position.copy(q).addScaledVector(fz, 0.45); this.eyeLight.intensity = 0.45;
+      }
+    }
+    this.cam.position.set(...c.pos); this.cam.up.set(Math.sin(c.roll), Math.cos(c.roll), 0); this.cam.lookAt(...c.look);
+    if (Math.abs(this.cam.fov - c.fov) > 1e-4) { this.cam.fov = c.fov; this.cam.updateProjectionMatrix(); }
+    // the torch rides just under your eye line and points where you look; it sputters right before the coats part
+    const held = t >= CUE.turnBack && t < CUE.loop, lit = t >= CUE.turnBack + 0.25 && t < CUE.underBedPov - 0.15;
+    const sput = t > CUE.gap - 0.55 && t < CUE.gap - 0.04 ? (hash(Math.floor(t * 14), 9) > 0.45 ? 0.08 : 0.6) : 1;
+    this.torches[3]!.visible = !held;
+    const fwd = new THREE.Vector3(...c.look).sub(this.cam.position).normalize(), right = new THREE.Vector3().crossVectors(fwd, this.cam.up).normalize();
+    this.beam.position.copy(this.cam.position).addScaledVector(right, 0.12).add(new THREE.Vector3(0, -0.16, 0));
+    this.beam.target.position.copy(this.cam.position).addScaledVector(fwd, 3); this.beam.target.updateMatrixWorld();
+    this.beam.intensity = lit ? 4.5 * sput * (0.94 + 0.06 * noise1(t * 5, 11)) : 0;
+    for (const n of (P.hide ?? []) as string[]) this.room.part(n).visible = false;
+    for (const k of this.tallies) k.update(t);
+    const r = this.ctx.renderer;
+    r.setRenderTarget(out); r.setClearColor(0x000000, 1); r.clear(true, true, true);
+    if (s.id !== 's18_black') r.render(this.world, this.cam);
+    r.resetState();
+    return this.post(t, s.id);
+  }
+
+  private update(t: number) {
+    const rp = (n: string) => this.room.part(n);
+    // wardrobe doors: shut, except when it opens them (27.8) until the loop
+    const open = t >= CUE.doorsOpen && t < CUE.loop ? sstep(CUE.doorsOpen, CUE.doorsOpen + 0.9, t) : 0;
+    rp('wdoorL').rotation.y = 1.75 * open + 0.004 * noise1(t * 3, 1); rp('wdoorR').rotation.y = -1.6 * open - 0.004 * noise1(t * 3, 2);
+    // fingers in the slats push the doors a breath inward
+    const press = sstep(CUE.fingers, CUE.fingers + 0.4, t) * (1 - sstep(CUE.away - 0.2, CUE.away + 0.2, t));
+    rp('wdoorL').rotation.y -= 0.012 * press; rp('wdoorR').rotation.y += 0.012 * press;
+    const back = t >= CUE.backOpen && t < CUE.underBedPov ? sstep(CUE.backOpen, CUE.backOpen + 1.4, t) : 0;
+    rp('wback').rotation.y = -1.35 * back;
+    const inTunnel = t >= CUE.turnBack && t < CUE.underBedPov;
+    rp('wall_b').visible = !inTunnel; this.tunnel.visible = inTunnel;
+    // the door knob turns by itself (someone on the other side), then stops
+    const rk = t > CUE.reach && t < CUE.creak ? Math.sin((t - CUE.reach) * 26) * 0.35 * Math.exp(-(t - CUE.reach) * 1.5) : 0;
+    rp('knob').rotation.x = rk;
+    rp('curtain_a').rotation.z = 0.01 * noise1(t * 0.4, 3); rp('curtain_b').rotation.z = 0.01 * noise1(t * 0.4, 4);
+    // lights: the nightlight hums; the hall light under the door goes out when it leaves the room
+    const hum = 0.92 + 0.08 * noise1(t * 7, 5);
+    const nl = t > CUE.black && t < CUE.loop ? 0 : 1;
+    this.night.intensity = 2.5 * hum * nl * (t >= CUE.underBedPov && t < CUE.crawlOut ? 2.2 : 1); this.nightMat.emissiveIntensity = 2.2 * hum * nl;
+    const hall = t < CUE.black || t >= CUE.loop ? 1 : 0.0;
+    this.crack.intensity = 6.0 * hall; this.crackMat.emissiveIntensity = 1.6 * hall;
+    const dying = hash(Math.floor(t * 9), 7) > 0.8 ? 0.2 : 1; this.lostLens.emissive.setRGB(1, 0.75, 0.45); this.lostLens.emissiveIntensity = 0.35 * dying;
+    // the Seeker
+    const T = this.ctx.params?.test as { pos: [number, number, number]; yaw: number; flip?: boolean; rots: Rot[] } | undefined;
+    const a = T ? { visible: true, pos: T.pos, yaw: T.yaw, flip: !!T.flip, rots: T.rots, eye: 1 } : seekerAt(t);
+    this.holder.visible = a.visible;
+    if (a.visible) {
+      this.holder.position.set(...a.pos); this.holder.rotation.set(a.flip ? Math.PI / 2 : 0, a.yaw, 0, 'YXZ');
+      this.seeker.pose(a.rots);
+      this.seeker.eyeMat.emissive.setRGB(0.35, 0.12, 0.05); this.seeker.eyeMat.emissiveIntensity = 0.12 * a.eye;
+      this.holder.updateMatrixWorld(true);
+      this.eye.setFromMatrixPosition(this.seeker.eye.matrixWorld);
+      // a breath of nightlight caught on its knuckles when it is close to you
+      const near = sstep(CUE.fingers - 0.3, CUE.fingers + 0.3, t) * (1 - sstep(CUE.close, CUE.away + 0.3, t)) + sstep(CUE.doorsOpen, CUE.doorsOpen + 0.5, t) * (1 - sstep(CUE.crawlOut - 0.3, CUE.crawlOut, t)) + sstep(CUE.lookUp, CUE.lunge, t) * (t < CUE.black ? 1 : 0) + sstep(CUE.gap - 0.1, CUE.gap + 0.1, t) * (t < CUE.underBedPov ? 1 : 0);
+      this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.25, -0.2, 0.3)); this.eyeLight.intensity = 0.3 * near;
+    }
+  }
+  private eye = new THREE.Vector3(); private beam!: THREE.SpotLight;
+
+  private post(t: number, id: string): PostOverrides {
+    const p = punch(t, [[CUE.headTurn, 0.35], [CUE.eyeOpen, 0.9], [CUE.gap, 0.6], [CUE.lunge, 1.5], [CUE.loop, 0.3]]);
+    const scared = sstep(CUE.fingers, CUE.eyeOpen, t) * (1 - sstep(CUE.away, CUE.lookDown, t)) + sstep(CUE.lookUp, CUE.lunge, t);
+    return {
+      exposure: ((this.ctx.params?.exposure as number | undefined) ?? 4.0) * (shotAt(t).ex ?? 1), grain: 0.07 + 0.03 * scared, ca: 1.3 + 1.5 * scared, vignette: 0.55 + 0.1 * scared,
+      bloom: 0.3, bloomThreshold: 1.0, bloomKnee: 0.6, bloomRadius: 0.7, halation: 0.15, toneMap: 'agx', toneMapHue: 0.35,
+      hud: 0, frame: 0, metricReadout: 0, fade: id === 's18_black' ? 1 : 0, ...p,
+    } as PostOverrides;
+  }
+
+  override dispose() {
+    this.world.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); const mt = m.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mt)) mt.forEach((x) => x.dispose()); else mt?.dispose(); });
+  }
+}
