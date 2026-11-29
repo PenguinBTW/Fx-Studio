@@ -121,7 +121,7 @@ for S in 'LR':
         fingers.append((fo, [f'x{k}a{S}', f'x{k}b{S}', f'x{k}c{S}']))
 
 # ---- the eye between the head-hands (bone-parented to 'stump') + lids ----
-eb = bmesh.new(); bmesh.ops.create_uvsphere(eb, u_segments=32, v_segments=20, radius=0.045)
+eb = bmesh.new(); bmesh.ops.create_uvsphere(eb, u_segments=64, v_segments=40, radius=0.045)
 eye = mesh_obj('eye', eb, mat('seeker_eye', (0.9, 0.88, 0.82), 0.1), None, 'eye', loc=(0, -0.13, 2.81))
 # nails: thin curved wedges on the right index (the tally nail, long and cracked) and short ones elsewhere
 def nail_at(name, tip, prev, L, w):
