@@ -1,0 +1,18 @@
+{
+  "project": "seek",
+  "size": [
+    1080,
+    1920
+  ],
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "seek/room",
+      "id": "room",
+      "start": 0,
+      "end": 35.0
+    }
+  ],
+  "transitions": [],
+  "audio": "../../../public/audio/seek_mix.wav"
+}
