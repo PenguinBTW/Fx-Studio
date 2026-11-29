@@ -4,13 +4,19 @@
 import { clamp, lerp, sstep, noise1 } from './lib/math';
 
 export type V3 = [number, number, number];
-/** story time runs 40.5 s; the film plays it in 37.1: the count is told at 1.8x and the head turn at 1.2x (`story`/`film` map between them). */
-// after 0.25 s of black it smashes straight back into the count (story 36.85 -> 39.0)
-export const STORY_END = 40.5, FILM_END = 34.95;
-export const story = (t: number) => t < 3.6 ? t * 6.6 / 3.6 : t < 5.6 ? 6.6 + (t - 3.6) * 1.2 : t < 33.45 ? t + 3.4 : t + 5.55;
-export const film = (s: number) => s < 6.6 ? s * 3.6 / 6.6 : s < 9.0 ? 3.6 + (s - 6.6) / 1.2 : s < 36.85 ? s - 3.4 : s < 39.0 ? 33.45 : s - 5.55;
+/** story time runs 40.5 s; the film plays it in 35.0. Each row maps a film span onto a story span [f0, f1, s0, s1]:
+ *  a 0.55 s flash of the eye first (a flash-forward, so it has no inverse), the count told at 1.8x, the head turn at 1.2x,
+ *  the crawl-out and the door tightened, the lunge stretched so it reads, then after 0.25 s of black it smashes back into the count. */
+const SEG: [number, number, number, number][] = [];
+{ let f = 0; for (const [s0, s1, d] of [[17.0, 17.35, 0.55], [0, 6.6, 3.6], [6.6, 9.0, 2.0], [9.0, 30.0, 21.0], [30.0, 32.4, 2.15], [32.4, 34.4, 1.65], [34.4, 36.25, 1.85], [36.25, 36.6, 0.45], [36.6, 36.85, 0.25], [39.0, 40.5, 1.5]] as [number, number, number][]) { SEG.push([f, f + d, s0, s1]); f += d; } }
+const INV = SEG.slice(1);                       // the flash-forward is not where the story happens
+const at = (g: [number, number, number, number], t: number) => g[2] + (t - g[0]) * (g[3] - g[2]) / (g[1] - g[0]);
+const ta = (g: [number, number, number, number], s: number) => g[0] + (s - g[2]) * (g[1] - g[0]) / (g[3] - g[2]);
+export const STORY_END = 40.5, FILM_END = SEG[SEG.length - 1]![1];
+export const story = (t: number) => { if (t < 0) return at(SEG[1]!, t + SEG[1]![0] - SEG[0]![0]) - at(SEG[1]!, SEG[1]![0]); for (const g of SEG) if (t < g[1]) return at(g, t); return at(SEG[SEG.length - 1]!, t); };
+export const film = (s: number) => { if (s < 0) return ta(INV[0]!, s); for (let i = 0; i < INV.length; i++) { const g = INV[i]!; if (s < g[3]) return s >= g[2] ? ta(g, s) : INV[i - 1]![1]; } return ta(INV[INV.length - 1]!, s); };
 /** film seconds per story second at story time s */
-export const rate = (s: number) => s < 6.6 ? 3.6 / 6.6 : s < 9.0 ? 1 / 1.2 : 1;
+export const rate = (s: number) => { for (const g of INV) if (s >= g[2] && s < g[3]) return (g[1] - g[0]) / (g[3] - g[2]); return 1; };
 /** tally scratch times: #7 is at 0.15 (frame 0 is mid-count); #6 at the end loops into it */
 export const CUE = {
   scratch: [0.15, 2.05, 3.85, 5.45] as number[],      // 7, 8, 9, 10 (10 is the long diagonal strike)
@@ -39,12 +45,12 @@ export const SHOTS: Shot[] = [
   { id: 's12_back', t0: 21.6, t1: 24.0, pos: [W(0.0, 0.62, 1.62), W(0.0, 0.52, 1.86)], look: [W(0.25, 0.5, 2.3), W(0.1, 0.45, 3.0)], fov: [70, 62], shake: 1 },
   { id: 's13_coats', t0: 24.0, t1: 27.0, pos: [W(0.0, 0.7, 2.3), W(0.0, 0.62, 5.6)], look: [W(0.0, 0.68, 4.0), W(0.0, 0.55, 8.0)], fov: [58, 60], shake: 1.5 },
   { id: 's14_underpov', t0: 27.0, t1: 30.0, pos: [W(-1.15, 0.12, 0.15), W(-1.12, 0.12, 0.1)], look: [W(-0.4, 0.3, 1.4), W(-0.38, 0.32, 1.4)], fov: [58, 54], shake: 0.8, track: ['shinL', 0.25, 0.25], ex: 3.0 },
-  { id: 's15_out', t0: 30.0, t1: 32.4, pos: [W(-0.9, 0.5, -0.9), W(1.2, 1.55, -1.5)], look: [W(0.2, 0.9, -1.4), W(0.0, 1.0, 1.4)], fov: [54, 50], shake: 2, ease: [0, 0.75] },
+  { id: 's15_out', t0: 30.0, t1: 32.4, pos: [W(-0.9, 0.5, -0.9), W(1.2, 1.55, -1.5)], look: [W(0.2, 0.9, -1.4), W(0.0, 1.0, 1.4)], fov: [54, 50], shake: 2, ease: [0, 0.75], ex: 2.5 },
   { id: 's16_door', t0: 32.4, t1: 34.4, pos: [W(1.2, 1.55, -1.5), W(1.05, 1.52, -1.76)], look: [W(2.0, 1.3, -1.86), W(2.0, 1.1, -1.86)], fov: [64, 56], shake: 1.2, ex: 4.2 },
   { id: 's17_ceiling', t0: 34.4, t1: 35.45, pos: [W(1.05, 1.52, -1.76), W(0.9, 1.46, -1.76)], look: [W(2.0, 1.1, -1.86), W(1.9, 2.05, -1.8)], fov: [46, 60], shake: 1.5, ease: [0.3, 0.7], track: ['eye', 0, 1], ex: 2.4 },
   // the lunge: the camera rides the face's own axis, so whatever it does it comes straight down the lens
   // the hold: face-on to it, lit from below, creeping in on its own axis
-  { id: 's17_hold', t0: 35.45, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [62, 56], shake: 1.2, ex: 0.9, rel: ['eye', 0.5, 0.42, 0.22] },
+  { id: 's17_hold', t0: 35.45, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [62, 56], shake: 1.2, ex: 0.55, rel: ['eye', 0.5, 0.42, 0.22] },
   { id: 's17_lunge', t0: 36.3, t1: 36.6, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [50, 30], shake: 2.4, ease: [0, 0.5], ex: 0.7, rel: ['eye', 0.42, 0.42, 0.22, 1] },
   { id: 's18_black', t0: 36.6, t1: 37.1, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [60, 60], shake: 0 },
   { id: 's19_loop', t0: 39.0, t1: STORY_END, pos: [W(-0.29, 1.48, 1.66), W(-0.3, 1.46, 1.72)], look: [W(0.45, 1.95, -2.6), W(0.5, 2.0, -2.6)], fov: [33, 28], shake: 1, track: ['head', 0.85, 0.85], ex: 2.6 },

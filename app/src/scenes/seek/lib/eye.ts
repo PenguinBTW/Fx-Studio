@@ -5,9 +5,12 @@ import * as THREE from 'three';
  *  under a wet clearcoat (front = local +z). Built to survive a full-frame close-up. */
 export function eyeMat() {
   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.02 });
+  m.userData.pupil = { value: 1 };   // pupil radius scale: pinned small in the light, blown wide when it comes at you
   m.onBeforeCompile = (sh) => {
+    sh.uniforms.uPupil = m.userData.pupil;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vEyeP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvEyeP = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+uniform float uPupil;
 varying vec3 vEyeP;
 float eh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float en(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -32,7 +35,7 @@ float ef(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a 
   float inIris = 1.0 - smoothstep(0.97, 1.02, ri);
   col = mix(col, iris, inIris * step(0.0, c));
   // a human pupil, blown wide in the dark, edge slightly ragged
-  float pupil = (1.0 - smoothstep(0.36, 0.4, ri + 0.03 * en(vec2(a * 6.0, 1.0)))) * step(0.0, c);
+  float pupil = (1.0 - smoothstep(0.36 * uPupil, 0.4 * uPupil, ri + 0.03 * en(vec2(a * 6.0, 1.0)))) * step(0.0, c);
   col = mix(col, vec3(0.008, 0.005, 0.004), pupil);
   diffuseColor.rgb = col;
 }`);

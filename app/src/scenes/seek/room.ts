@@ -49,7 +49,7 @@ export default class SpareRoom extends Scene {
     }
     // the inside of the wardrobe back: every hider before you counted too
     const wbk = this.room.part('wback'); wbk.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.material = tally(wear((m.material as THREE.MeshStandardMaterial).clone(), { scuff: 0.3, grime: 0.9, mottle: 0.1, scale: 3 }), { axis: 'xy', old: 1.0, strokes: false, seed: 23 }).mat; });
-    const dt = tally(wear(new THREE.MeshStandardMaterial({ color: 0xcfc8b8, roughness: 0.42, vertexColors: true }), { scuff: 0.35, grime: 0.85, mottle: 0.08, scale: 2.5 }), { axis: 'zy', old: 1.0, strokes: false, seed: 11, pale: true, cell: [0.17, 0.3] });
+    const dt = tally(wear(new THREE.MeshStandardMaterial({ color: 0xcfc8b8, roughness: 0.42, vertexColors: true }), { scuff: 0.35, grime: 0.85, mottle: 0.08, scale: 2.5 }), { axis: 'zy', old: 1.0, strokes: false, seed: 11, pale: false, cell: [0.17, 0.3] });
     this.room.part('door').traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.name !== 'knob' && !(m.parent && m.parent.name === 'knob')) m.material = dt.mat; });
     // light: cold moon through the window (left wall), the moon nightlight low on the right, warm hall light under the door
     this.moon = new THREE.SpotLight(0x8fa6d8, 70, 14, 0.55, 0.6, 1.2); this.moon.position.set(-4.6, 3.6, -0.3); this.moon.target.position.set(0.4, 0, -0.6);
@@ -94,12 +94,12 @@ export default class SpareRoom extends Scene {
     box(T, [-0.5, 0.08, w1 - 0.05], [0.5, 0.3, w1], slit);
     const fl = this.slitLight = new THREE.PointLight(0xffa060, 0.5, 6, 2); fl.position.set(0, 0.3, w1 - 0.4); T.add(fl);
     // a long grey hand that slides out from between the coats into your beam, fingers feeling for you
-    const skin = new THREE.MeshStandardMaterial({ color: 0x6f6a63, roughness: 0.66 }), H = this.thand;
+    const skin = new THREE.MeshStandardMaterial({ color: 0x5e5850, roughness: 0.7 }), H = this.thand;
     const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.09, 6, 12), skin); palm.scale.set(1, 1, 0.45); palm.rotation.z = Math.PI / 2; H.add(palm);
     for (let k = 0; k < 4; k++) {
       const base = new THREE.Group(); base.position.set(-0.09, 0, (k - 1.5) * 0.026); H.add(base); this.tfing.push(base);
       let par: THREE.Object3D = base;
-      for (const [len, rad] of [[0.11, 0.013], [0.09, 0.011], [0.07, 0.009]] as [number, number][]) {
+      for (const [len, rad] of [[0.15, 0.01], [0.12, 0.0085], [0.09, 0.007]] as [number, number][]) {
         const seg = new THREE.Mesh(new THREE.CapsuleGeometry(rad, len, 4, 10), skin); seg.rotation.z = Math.PI / 2; seg.position.x = -len / 2;
         const j = new THREE.Group(); j.add(seg); par.add(j); if (par !== base) j.position.x = -(par.userData.len as number); j.userData.len = len; par = j;
       }
@@ -175,9 +175,9 @@ export default class SpareRoom extends Scene {
     // something passes across the light at the far end of the coats
     const blk = t > 25.3 && t < 25.62 ? 0.04 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
     // ...and comes down the corridor at you: the coats swing as it passes, far to near
-    { const u = sstep(25.55, 25.8, t) * (1 - sstep(26.15, 26.35, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
-      H.position.set(lerp(0.52, 0.16, u), 0.74 - 0.04 * Math.sin(t * 7), 5.35); H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
-      this.tfing.forEach((b, k) => { const c = 0.35 + 0.25 * Math.sin(t * 9 + k * 1.3); b.rotation.y = (k - 1.5) * 0.12 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
+    { const u = sstep(24.35, 24.6, t) * (1 - sstep(25.45, 25.7, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
+      H.position.set(lerp(0.52, 0.16, u), 0.74 - 0.04 * Math.sin(t * 7), 4.4); H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
+      this.tfing.forEach((b, k) => { const c = 0.35 + 0.25 * Math.sin(t * 9 + k * 1.3); b.rotation.y = (k - 1.5) * 0.22 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
     for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; c.rotation.x = 0.5 * sw; c.rotation.z = sw; }
     this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.ceiling ? 1.5 * (1 - 0.6 * sstep(CUE.lookUp, CUE.ceiling, t)) : 0;
     // the door knob turns by itself (someone on the other side), then stops
@@ -198,13 +198,14 @@ export default class SpareRoom extends Scene {
     if (a.visible) {
       this.holder.position.set(...a.pos); this.holder.rotation.set(a.flip ? Math.PI / 2 : 0, a.yaw, 0, 'YXZ');
       this.seeker.pose(a.rots); this.seeker.eye.scale.set(1, Math.max(0.03, a.eye), 1);   // the lid: shut is a slit
+      const pu = this.seeker.eyeMat.userData.pupil as { value: number } | undefined; if (pu) pu.value = t >= CUE.ceiling && t < CUE.black ? lerp(0.32, 1.2, sstep(CUE.lunge, CUE.lunge + 0.08, t)) : 1;
       this.seeker.eyeMat.emissive.setRGB(0.35, 0.12, 0.05); this.seeker.eyeMat.emissiveIntensity = 0.02 * a.eye;
       this.holder.updateMatrixWorld(true);
       this.eye.setFromMatrixPosition(this.seeker.eye.matrixWorld);
       // a breath of nightlight caught on its knuckles when it is close to you
       const near = sstep(CUE.fingers - 0.3, CUE.fingers + 0.3, t) * (1 - sstep(CUE.close, CUE.away + 0.3, t)) + sstep(CUE.doorsOpen, CUE.doorsOpen + 0.5, t) * (1 - sstep(CUE.crawlOut - 0.3, CUE.crawlOut, t)) + sstep(CUE.lookUp, CUE.lunge, t) * (t < CUE.black ? 1 : 0) + sstep(CUE.gap - 0.1, CUE.gap + 0.1, t) * (t < CUE.underBedPov ? 1 : 0);
       this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.25, -0.2, 0.3)); this.eyeLight.intensity = 0.1 * near;
-      if (t >= CUE.ceiling && t < CUE.lunge) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.1, -0.55, 0)); this.eyeLight.intensity = 0.6; }   // lit from below in the hold
+      if (t >= CUE.ceiling && t < CUE.black) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.05, -0.32, 0)); this.eyeLight.intensity = 1.5 + 1.5 * sstep(CUE.lunge, CUE.lunge + 0.2, t); }   // lit from below in the hold
     }
   }
   private eye = new THREE.Vector3(); private beam!: THREE.SpotLight;
