@@ -10,8 +10,8 @@ export type Rot = [string, 'x' | 'y' | 'z', number];
 const AX = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
 
 function skinMat(bare: boolean) {
-  const m = new THREE.MeshPhysicalMaterial({ color: bare ? 0x564f47 : 0x5f6272, roughness: bare ? 0.58 : 0.8, sheen: bare ? 0.2 : 0.6, sheenColor: new THREE.Color(0xd8ccb8),
-    clearcoat: bare ? 0.18 : 0.05, clearcoatRoughness: 0.55, vertexColors: true });
+  const m = new THREE.MeshPhysicalMaterial({ color: bare ? 0x564f47 : 0x5f6272, roughness: bare ? 0.72 : 0.8, specularIntensity: bare ? 0.35 : 0.5, sheen: bare ? 0.2 : 0.6, sheenColor: new THREE.Color(0xd8ccb8),
+    clearcoat: bare ? 0.0 : 0.05, clearcoatRoughness: 0.55, vertexColors: true });
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
@@ -22,7 +22,9 @@ float sk_h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.545
           ${bare ? `
           float mot = sk_h(floor(q.xy * 60.0)); float blot = 0.5 + 0.5 * sin(q.x * 31.0 + sin(q.y * 23.0) * 2.0) * sin(q.y * 17.0 + q.z * 29.0);
           diffuseColor.rgb *= (0.85 + 0.12 * mot) * mix(0.75, 1.1, blot); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.33, 0.24), 0.25 * (1.0 - blot));
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.45, 0.3, 0.3), 0.25 * smoothstep(0.02, 0.0, abs(fract(q.y * 18.0) - 0.5) - 0.46));` : `
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.45, 0.3, 0.3), 0.25 * smoothstep(0.02, 0.0, abs(fract(q.y * 18.0) - 0.5) - 0.46));
+          // the skull between the head-hands is in deep shadow: the eye sits in a dark socket, not on a pale egg
+          diffuseColor.rgb *= mix(1.0, 0.18, smoothstep(2.6, 2.68, q.y) * (1.0 - smoothstep(0.13, 0.17, abs(q.x))) * smoothstep(0.0, 0.06, q.z));` : `
           // faded star print, stretched vertically (the pyjama was made for a child)
           vec2 g = vec2(atan(q.x, q.z) * 1.6, q.y * 3.2); float row = floor(g.y); g.x += 0.5 * mod(row, 2.0); vec2 f = fract(g) - 0.5; f.y *= 0.45;
           float ang = atan(f.y, f.x), rr = length(f); float star = 1.0 - smoothstep(0.0, 0.02, rr - (0.15 + 0.07 * cos(5.0 * ang + 1.57)));
@@ -31,7 +33,7 @@ float sk_h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.545
           float stain = smoothstep(0.55, 0.85, sk_h(floor(q.xy * 7.0)) * 0.6 + 0.4 * sin(q.y * 5.0 + q.x * 9.0)); diffuseColor.rgb *= 1.0 - 0.18 * stain;
           // the pyjama stops at the collar: neck, skull and the hands over its face are bare grey skin
           float hd = smoothstep(2.3, 2.38, q.y); float blot = 0.5 + 0.5 * sin(q.x * 31.0 + sin(q.y * 23.0) * 2.0) * sin(q.y * 17.0 + q.z * 29.0);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.28, 0.25) * mix(0.75, 1.1, blot), hd);`}
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.11, 0.095, 0.085) * mix(0.75, 1.1, blot), hd);   // dark skull: the eye sits in a socket of shadow`}
           #ifdef USE_COLOR
           diffuseColor.rgb *= mix(1.0, vColor.r, 0.85) / max(vColor.r, 0.05);
           #endif

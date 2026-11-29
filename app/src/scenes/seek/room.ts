@@ -114,7 +114,7 @@ export default class SpareRoom extends Scene {
         const [e0, e1] = s.ease ?? [0, 1], d = lerp(d0, s.rel[2], sstep(e0, e1, clamp((t - s.t0) / (s.t1 - s.t0))) ** 1.6);
         const j = new THREE.Vector3(c.pos[0] - s.pos[0][0], c.pos[1] - s.pos[0][1], c.pos[2] - s.pos[0][2]).multiplyScalar(0.25);
         c.pos = [q.x + fz.x * d + j.x, q.y + fz.y * d + j.y, q.z + fz.z * d + j.z]; c.look = [q.x, q.y, q.z];
-        this.eyeLight.position.copy(q).addScaledVector(fz, 0.45); this.eyeLight.intensity = 0.45;
+        this.eyeLight.position.copy(q).addScaledVector(fz, 0.45); this.eyeLight.intensity = 0.1;
       }
     }
     this.cam.position.set(...c.pos); this.cam.up.set(Math.sin(c.roll), Math.cos(c.roll), 0); this.cam.lookAt(...c.look);
@@ -173,7 +173,7 @@ export default class SpareRoom extends Scene {
       this.eye.setFromMatrixPosition(this.seeker.eye.matrixWorld);
       // a breath of nightlight caught on its knuckles when it is close to you
       const near = sstep(CUE.fingers - 0.3, CUE.fingers + 0.3, t) * (1 - sstep(CUE.close, CUE.away + 0.3, t)) + sstep(CUE.doorsOpen, CUE.doorsOpen + 0.5, t) * (1 - sstep(CUE.crawlOut - 0.3, CUE.crawlOut, t)) + sstep(CUE.lookUp, CUE.lunge, t) * (t < CUE.black ? 1 : 0) + sstep(CUE.gap - 0.1, CUE.gap + 0.1, t) * (t < CUE.underBedPov ? 1 : 0);
-      this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.25, -0.2, 0.3)); this.eyeLight.intensity = 0.3 * near;
+      this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.25, -0.2, 0.3)); this.eyeLight.intensity = 0.1 * near;
     }
   }
   private eye = new THREE.Vector3(); private beam!: THREE.SpotLight;
