@@ -100,10 +100,11 @@ export class Torch {
 }
 
 /** The torch as an object: dented aluminium tube, flared head, lens, yellow star sticker. Axis along -z. */
-export function makeTorchObject(): THREE.Group {
+export function makeTorchObject(plastic?: number): THREE.Group {
   const g = new THREE.Group(), spin = new THREE.Group();
   g.add(spin);
-  const metal = new THREE.MeshStandardMaterial({ color: 0x8c8f94, metalness: 0.85, roughness: 0.38 });
+  // a child's torch is coloured plastic; only the carried one is the dented aluminium kind
+  const metal = plastic === undefined ? new THREE.MeshStandardMaterial({ color: 0x8c8f94, metalness: 0.85, roughness: 0.38 }) : new THREE.MeshStandardMaterial({ color: plastic, metalness: 0, roughness: 0.42 });
   const rubber = new THREE.MeshStandardMaterial({ color: 0x1a1a1c, roughness: 0.8 });
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.0165, 0.0165, 0.17, 24), metal);
   body.rotation.x = Math.PI / 2; body.position.z = 0.03; spin.add(body);
@@ -111,7 +112,8 @@ export function makeTorchObject(): THREE.Group {
   head.rotation.x = Math.PI / 2; head.position.z = -0.08; spin.add(head);
   const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.0172, 0.0172, 0.06, 24), rubber);
   grip.rotation.x = Math.PI / 2; grip.position.z = 0.07; spin.add(grip);
-  const lens = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.15, emissive: 0xffe0b0, emissiveIntensity: 0 });
+  const lens = new THREE.MeshStandardMaterial({ color: plastic === undefined ? 0x222222 : 0xb8c2c8, metalness: plastic === undefined ? 0 : 0.6, roughness: 0.15, emissive: 0xffe0b0, emissiveIntensity: 0 });
+  if (plastic !== undefined) { const rim = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.0035, 8, 24), new THREE.MeshStandardMaterial({ color: 0xd8dde0, metalness: 1, roughness: 0.2 })); rim.position.z = -0.105; spin.add(rim); }
   const lm = new THREE.Mesh(new THREE.CircleGeometry(0.023, 24), lens);
   lm.position.z = -0.1051; lm.rotation.y = Math.PI; spin.add(lm);
   const star = new THREE.Mesh(starShape(0.016, 0.0072), new THREE.MeshStandardMaterial({ color: 0xffc81e, roughness: 0.45 }));

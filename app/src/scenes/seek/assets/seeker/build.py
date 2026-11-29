@@ -74,7 +74,12 @@ for sd in (-1, 1):
     prev = f'xpalm{S}'
     for s_, (ph, th) in enumerate([(56, -40), (44, -52), (34, -58)]):
         n = f'xf4_{s_}{S}'; j(n, shell(ph, th, 0.006), [0.02, 0.017, 0.014][s_]); e(prev, n); prev = n
-names = list(J); ix = {n: i for i, n in enumerate(names)}
+# head-hand fingers are their own skinned tubes (one chain each): fused into the body hull they shared verts with the
+# neighbouring fingers and tore into shards whenever the hands parted
+XE = [ed for ed in E if ed[1].startswith(('xf', 'xpalm', 'fw'))]
+E[:] = [ed for ed in E if ed not in XE]
+used = {n for ed in E for n in ed}
+names = [n for n in J if n in used]; ix = {n: i for i, n in enumerate(names)}
 me = bpy.data.meshes.new('body'); me.from_pydata([tuple(J[n]) for n in names], [(ix[a], ix[b]) for a, b in E], [])
 body = bpy.data.objects.new('body', me); link(body, None, 'body')
 add_mod(body, 'SKIN')
@@ -89,7 +94,31 @@ for p in body.data.polygons:
     p.use_smooth = True
     c = p.center
     # head-hands and arm-hands are bare grey skin (material 1); the rest is the stretched pyjama skin
-    if (c.z > 2.6 and (abs(c.x) > 0.06 or c.y < -0.13)) or (c.z < 1.0 and abs(c.x) > 0.22): p.material_index = 1
+    if c.z > 2.45 or (c.z < 1.0 and abs(c.x) > 0.22): p.material_index = 1
+
+fingers = []
+for S in 'LR':
+    pm = bpy.data.meshes.new(f'hpalm{S}'); pm.from_pydata([tuple(J['neck1'] + (J[f'fw{S}'] - J['neck1']) * 0.6), tuple(J[f'fw{S}']), tuple(J[f'xpalm{S}'])], [(0, 1), (1, 2)], [])
+    po = bpy.data.objects.new(f'hpalm{S}', pm); link(po, None, f'hpalm{S}')
+    add_mod(po, 'SKIN')
+    for i, rr_ in enumerate([(0.03, 0.03), R[f'fw{S}'], R[f'xpalm{S}']]): po.data.skin_vertices[0].data[i].radius = rr_
+    po.data.skin_vertices[0].data[0].use_root = True
+    add_mod(po, 'SUBSURF', levels=2); apply_mods(po); po.data.materials.append(hand)
+    for pg in po.data.polygons: pg.use_smooth = True
+    fingers.append((po, [f'face{S}']))
+    for k in range(5):
+        ch = [f'xf{k}_{q}{S}' for q in range(3)]
+        base = J[f'xpalm{S}'] + (J[ch[0]] - J[f'xpalm{S}']) * 0.2
+        pts = [base] + [J[c] for c in ch]
+        fm = bpy.data.meshes.new(f'hfinger{k}{S}'); fm.from_pydata([tuple(q) for q in pts], [(0, 1), (1, 2), (2, 3)], [])
+        fo = bpy.data.objects.new(f'hfinger{k}{S}', fm); link(fo, None, f'hfinger{k}{S}')
+        add_mod(fo, 'SKIN'); rr = [R[ch[0]][0] * 1.1] + [R[c][0] for c in ch]
+        for i, sv in enumerate(fo.data.skin_vertices[0].data): sv.radius = (rr[i], rr[i] * 0.85)
+        fo.data.skin_vertices[0].data[0].use_root = True
+        add_mod(fo, 'SUBSURF', levels=2); apply_mods(fo)
+        fo.data.materials.append(hand)
+        for pg in fo.data.polygons: pg.use_smooth = True
+        fingers.append((fo, [f'x{k}a{S}', f'x{k}b{S}', f'x{k}c{S}']))
 
 # ---- the eye between the head-hands (bone-parented to 'stump') + lids ----
 eb = bmesh.new(); bmesh.ops.create_uvsphere(eb, u_segments=32, v_segments=20, radius=0.045)
@@ -108,7 +137,7 @@ for k in (1, 2, 3):
     nails.append(nail_at(f'nail_l{k}', J[f'hf{k}_2L'], J[f'hf{k}_1L'], 0.03, 0.009))
 nails.append(nail_at('nail_l0', J['hf0_2L'], J['hf0_1L'], 0.04, 0.009))
 bpy.context.view_layer.update()
-ao_bake([body], rays=12, dist=0.18, strength=0.6)
+ao_bake([body] + [f for f, _ in fingers], rays=12, dist=0.18, strength=0.6)
 
 # ---- armature: named bones (head joint → tail joint) ----
 BONES = [('hips', 'pelvis', 'spine1', None), ('spine1', 'spine1', 'spine2', 'hips'), ('spine2', 'spine2', 'chest', 'spine1'),
@@ -139,7 +168,7 @@ def seg_d(p, a, b):
 groups = {n: body.vertex_groups.new(name=n) for n, *_ in BONES}
 for v in body.data.vertices:
     p = v.co
-    ds = sorted((seg_d(p, *SEG[n]), n) for n in SEG)
+    ds = sorted((seg_d(p, *SEG[n]), n) for n in SEG if not n.startswith(('face', 'x')))   # head-hands are their own meshes
     d0, n0 = ds[0]
     fam = set([n0] + KIDS[n0] + ([PAR[n0]] if PAR[n0] else []))
     cand = [(d, n) for d, n in ds[:6] if n in fam and d < d0 + 0.05]
@@ -148,6 +177,14 @@ for v in body.data.vertices:
     for w, n in ws:
         if w / tot > 0.02: groups[n].add([v.index], w / tot, 'REPLACE')
 mod = body.modifiers.new('arm', 'ARMATURE'); mod.object = rig
+for fo, chain in fingers:
+    gs = {n: fo.vertex_groups.new(name=n) for n in chain}
+    for v in fo.data.vertices:
+        ds = sorted((seg_d(v.co, *SEG[n]), n) for n in chain); d0 = ds[0][0]
+        ws = [(math.exp(-((d - d0) / 0.012) ** 2), n) for d, n in ds]; tot = sum(w for w, _ in ws)
+        for w, n in ws:
+            if w / tot > 0.02: gs[n].add([v.index], w / tot, 'REPLACE')
+    fm_ = fo.modifiers.new('arm', 'ARMATURE'); fm_.object = rig; fo.parent = rig
 body.parent = rig
 def bone_parent(ob, bone):
     mw = ob.matrix_world.copy(); ob.parent = rig; ob.parent_type = 'BONE'; ob.parent_bone = bone

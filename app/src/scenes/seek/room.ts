@@ -24,6 +24,7 @@ export default class SpareRoom extends Scene {
   private tallies: { update(t: number): void }[] = [];
   private moon!: THREE.SpotLight; private night!: THREE.PointLight; private nightMat!: THREE.MeshStandardMaterial;
   private crack!: THREE.SpotLight; private crackMat!: THREE.MeshStandardMaterial;
+  private thand = new THREE.Group(); private tfing: THREE.Group[] = [];
   private tunnel = new THREE.Group(); private torches: THREE.Group[] = []; private lostLens!: THREE.MeshStandardMaterial;
   private eyeLight!: THREE.PointLight; private rim!: THREE.PointLight; private doorKey!: THREE.PointLight; private tcoats: THREE.Object3D[] = []; private slitMat!: THREE.MeshStandardMaterial; private slitLight!: THREE.PointLight;
 
@@ -62,7 +63,7 @@ export default class SpareRoom extends Scene {
     w.add(new THREE.HemisphereLight(0x405070, 0x0a0806, 0.12));
     // a heap of lost torches on the wardrobe floor (all the others who hid here); one still glows, almost dead
     for (let k = 0; k < 34; k++) {
-      const g = makeTorchObject(), ly = Math.floor(k / 11); g.position.set(k === 3 ? -0.12 : -0.52 + 1.04 * hash(k, 1), 0.098 + 0.03 * ly * hash(k, 6), k === 3 ? 1.78 : 1.48 + 0.66 * hash(k, 2)); g.rotation.set(0.3 * (hash(k, 5) - 0.5) * ly, hash(k, 3) * 6.28, Math.PI / 2 * Math.round(hash(k, 4)));
+      const g = makeTorchObject(k === 3 ? undefined : [0xb3261e, 0x2a5fa8, 0xd9a81c, 0x2f7d43, 0xc9c2b2, 0x7b3f8f][Math.floor(hash(k, 7) * 6)]), ly = Math.floor(k / 11); g.position.set(k === 3 ? -0.12 : -0.52 + 1.04 * hash(k, 1), 0.098 + 0.03 * ly * hash(k, 6), k === 3 ? 1.78 : 1.48 + 0.66 * hash(k, 2)); g.rotation.set(0.3 * (hash(k, 5) - 0.5) * ly, hash(k, 3) * 6.28, Math.PI / 2 * Math.round(hash(k, 4)));
       w.add(g); this.torches.push(g);
     }
     this.lostLens = this.torches[3]!.userData.lens as THREE.MeshStandardMaterial;
@@ -92,6 +93,18 @@ export default class SpareRoom extends Scene {
     const slit = this.slitMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffa860, emissiveIntensity: 0.9 });
     box(T, [-0.5, 0.08, w1 - 0.05], [0.5, 0.3, w1], slit);
     const fl = this.slitLight = new THREE.PointLight(0xffa060, 0.5, 6, 2); fl.position.set(0, 0.3, w1 - 0.4); T.add(fl);
+    // a long grey hand that slides out from between the coats into your beam, fingers feeling for you
+    const skin = new THREE.MeshStandardMaterial({ color: 0x6f6a63, roughness: 0.66 }), H = this.thand;
+    const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.09, 6, 12), skin); palm.scale.set(1, 1, 0.45); palm.rotation.z = Math.PI / 2; H.add(palm);
+    for (let k = 0; k < 4; k++) {
+      const base = new THREE.Group(); base.position.set(-0.09, 0, (k - 1.5) * 0.026); H.add(base); this.tfing.push(base);
+      let par: THREE.Object3D = base;
+      for (const [len, rad] of [[0.11, 0.013], [0.09, 0.011], [0.07, 0.009]] as [number, number][]) {
+        const seg = new THREE.Mesh(new THREE.CapsuleGeometry(rad, len, 4, 10), skin); seg.rotation.z = Math.PI / 2; seg.position.x = -len / 2;
+        const j = new THREE.Group(); j.add(seg); par.add(j); if (par !== base) j.position.x = -(par.userData.len as number); j.userData.len = len; par = j;
+      }
+    }
+    H.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.castShadow = true; }); H.visible = false; T.add(H);
     T.visible = false; this.world.add(T);
   }
 
@@ -113,10 +126,14 @@ export default class SpareRoom extends Scene {
       const o = this.seeker.root.getObjectByName(s.rel[0]);
       if (o) {
         // along your line of sight to it: the shot starts where you stand and the face closes the distance
+        // rel[4]: the camera holds where the hold left it (pose at t0) and the thing comes at the lens
+        if (s.rel[4]) this.update(s.t0);
         const q = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), fz = s.rel[1] < 0 ? new THREE.Vector3(...s.pos[0]).sub(q) : new THREE.Vector3().setFromMatrixColumn(o.matrixWorld, 2), d0 = s.rel[1] < 0 ? fz.length() : s.rel[1]; fz.normalize();
         const [e0, e1] = s.ease ?? [0, 1], d = lerp(d0, s.rel[2], sstep(e0, e1, clamp((t - s.t0) / (s.t1 - s.t0))) ** 1.6);
         const j = new THREE.Vector3(c.pos[0] - s.pos[0][0], c.pos[1] - s.pos[0][1], c.pos[2] - s.pos[0][2]).multiplyScalar(0.25);
-        c.pos = [q.x + fz.x * d + j.x, q.y + fz.y * d + j.y, q.z + fz.z * d + j.z]; c.look = [q.x, q.y, q.z];
+        // rel[3]: drop below its axis so you look up at it and the ceiling reads as 'above you'
+        c.pos = [q.x + fz.x * d + j.x, q.y + fz.y * d + j.y - (s.rel[3] ?? 0), q.z + fz.z * d + j.z]; c.look = [q.x, q.y, q.z];
+        if (s.rel[4]) { this.update(t); const q2 = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); c.look = [lerp(q.x, q2.x, 0.6), lerp(q.y, q2.y, 0.6), lerp(q.z, q2.z, 0.6)]; }
         this.eyeLight.position.copy(q).addScaledVector(fz, 0.45).add(new THREE.Vector3(0.12, 0.08, 0)); this.eyeLight.intensity = 0.1;
       }
     }
@@ -135,8 +152,8 @@ export default class SpareRoom extends Scene {
     const r = this.ctx.renderer;
     r.setRenderTarget(out); r.setClearColor(0x000000, 1); r.clear(true, true, true);
     if (s.id !== 's18_black') r.render(this.world, this.cam);
-    const cap = (1 - sstep(3.25, 3.6, ft)) + sstep(FILM_END - 0.75, FILM_END - 0.45, ft);
-    if (cap > 0.001) { this.hudMat.opacity = Math.min(1, cap); const ac = r.autoClear; r.autoClear = false; r.render(this.hud, this.hudCam); r.autoClear = ac; }
+    const capA = (1 - sstep(1.0, 1.15, ft)) + sstep(FILM_END - 0.75, FILM_END - 0.45, ft), capB = sstep(1.0, 1.15, ft) * (1 - sstep(3.25, 3.6, ft));
+    if (capA + capB > 0.001) { this.hudMats[0]!.opacity = Math.min(1, capA); this.hudMats[1]!.opacity = capB; const ac = r.autoClear; r.autoClear = false; r.render(this.hud, this.hudCam); r.autoClear = ac; }
     r.resetState();
     return this.post(t, s.id);
   }
@@ -158,8 +175,11 @@ export default class SpareRoom extends Scene {
     // something passes across the light at the far end of the coats
     const blk = t > 25.3 && t < 25.62 ? 0.04 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
     // ...and comes down the corridor at you: the coats swing as it passes, far to near
+    { const u = sstep(25.55, 25.8, t) * (1 - sstep(26.15, 26.35, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
+      H.position.set(lerp(0.52, 0.16, u), 0.74 - 0.04 * Math.sin(t * 7), 5.35); H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
+      this.tfing.forEach((b, k) => { const c = 0.35 + 0.25 * Math.sin(t * 9 + k * 1.3); b.rotation.y = (k - 1.5) * 0.12 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
     for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; c.rotation.x = 0.5 * sw; c.rotation.z = sw; }
-    this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.creak ? 1.5 : 0;
+    this.rim.intensity = t >= CUE.underBedPov && t < CUE.doorTally ? 1.6 : 0; this.doorKey.intensity = t >= CUE.doorTally && t < CUE.ceiling ? 1.5 * (1 - 0.6 * sstep(CUE.lookUp, CUE.ceiling, t)) : 0;
     // the door knob turns by itself (someone on the other side), then stops
     const rk = t > CUE.reach && t < CUE.creak ? Math.sin((t - CUE.reach) * 26) * 0.35 * Math.exp(-(t - CUE.reach) * 1.5) : 0;
     rp('knob').rotation.x = rk;
@@ -189,14 +209,17 @@ export default class SpareRoom extends Scene {
   }
   private eye = new THREE.Vector3(); private beam!: THREE.SpotLight;
   // the premise, on screen from frame 0 (no narration): one line in the safe core, back again for the loop's last beat
-  private hud = new THREE.Scene(); private hudCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); private hudMat!: THREE.MeshBasicMaterial;
+  private hud = new THREE.Scene(); private hudCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); private hudMats: THREE.MeshBasicMaterial[] = [];
   private buildHud() {
-    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256; const g = cv.getContext('2d')!;
-    g.font = 'italic 92px Georgia, "Times New Roman", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 18; g.fillStyle = '#ece3cf'; g.fillText('it counts to ten.', 512, 128); g.fillText('it counts to ten.', 512, 128);
-    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-    this.hudMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.21), this.hudMat); m.position.set(0, 0.5, -0.5); this.hud.add(m);
+    // the premise, then the threat, in a bold serif (readable on a phone before the first scratch lands)
+    for (const [i, line] of ['it counts to ten.', 'then it finds you.'].entries()) {
+      const cv = document.createElement('canvas'); cv.width = 1400; cv.height = 300; const g = cv.getContext('2d')!;
+      g.font = 'bold 132px Georgia, "Times New Roman", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.shadowColor = 'rgba(0,0,0,0.95)'; g.shadowBlur = 22; g.fillStyle = i ? '#f1d9c4' : '#ece3cf'; g.fillText(line, 700, 150); g.fillText(line, 700, 150);
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false }); this.hudMats.push(mat);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.8 * 540 * 300 / 1400 / 960), mat); m.position.set(0, 0.52, -0.5); this.hud.add(m);
+    }
   }
 
   private post(t: number, id: string): PostOverrides {

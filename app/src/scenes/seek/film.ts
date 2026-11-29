@@ -21,18 +21,18 @@ export const CUE = {
   underBedPov: 27.0, doorsOpen: 27.8, crawlOut: 30.0, lookBack: 31.0, gone: 31.4, doorTally: 32.4, reach: 33.6,
   creak: 34.4, lookUp: 34.7, ceiling: 35.0, lunge: 36.25, black: 36.6, loop: 39.0, scratchEnd: 38.9,
 };
-export interface Shot { id: string; t0: number; t1: number; pos: [V3, V3]; look: [V3, V3]; fov: [number, number]; shake: number; ease?: [number, number]; track?: [string, number, number]; ex?: number; rel?: [string, number, number] }
+export interface Shot { id: string; t0: number; t1: number; pos: [V3, V3]; look: [V3, V3]; fov: [number, number]; shake: number; ease?: [number, number]; track?: [string, number, number]; ex?: number; rel?: [string, number, number, number?, number?] }
 const W = (x: number, y: number, z: number): V3 => [x, y, z];
 const EYE = W(-0.3, 1.2, 1.6);                 // crouched in the wardrobe
 export const SHOTS: Shot[] = [
-  { id: 's1_count7', t0: 0, t1: 1.9, pos: [W(-0.3, 1.2, 1.72), W(-0.29, 1.21, 1.68)], look: [W(0.55, 1.65, -2.6), W(0.57, 1.66, -2.6)], fov: [34, 31], shake: 1, track: ['chest', 0.8, 0.8], ex: 2.6 },
+  { id: 's1_count7', t0: 0, t1: 1.9, pos: [W(-0.3, 1.46, 1.72), W(-0.29, 1.47, 1.68)], look: [W(0.5, 2.0, -2.6), W(0.52, 2.0, -2.6)], fov: [28, 26], shake: 1, track: ['head', 0.85, 0.85], ex: 2.6 },
   { id: 's2_nail8', t0: 1.9, t1: 3.6, pos: [W(-0.24, 1.22, 1.70), W(-0.24, 1.22, 1.68)], look: [W(0.62, 1.6, -2.6), W(0.62, 1.58, -2.6)], fov: [20, 17], shake: 1.4, track: ['nail_index', 1, 1], ex: 1.8 },
   { id: 's3_listen9', t0: 3.6, t1: 5.2, pos: [W(-0.2, 0.5, 1.66), W(-0.2, 0.48, 1.64)], look: [W(0.5, 2.0, -2.4), W(0.5, 2.05, -2.4)], fov: [50, 46], shake: 1, track: ['head', 0.7, 0.8], ex: 1.6 },
   { id: 's4_strike10', t0: 5.2, t1: 6.6, pos: [W(-0.3, 1.2, 1.70), W(-0.3, 1.2, 1.69)], look: [W(0.45, 1.75, -2.6), W(0.45, 1.75, -2.6)], fov: [30, 27], shake: 0.8, track: ['head', 0.7, 0.7], ex: 1.6 },
   { id: 's5_turn', t0: 6.6, t1: 9.0, pos: [W(-0.3, 1.2, 1.68), W(-0.3, 1.18, 1.72)], look: [W(0.35, 2.05, -2.2), W(0.35, 2.0, -2.2)], fov: [20, 24], shake: 1.2, track: ['head', 1, 1], ex: 1.4 },
   { id: 's6_unfold', t0: 9.0, t1: 11.4, pos: [W(1.68, 1.12, 1.1), W(1.62, 1.08, 0.98)], look: [W(0.2, 1.4, -1.2), W(-0.4, 1.3, -0.6)], fov: [62, 58], shake: 0.8, track: ['chest', 0.5, 0.6] },
-  { id: 's7_underbed', t0: 11.4, t1: 13.6, ex: 2.2, pos: [W(-0.12, 0.62, 1.62), W(-0.12, 0.6, 1.6)], look: [W(-1.3, 0.35, 0.2), W(-1.35, 0.3, 0.3)], fov: [34, 30], shake: 1, track: ['head', 0.9, 0.9] },
-  { id: 's8_rise', t0: 13.6, t1: 15.4, pos: [W(-0.3, 1.2, 1.7), W(-0.3, 1.2, 1.72)], look: [W(-0.9, 1.9, 0.0), W(0.0, 1.8, 0.6)], fov: [46, 54], shake: 1.6, track: ['head', 0.8, 0.8] },
+  { id: 's7_underbed', t0: 11.4, t1: 13.6, ex: 3.4, pos: [W(-0.12, 0.62, 1.62), W(-0.12, 0.6, 1.6)], look: [W(-1.3, 0.35, 0.2), W(-1.35, 0.3, 0.3)], fov: [34, 30], shake: 1, track: ['head', 0.9, 0.9] },
+  { id: 's8_rise', t0: 13.6, t1: 15.4, pos: [W(-0.3, 1.2, 1.7), W(-0.3, 1.2, 1.72)], look: [W(-0.9, 1.9, 0.0), W(0.0, 1.8, 0.6)], fov: [46, 54], shake: 1.6, track: ['head', 0.8, 0.8], ex: 2.0 },
   { id: 's9_eye', t0: 15.4, t1: 18.4, pos: [W(-0.34, 1.24, 1.70), W(-0.34, 1.25, 1.72)], look: [W(-0.34, 1.3, 1.2), W(-0.34, 1.32, 1.2)], fov: [60, 52], shake: 1.8, track: ['eye', 1, 1], ex: 0.75 },
   { id: 's10_away', t0: 18.4, t1: 19.2, pos: [W(-0.34, 1.24, 1.70), W(-0.36, 1.16, 1.66)], look: [W(-0.34, 1.3, 1.2), W(-0.2, 1.5, -0.6)], fov: [52, 50], shake: 1.2, track: ['head', 0.6, 0] },
   { id: 's11_torches', t0: 19.2, t1: 21.6, pos: [W(-0.28, 1.1, 1.66), W(0.02, 0.92, 1.7)], look: [W(0.05, 0.4, 1.3), W(0.0, 0.08, 1.75)], fov: [52, 56], shake: 0.9 },
@@ -41,13 +41,13 @@ export const SHOTS: Shot[] = [
   { id: 's14_underpov', t0: 27.0, t1: 30.0, pos: [W(-1.15, 0.12, 0.15), W(-1.12, 0.12, 0.1)], look: [W(-0.45, 0.55, 1.4), W(-0.42, 0.58, 1.4)], fov: [54, 50], shake: 0.8, track: ['shinL', 0.5, 0.5], ex: 3.0 },
   { id: 's15_out', t0: 30.0, t1: 32.4, pos: [W(-0.9, 0.5, -0.9), W(1.2, 1.55, -1.5)], look: [W(0.2, 0.9, -1.4), W(0.0, 1.0, 1.4)], fov: [54, 50], shake: 2, ease: [0, 0.75] },
   { id: 's16_door', t0: 32.4, t1: 34.4, pos: [W(1.2, 1.55, -1.5), W(1.05, 1.52, -1.76)], look: [W(2.0, 1.3, -1.86), W(2.0, 1.1, -1.86)], fov: [64, 56], shake: 1.2, ex: 4.2 },
-  { id: 's17_ceiling', t0: 34.4, t1: 35.45, pos: [W(1.05, 1.52, -1.76), W(0.9, 1.46, -1.76)], look: [W(2.0, 1.1, -1.86), W(1.9, 2.05, -1.8)], fov: [46, 60], shake: 1.5, ease: [0.3, 0.7], track: ['eye', 0, 1], ex: 1.3 },
+  { id: 's17_ceiling', t0: 34.4, t1: 35.45, pos: [W(1.05, 1.52, -1.76), W(0.9, 1.46, -1.76)], look: [W(2.0, 1.1, -1.86), W(1.9, 2.05, -1.8)], fov: [46, 60], shake: 1.5, ease: [0.3, 0.7], track: ['eye', 0, 1], ex: 2.4 },
   // the lunge: the camera rides the face's own axis, so whatever it does it comes straight down the lens
   // the hold: face-on to it, lit from below, creeping in on its own axis
-  { id: 's17_hold', t0: 35.45, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [48, 44], shake: 1.2, ex: 0.9, rel: ['eye', 1.0, 0.8] },
-  { id: 's17_lunge', t0: 36.3, t1: 36.6, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [50, 10], shake: 2.4, ease: [0, 0.12], ex: 0.6, rel: ['eye', 0.8, 0.16] },
+  { id: 's17_hold', t0: 35.45, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [62, 56], shake: 1.2, ex: 0.9, rel: ['eye', 0.5, 0.42, 0.22] },
+  { id: 's17_lunge', t0: 36.3, t1: 36.6, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [50, 30], shake: 2.4, ease: [0, 0.5], ex: 0.7, rel: ['eye', 0.42, 0.42, 0.22, 1] },
   { id: 's18_black', t0: 36.6, t1: 37.1, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [60, 60], shake: 0 },
-  { id: 's19_loop', t0: 39.0, t1: STORY_END, pos: [W(-0.29, 1.21, 1.66), W(-0.3, 1.2, 1.72)], look: [W(0.4, 1.6, -2.6), W(0.55, 1.65, -2.6)], fov: [40, 34], shake: 1, track: ['chest', 0.8, 0.8], ex: 2.6 },
+  { id: 's19_loop', t0: 39.0, t1: STORY_END, pos: [W(-0.29, 1.48, 1.66), W(-0.3, 1.46, 1.72)], look: [W(0.45, 1.95, -2.6), W(0.5, 2.0, -2.6)], fov: [33, 28], shake: 1, track: ['head', 0.85, 0.85], ex: 2.6 },
 ];
 void EYE;
 export function shotAt(t: number): Shot { for (const s of SHOTS) if (t < s.t1) return s; return SHOTS[SHOTS.length - 1]!; }
