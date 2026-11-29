@@ -8,7 +8,7 @@ export type V3 = [number, number, number];
  *  a 0.55 s flash of the eye first (a flash-forward, so it has no inverse), the count told at 1.8x, the head turn at 1.2x,
  *  the crawl-out and the door tightened, the lunge stretched so it reads, then after 0.25 s of black it smashes back into the count. */
 const SEG: [number, number, number, number][] = [];
-{ let f = 0; for (const [s0, s1, d] of [[17.0, 17.35, 0.55], [0, 6.6, 3.1], [6.6, 9.0, 2.0], [9.0, 12.2, 3.6], [12.2, 27.0, 14.8], [27.0, 30.0, 2.8], [30.0, 32.4, 2.35], [32.4, 34.4, 1.05], [34.4, 36.25, 2.45], [36.25, 36.6, 0.45], [36.6, 36.95, 0.35], [39.0, 40.5, 1.5]] as [number, number, number][]) { SEG.push([f, f + d, s0, s1]); f += d; } }
+{ let f = 0; for (const [s0, s1, d] of [[17.0, 17.35, 0.55], [0, 6.6, 3.1], [6.6, 9.0, 2.0], [9.0, 12.2, 3.6], [12.2, 27.0, 14.8], [27.0, 30.0, 2.8], [30.0, 32.4, 2.35], [32.4, 34.4, 1.05], [34.4, 34.9, 0.9], [35.5, 36.25, 1.55], [36.25, 36.6, 0.45], [36.6, 36.95, 0.35], [39.0, 40.5, 1.5]] as [number, number, number][]) { SEG.push([f, f + d, s0, s1]); f += d; } }
 const INV = SEG.slice(1);                       // the flash-forward is not where the story happens
 const at = (g: [number, number, number, number], t: number) => g[2] + (t - g[0]) * (g[3] - g[2]) / (g[1] - g[0]);
 const ta = (g: [number, number, number, number], s: number) => g[0] + (s - g[2]) * (g[1] - g[0]) / (g[3] - g[2]);
