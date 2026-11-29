@@ -15,7 +15,9 @@ varying vec3 vEyeP;
 float eh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float en(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(eh(i), eh(i + vec2(1, 0)), f.x), mix(eh(i + vec2(0, 1)), eh(i + vec2(1, 1)), f.x), f.y); }
-float ef(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * en(p); p = p * 2.03 + 17.1; a *= 0.5; } return s; }`).replace('#include <color_fragment>', `#include <color_fragment>
+float eyePupil = 0.0;
+float ef(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * en(p); p = p * 2.03 + 17.1; a *= 0.5; } return s; }`).replace('#include <dithering_fragment>', `#include <dithering_fragment>
+gl_FragColor.rgb *= 1.0 - 0.9 * eyePupil;`).replace('#include <color_fragment>', `#include <color_fragment>
 {
   vec3 n = normalize(vEyeP); float c = n.z;
   vec2 q = n.xy / max(1.0 - c * 0.35, 0.2);                    // roughly flat coords over the front
@@ -36,6 +38,7 @@ float ef(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a 
   col = mix(col, iris, inIris * step(0.0, c));
   // a human pupil, blown wide in the dark, edge slightly ragged
   float pupil = (1.0 - smoothstep(0.36 * uPupil, 0.4 * uPupil, ri + 0.008 * en(vec2(a * 6.0, 1.0)))) * step(0.0, c);
+  eyePupil = pupil;
   col = mix(col, vec3(0.008, 0.005, 0.004), pupil);
   diffuseColor.rgb = col;
 }`);

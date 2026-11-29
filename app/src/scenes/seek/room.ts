@@ -96,7 +96,7 @@ export default class SpareRoom extends Scene {
     // a long grey hand that slides out from between the coats into your beam, fingers feeling for you
     const wrapC = document.createElement('canvas'); wrapC.width = 8; wrapC.height = 128; { const g = wrapC.getContext('2d')!; let y = 0, k = 0; while (y < 128) { const h = 3 + ((k * 7919) % 6); g.fillStyle = k % 2 ? '#2a231d' : '#4e4438'; g.fillRect(0, y, 8, h); y += h; k++; } }   // the Seeker's own wrappings
     const wrapT = new THREE.CanvasTexture(wrapC); wrapT.wrapS = wrapT.wrapT = THREE.RepeatWrapping; wrapT.repeat.set(1, 3); wrapT.colorSpace = THREE.SRGBColorSpace;
-    const skin = new THREE.MeshStandardMaterial({ map: wrapT, color: 0x5a544c, roughness: 0.85 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
+    const skin = new THREE.MeshStandardMaterial({ map: wrapT, color: 0x2b2722, roughness: 0.9 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
     const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.07, 6, 12), skin); palm.scale.set(1, 1, 0.42); palm.rotation.z = Math.PI / 2; H.add(palm);
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 10), skin); arm.rotation.z = Math.PI / 2; arm.position.x = 0.5; H.add(arm);   // back into the coats
     const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), skin); wrist.position.x = 0.06; H.add(wrist);
@@ -179,12 +179,12 @@ export default class SpareRoom extends Scene {
     const inTunnel = t >= CUE.turnBack && t < CUE.underBedPov;
     rp('wall_b').visible = !inTunnel; this.tunnel.visible = inTunnel;
     // something passes across the light at the far end of the coats
-    const blk = t > 23.1 && t < 25.62 ? (t < 23.7 || t > 25.3 ? 0.04 : 0.25 + 0.15 * Math.sin(t * 23) * Math.sin(t * 7.3)) : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
+    const blk = t > 23.1 && t < 25.62 ? 0.0 : 1; this.slitMat.emissiveIntensity = 0.9 * blk; this.slitLight.intensity = 0.5 * blk;
     // ...and comes down the corridor at you: the coats swing as it passes, far to near
     { const u = sstep(24.2, 24.45, t) * (1 - sstep(26.3, 26.55, t)), H = this.thand; H.visible = inTunnel && u > 0.001;
       const g = sstep(25.25, 25.5, t);   // it feels along the beam, then snatches at the lens
       const cp = H.parent ? H.parent.worldToLocal(new THREE.Vector3(...camAt(t).pos)) : new THREE.Vector3(0, 0.7, 3), g2 = sstep(25.62, 25.74, t);
-      H.position.set(lerp(lerp(0.8, 0.04, u), cp.x + 0.03, g), lerp(0.72 - 0.04 * Math.sin(t * 7), cp.y - 0.04, g), lerp(Math.max(4.5 + 0.9 * sstep(24.4, 25.9, t), cp.z + 0.7), cp.z + 0.5, g));   // keeps ahead of you down the corridor, then snatches H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
+      H.position.set(lerp(lerp(0.8, 0.04, u), cp.x + 0.03, g), lerp(0.72 - 0.04 * Math.sin(t * 7), cp.y - 0.04, g), lerp(Math.max(4.5 + 0.9 * sstep(24.4, 25.9, t), cp.z + 0.7), cp.z + 0.4, g)); H.scale.setScalar(1 + 0.7 * g);   // keeps ahead of you down the corridor, then snatches H.rotation.set(0.25, lerp(0.6, 0.15, u), -0.15);
       if (g > 0) { const qa = H.quaternion.clone(); H.lookAt(new THREE.Vector3(...camAt(t).pos)); H.rotateY(Math.PI / 2); H.rotateZ(-0.35); H.quaternion.slerpQuaternions(qa, H.quaternion.clone(), 0.78 * g); }   // turns its fingers on you
       this.tfing.forEach((b, k) => { const c = lerp(lerp(0.3 + 0.25 * Math.sin(t * 9 + k * 1.3), 0.05, g), 1.25 + 0.08 * k, g2); b.rotation.y = (k - 1.5) * 0.22 * u; b.children.forEach(function bend(j) { (j as THREE.Object3D).rotation.z = -c * u; j.children.forEach((q) => { if (!(q as THREE.Mesh).isMesh) bend(q); }); }); }); }
     for (const c of this.tcoats) { const dt = t - (25.35 + (10.5 - c.position.z) / 6.5), sw = inTunnel && dt > 0 ? 0.35 * Math.sin(dt * 11) * Math.exp(-dt * 3) : 0; const d1 = t - (23.2 + (10.5 - c.position.z) / 9), sw1 = inTunnel && d1 > 0 && c.position.z > 5.5 ? 0.3 * Math.sin(d1 * 10) * Math.exp(-d1 * 2.5) : 0; c.rotation.x = 0.5 * (sw + sw1); c.rotation.z = sw + sw1; }
@@ -207,14 +207,14 @@ export default class SpareRoom extends Scene {
     if (a.visible) {
       this.holder.position.set(...a.pos); this.holder.rotation.set(a.flip ? Math.PI / 2 : 0, a.yaw, 0, 'YXZ');
       this.seeker.pose(a.rots); this.seeker.eye.scale.set(1, Math.max(0.03, a.eye), 1);   // the lid: shut is a slit
-      const pu = this.seeker.eyeMat.userData.pupil as { value: number } | undefined; if (pu) pu.value = t >= CUE.ceiling && t < CUE.black + 0.18 ? (t >= CUE.black ? 0.28 : lerp(0.32, 1.2, sstep(CUE.lunge, CUE.lunge + 0.08, t))) : t >= CUE.eyeOpen && t < CUE.close ? lerp(0.4, 1.15, sstep(CUE.eyeOpen + 0.5, CUE.eyeOpen + 0.58, t)) : 1;   // pinned, then it sees you
+      const pu = this.seeker.eyeMat.userData.pupil as { value: number } | undefined; if (pu) pu.value = t >= CUE.ceiling && t < CUE.black + 0.18 ? (t >= CUE.black ? 1.25 : lerp(0.32, 1.2, sstep(CUE.lunge, CUE.lunge + 0.08, t))) : t >= CUE.eyeOpen && t < CUE.close ? lerp(0.4, 1.15, sstep(CUE.eyeOpen + 0.5, CUE.eyeOpen + 0.58, t)) : 1;   // pinned, then it sees you
       this.seeker.eyeMat.emissive.setRGB(0.35, 0.12, 0.05); this.seeker.eyeMat.emissiveIntensity = 0.02 * a.eye;
       this.holder.updateMatrixWorld(true);
       this.eye.setFromMatrixPosition(this.seeker.eye.matrixWorld);
       // a breath of nightlight caught on its knuckles when it is close to you
       const near = sstep(CUE.fingers - 0.3, CUE.fingers + 0.3, t) * (1 - sstep(CUE.close, CUE.away + 0.3, t)) + sstep(CUE.doorsOpen, CUE.doorsOpen + 0.5, t) * (1 - sstep(CUE.crawlOut - 0.3, CUE.crawlOut, t)) + sstep(CUE.lookUp, CUE.lunge, t) * (t < CUE.black ? 1 : 0) + sstep(CUE.gap - 0.1, CUE.gap + 0.1, t) * (t < CUE.underBedPov ? 1 : 0);
       this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.25, -0.2, 0.3)); this.eyeLight.intensity = 0.1 * near;
-      if (t >= CUE.ceiling && t < CUE.black + 0.18) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.08, -0.24, 0)); this.eyeLight.intensity = 2.6 + 1.2 * sstep(CUE.lunge, CUE.lunge + 0.2, t) + 7 * sstep(CUE.black - 0.06, CUE.black, t); this.eyeLight.color.setHex(t >= CUE.black - 0.06 ? 0xeef2ff : 0xffc898); this.rim.position.copy(this.eye).add(new THREE.Vector3(0.4, 0.3, 0.15)); this.rim.intensity = 5; }   // and a cold edge off the plaster behind it
+      if (t >= CUE.ceiling && t < CUE.black + 0.18) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.08, -0.24, 0)); this.eyeLight.intensity = 2.6 + 1.2 * sstep(CUE.lunge, CUE.lunge + 0.2, t) + 7 * sstep(CUE.black - 0.06, CUE.black, t); this.eyeLight.color.setHex(t >= CUE.black - 0.06 ? 0xffd8c0 : 0xffc898); this.rim.position.copy(this.eye).add(new THREE.Vector3(0.4, 0.3, 0.15)); this.rim.intensity = 5; }   // and a cold edge off the plaster behind it
       this.rim.color.setHex(t >= CUE.ceiling && t < CUE.black + 0.18 ? 0x9ab0e0 : 0xffb070);   // lit from below in the hold
     }
   }
@@ -237,7 +237,7 @@ export default class SpareRoom extends Scene {
     const p = punch(t, [[CUE.headTurn, 0.35], [CUE.eyeOpen, 0.9], [CUE.gap, 0.6], [CUE.lunge, 1.5], [CUE.loop, 0.3]]);
     const scared = sstep(CUE.fingers, CUE.eyeOpen, t) * (1 - sstep(CUE.away, CUE.lookDown, t)) + sstep(CUE.lookUp, CUE.lunge, t);
     return {
-      exposure: ((this.ctx.params?.exposure as number | undefined) ?? 4.0) * (shotAt(t).ex ?? 1) * (t >= CUE.black && t < CUE.black + 0.04 ? 2.4 : 1), grain: 0.07 + 0.03 * scared, ca: 1.3 + 1.5 * scared, vignette: t >= CUE.lunge && t < CUE.black + 0.18 ? 1.15 : 0.55 + 0.1 * scared,
+      exposure: ((this.ctx.params?.exposure as number | undefined) ?? 4.0) * (shotAt(t).ex ?? 1) * (t >= CUE.black && t < CUE.black + 0.04 ? 1.5 : 1), grain: 0.07 + 0.03 * scared, ca: 1.3 + 1.5 * scared, vignette: t >= CUE.lunge && t < CUE.black + 0.18 ? 1.15 : 0.55 + 0.1 * scared,
       bloom: t >= CUE.lunge && t < CUE.black + 0.18 ? 0.12 : 0.3, bloomThreshold: 1.0, bloomKnee: 0.6, bloomRadius: 0.7, halation: t >= CUE.lunge && t < CUE.black + 0.18 ? 0 : 0.15, toneMap: 'agx', toneMapHue: 0.35,
       hud: 0, frame: 0, metricReadout: 0, fade: id === 's18_black' ? 1 : 0, ...p,
     } as PostOverrides;

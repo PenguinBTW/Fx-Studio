@@ -97,6 +97,8 @@ const whoosh = (t: number, dur: number, g: number, pan = 0) => { const r = R(); 
 // ---------------------------------------------------------------- the count (scratches) and the Seeker
 CUE.scratch.forEach((t, i) => scratch(t, i === 3 ? 0.5 : 0.42, i === 3 ? -16 : i === 1 ? -14 : -15, i === 1 ? 1.4 : 1.2));
 scratch(CUE.scratchEnd, 0.42, -13, 1.2);
+// the held stare is not dead air: one wet breath and a slow nail tick on the plaster above you
+rustle(CUE.lunge - 0.75, 0.45, -15, 0.1); scratch(CUE.lunge - 0.45, 0.22, -16, 0.7, 0.15);
 // the search in the phone band: cloth dragging, nails ticking the boards, a joint going
 creak(7.8, 0.4, 420, 330, -19, 0.2, 0.3);
 CUE.steps.forEach((t, k) => rustle(t - 0.05, 0.55, -18 - k, 0.15 - 0.15 * k));
@@ -250,7 +252,7 @@ for (const [b, ms, k] of [[room, 0.011, 0.45], [body, 0.017, 0.3]] as [Bus, numb
 }
 // silence first: everything drops to near silence for half a second before each scare, then it hits
 for (let i = 0; i < LEN; i++) {
-  const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.9, a - 0.8, t) * (1 - ramp(a, a + 0.02, t)), v = 1 - 0.982 * Math.max(w(CUE.eyeOpen), w(CUE.lunge));   // not dead air: the wardrobe's own hush stays
+  const t = story((i / SR) % L), w = (a: number) => ramp(a - 0.9, a - 0.8, t) * (1 - ramp(a, a + 0.02, t)), v = 1 - 0.94 * Math.max(w(CUE.eyeOpen), w(CUE.lunge));   // not dead air: the wardrobe's own hush stays
   room.l[i]! *= v; room.r[i]! *= v; body.l[i]! *= v; body.r[i]! *= v;
 }
 // ...but the held breath is not a dropout: low wardrobe air (~-50 dBFS) under each gap
@@ -284,7 +286,8 @@ const l = mix.l.slice(0, NL), r = mix.r.slice(0, NL);
 const L0 = lufs(l, r); let pk = 0; for (let i = 0; i < NL; i++) pk = Math.max(pk, Math.abs(l[i]!), Math.abs(r[i]!)); const gain = db(-1.5 + 3.5) / pk, target = 0;   // +3.5 dB into the limiter: only the hit's first transient is touched
 for (let i = 0; i < NL; i++) { l[i]! *= gain; r[i]! *= gain; }
 limit(l, r, -1.8);
-for (let pass = 0; pass < 4; pass++) { const g2 = db(Math.max(0, Math.min(6, -15.0 - lufs(l, r)))); for (let i = 0; i < NL; i++) { l[i]! *= g2; r[i]! *= g2; } limit(l, r, -1.4); }   // up to Shorts level; only the hit meets the limiter
+const iHit = Math.floor(film(CUE.black) * SR) - Math.floor(0.03 * SR), capPre = (c: number) => { const a = l.slice(0, iHit), b = r.slice(0, iHit); limit(a, b, c); for (let i = 0; i < iHit; i++) { l[i] = a[i]!; r[i] = b[i]!; } };
+for (let pass = 0; pass < 5; pass++) { const g2 = db(Math.max(0, Math.min(6, -15.5 - lufs(l, r)))); for (let i = 0; i < NL; i++) { l[i]! *= g2; r[i]! *= g2; } limit(l, r, -2.0); capPre(-5.0); }   // the hit owns the top 3 dB; sample ceiling -2 keeps true peak under -1   // up to Shorts level; only the hit meets the limiter
 const dir = join(import.meta.dir, '../../public/audio'); mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, 'seek_mix.wav'), encodeWav({ l: Float64Array.from(l), r: Float64Array.from(r) }));
 console.log(`[seek sound] ${L} s, ${L0.toFixed(1)} LUFS → ${target}; after limiter ${lufs(l, r).toFixed(1)} LUFS → ${join(dir, 'seek_mix.wav')}`);
