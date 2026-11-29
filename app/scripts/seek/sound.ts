@@ -45,7 +45,7 @@ function scratch(t: number, dur: number, g: number, bright = 1, pan = 0.22) {
 /** Friction creak (stick-slip train through the material's body resonances); low rates groan, high rates squeak. */
 function creak(t: number, dur: number, f0: number, f1: number, g: number, pan = 0, send = 0.4, onMe = false) {
   // wood: irregular stick-slip (each slip a soft, band-limited grab, never a click) ringing a handful of inharmonic modes
-  const r = R(), bd = 140 + 2.1 * (f0 + f1) / 2, modes = [[1, 16, 1], [1.73, 18, 0.7], [2.41, 20, 0.5], [3.18, 18, 0.32], [4.47, 22, 0.2]].map(([k, q, a]) => ({ f: new SVF(), k: k! * (1 + 0.12 * (r() - 0.5)), q: q!, a: a! }));
+  const r = R(), bd = 140 + 2.1 * (f0 + f1) / 2, modes = [[1, 8, 1], [1.73, 9, 0.7], [2.41, 10, 0.5], [3.18, 9, 0.32], [4.47, 11, 0.2]].map(([k, q, a]) => ({ f: new SVF(), k: k! * (1 + 0.12 * (r() - 0.5)), q: q!, a: a! }));
   const ex = new SVF(), ex2 = new SVF(), lp = new SVF(); let ph = 0, slow = 0, gap = 1;
   const s = gen(dur, (x) => {
     slow += ((r() - 0.5) * 2 - slow) * 0.0008;
@@ -192,26 +192,12 @@ rasp(CUE.ceiling + 0.1, 0.45, 26, 30, -24, 0, 0.1);
   for (let t = CUE.silence + 0.25; t < CUE.black - 0.2;) { const b = bpm(t); if (!b) break; if (((t > CUE.fingers && t < CUE.away) || (t > CUE.creak && t < CUE.lunge - 0.6)) && !(t > CUE.eyeOpen - 0.6 && t < CUE.eyeOpen + 0.55)) heart(t, lvl(t) - 12); t += 60 / b; }   // only when it is close; it skips when the eye opens
 }
 
-// ---------------------------------------------------------------- music: the Lull lullaby on a music box in another room
-// it starts again with the world after the impact, carries over the loop, and winds down to a stop on the tenth tally
-{
-  const start = CUE.loop + 0.35, slowAt = CUE.listen + L - start, stopAt = CUE.scratch[3]! + 0.5 + L - start;
-  let tl = 0, k = 0, slow = 0;
-  while (tl < stopAt) {
-    const [s0, , m] = LULLABY[k % LULLABY.length]!, next = LULLABY[(k + 1) % LULLABY.length]!;
-    const len = ((next[0] - s0 + 48) % 48 || 48) * 0.34 * Math.pow(1.22, slow);
-    const ft = (start + tl) % L, r = R();
-    out(struck(mtof(m + 12) * (1 - 0.006 * slow), MUSICBOX, 0.7, r, 0.12), ft, -29 - 1.5 * slow, -0.45, 0.9); tick(ft - 0.004, -40, -0.45);
-    if (s0 % 6 === 0) out(struck(mtof(m) * (1 - 0.006 * slow), MUSICBOX, 0.7, r, 0.08), ft, -34 - 1.5 * slow, -0.45, 0.9);
-    tl += len; k++; if (tl > slowAt) slow++;
-  }
-}
 // ---------------------------------------------------------------- tension: bowed tones (high-Q noise bands), never a synth pad
 function bowed(a: number, b: number, notes: number[], lvl: (t: number) => number, g: number, pan = 0) {
   const r = R(), nz = new Noise(r, 'pink'), fs = notes.map(() => [new SVF(), new SVF()] as const);
   out(gen(film(b) - film(a), (x) => {
     const t = story(film(a) + x), v = lvl(t), w = nz.next(); let s = 0;
-    for (let k = 0; k < notes.length; k++) { const f = mtof(notes[k]!) * (1 + 0.003 * Math.sin(t * (0.31 + 0.17 * k) + k)); s += fs[k]![0].process(fs[k]![1].process(w, f, 35, 'bp'), f, 35, 'bp') / (1 + 0.35 * k); }
+    for (let k = 0; k < notes.length; k++) { const f = mtof(notes[k]!) * (1 + 0.012 * Math.sin(t * (0.31 + 0.17 * k) + k) + 0.006 * Math.sin(t * (1.7 + 0.4 * k))); s += 1.8 * fs[k]![0].process(fs[k]![1].process(w, f, 12, 'bp'), f, 12, 'bp') / (1 + 0.35 * k); }
     return s * v;
   }), a, g, pan, 0.6);
 }

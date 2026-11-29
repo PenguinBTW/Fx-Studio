@@ -35,7 +35,7 @@ float ef(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a 
   float inIris = 1.0 - smoothstep(0.97, 1.02, ri);
   col = mix(col, iris, inIris * step(0.0, c));
   // a human pupil, blown wide in the dark, edge slightly ragged
-  float pupil = (1.0 - smoothstep(0.36 * uPupil, 0.4 * uPupil, ri + 0.03 * en(vec2(a * 6.0, 1.0)))) * step(0.0, c);
+  float pupil = (1.0 - smoothstep(0.36 * uPupil, 0.4 * uPupil, ri + 0.008 * en(vec2(a * 6.0, 1.0)))) * step(0.0, c);
   col = mix(col, vec3(0.008, 0.005, 0.004), pupil);
   diffuseColor.rgb = col;
 }`);
