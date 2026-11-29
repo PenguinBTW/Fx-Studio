@@ -63,7 +63,7 @@ export default class SpareRoom extends Scene {
     w.add(new THREE.HemisphereLight(0x405070, 0x0a0806, 0.12));
     // a heap of lost torches on the wardrobe floor (all the others who hid here); one still glows, almost dead
     for (let k = 0; k < 34; k++) {
-      const g = makeTorchObject(k === 3 ? undefined : [0x8a3a30, 0x3e5878, 0xa08a4a, 0x4a6a4e, 0xa8a294, 0x6a4c72][Math.floor(hash(k, 7) * 6)]), ly = Math.floor(k / 11); g.position.set(k === 3 ? -0.12 : -0.52 + 1.04 * hash(k, 1), 0.098 + 0.03 * ly * hash(k, 6), k === 3 ? 1.78 : 1.48 + 0.66 * hash(k, 2)); g.rotation.set(0.3 * (hash(k, 5) - 0.5) * ly, hash(k, 3) * 6.28, Math.PI / 2 * Math.round(hash(k, 4)));
+      const g = makeTorchObject(k === 3 ? undefined : [0x5e3c34, 0x3a4652, 0x6e6248, 0x3e4a40, 0x77736a, 0x4c4250][Math.floor(hash(k, 7) * 6)]), ly = Math.floor(k / 11); g.position.set(k === 3 ? -0.12 : -0.52 + 1.04 * hash(k, 1), 0.098 + 0.03 * ly * hash(k, 6), k === 3 ? 1.78 : 1.48 + 0.66 * hash(k, 2)); g.rotation.set(0.3 * (hash(k, 5) - 0.5) * ly, hash(k, 3) * 6.28, Math.PI / 2 * Math.round(hash(k, 4)));
       w.add(g); this.torches.push(g);
     }
     this.lostLens = this.torches[3]!.userData.lens as THREE.MeshStandardMaterial;
@@ -96,7 +96,7 @@ export default class SpareRoom extends Scene {
     // a long grey hand that slides out from between the coats into your beam, fingers feeling for you
     const wrapC = document.createElement('canvas'); wrapC.width = 8; wrapC.height = 128; { const g = wrapC.getContext('2d')!; let y = 0, k = 0; while (y < 128) { const h = 3 + ((k * 7919) % 6); g.fillStyle = k % 2 ? '#2a231d' : '#4e4438'; g.fillRect(0, y, 8, h); y += h; k++; } }   // the Seeker's own wrappings
     const wrapT = new THREE.CanvasTexture(wrapC); wrapT.wrapS = wrapT.wrapT = THREE.RepeatWrapping; wrapT.repeat.set(1, 3); wrapT.colorSpace = THREE.SRGBColorSpace;
-    const skin = new THREE.MeshStandardMaterial({ map: wrapT, color: 0x2b2722, roughness: 0.9 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
+    const skin = new THREE.MeshStandardMaterial({ map: wrapT, color: 0x161310, roughness: 0.9 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
     const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.07, 6, 12), skin); palm.scale.set(1, 1, 0.42); palm.rotation.z = Math.PI / 2; H.add(palm);
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 10), skin); arm.rotation.z = Math.PI / 2; arm.position.x = 0.5; H.add(arm);   // back into the coats
     const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), skin); wrist.position.x = 0.06; H.add(wrist);

@@ -165,7 +165,8 @@ rasp(CUE.ceiling + 0.1, 0.45, 26, 30, -24, 0, 0.1);
 // the lunge: no voice. the ceiling cracks as it lets go, then a rush of air and cloth straight at you
 {
   const r = R(), D = CUE.black - CUE.lunge;
-  out(fnoise(r, D, (x) => 300 + 2500 * (x / D) ** 1.5, 0.5, 'bp', (x) => Math.min(1, (x / 0.12) ** 2) * Math.min(1, (D - x) / 0.02), 'pink'), CUE.lunge + 0.02, -25, 0, 0.25);
+  const Dw = D - 0.19; out(fnoise(r, Dw, (x) => 300 + 2500 * (x / Dw) ** 1.5, 0.5, 'bp', (x) => (x / Dw) ** 2.5 * Math.min(1, (Dw - x) / 0.02), 'pink'), CUE.lunge + 0.02, -27, 0, 0.25);   // rises, then a 0.17 s vacuum before the hit
+  out(fnoise(r, 0.42, (x) => 2200 - 1200 * Math.min(1, x / 0.42), 0.45, 'bp', (x) => Math.min(1, x / 0.003) * Math.exp(-x / 0.3) * Math.min(1, (0.42 - x) / 0.06), 'pink'), CUE.black, -8, 0, 0.3);   // the hit's body lives where a phone speaker can play it
   out(knock(170, [[1, 1, 0.08], [2.3, 0.6, 0.05], [3.9, 0.3, 0.03]], 0.3, r, 0.5), CUE.lunge, -21, 0, 0.4);
   out(fnoise(r, 0.08, () => 2400, 1.2, 'bp', expEnv(0.001, 0.02)), CUE.lunge, -24, 0, 0.4);
 }
@@ -287,7 +288,8 @@ const L0 = lufs(l, r); let pk = 0; for (let i = 0; i < NL; i++) pk = Math.max(pk
 for (let i = 0; i < NL; i++) { l[i]! *= gain; r[i]! *= gain; }
 limit(l, r, -1.8);
 const iHit = Math.floor(film(CUE.black) * SR) - Math.floor(0.03 * SR), capPre = (c: number) => { const a = l.slice(0, iHit), b = r.slice(0, iHit); limit(a, b, c); for (let i = 0; i < iHit; i++) { l[i] = a[i]!; r[i] = b[i]!; } };
-for (let pass = 0; pass < 5; pass++) { const g2 = db(Math.max(0, Math.min(6, -15.5 - lufs(l, r)))); for (let i = 0; i < NL; i++) { l[i]! *= g2; r[i]! *= g2; } limit(l, r, -2.0); capPre(-5.0); }   // the hit owns the top 3 dB; sample ceiling -2 keeps true peak under -1   // up to Shorts level; only the hit meets the limiter
+for (let pass = 0; pass < 4; pass++) { const g2 = db(Math.max(0, Math.min(8, -19.0 - lufs(l, r)))); for (let i = 0; i < NL; i++) { l[i]! *= g2; r[i]! *= g2; } limit(l, r, -2.0); capPre(-9.0); }
+{ const g3 = db(-2); for (let i = 0; i < iHit; i++) { l[i]! *= g3; r[i]! *= g3; } }   // gentle: the hit owns the top 6 dB, the rest keeps its quiet   // the hit owns the top 3 dB; sample ceiling -2 keeps true peak under -1   // up to Shorts level; only the hit meets the limiter
 const dir = join(import.meta.dir, '../../public/audio'); mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, 'seek_mix.wav'), encodeWav({ l: Float64Array.from(l), r: Float64Array.from(r) }));
 console.log(`[seek sound] ${L} s, ${L0.toFixed(1)} LUFS → ${target}; after limiter ${lufs(l, r).toFixed(1)} LUFS → ${join(dir, 'seek_mix.wav')}`);

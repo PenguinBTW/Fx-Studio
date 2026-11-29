@@ -8,7 +8,7 @@ export type V3 = [number, number, number];
  *  a 0.55 s flash of the eye first (a flash-forward, so it has no inverse), the count told at 1.8x, the head turn at 1.2x,
  *  the crawl-out and the door tightened, the lunge stretched so it reads, then after 0.25 s of black it smashes back into the count. */
 const SEG: [number, number, number, number][] = [];
-{ let f = 0; for (const [s0, s1, d] of [[17.0, 17.35, 0.55], [0, 6.6, 3.1], [6.6, 9.0, 2.0], [9.0, 12.2, 3.6], [12.2, 27.0, 14.8], [27.0, 30.0, 2.8], [30.0, 32.4, 2.35], [32.4, 34.4, 1.05], [34.4, 34.9, 0.9], [35.5, 36.25, 1.55], [36.25, 36.6, 0.45], [36.6, 36.95, 0.35], [39.0, 40.5, 1.5]] as [number, number, number][]) { SEG.push([f, f + d, s0, s1]); f += d; } }
+{ let f = 0; for (const [s0, s1, d] of [[17.0, 17.35, 0.55], [0, 6.6, 3.1], [6.6, 9.0, 2.0], [9.0, 12.2, 3.6], [12.2, 23.45, 12.05], [24.6, 27.0, 2.4], [27.0, 30.0, 2.8], [30.0, 32.4, 2.35], [32.4, 34.4, 1.05], [34.4, 34.9, 0.9], [35.5, 36.25, 1.55], [36.25, 36.6, 0.45], [36.6, 37.3, 0.7], [39.0, 40.5, 1.5]] as [number, number, number][]) { SEG.push([f, f + d, s0, s1]); f += d; } }
 const INV = SEG.slice(1);                       // the flash-forward is not where the story happens
 const at = (g: [number, number, number, number], t: number) => g[2] + (t - g[0]) * (g[3] - g[2]) / (g[1] - g[0]);
 const ta = (g: [number, number, number, number], s: number) => g[0] + (s - g[2]) * (g[1] - g[0]) / (g[3] - g[2]);
@@ -32,7 +32,7 @@ const W = (x: number, y: number, z: number): V3 => [x, y, z];
 const EYE = W(-0.3, 1.2, 1.6);                 // crouched in the wardrobe
 export const SHOTS: Shot[] = [
   { id: 's1_count7', t0: 0, t1: 1.9, pos: [W(-0.3, 1.46, 1.72), W(-0.29, 1.47, 1.68)], look: [W(0.5, 2.0, -2.6), W(0.52, 2.0, -2.6)], fov: [22, 20], shake: 1, track: ['head', 0.85, 0.85], ex: 2.6 },
-  { id: 's2_nail8', t0: 1.9, t1: 3.6, pos: [W(1.25, 2.15, -1.85), W(1.2, 2.12, -1.9)], look: [W(0.4, 1.95, -2.45), W(0.4, 1.95, -2.45)], fov: [50, 44], shake: 1.4, track: ['head', 1, 1], ex: 1.8 },
+  { id: 's2_nail8', t0: 1.9, t1: 3.6, pos: [W(1.45, 2.3, -1.6), W(1.4, 2.27, -1.65)], look: [W(0.4, 1.95, -2.45), W(0.4, 1.95, -2.45)], fov: [58, 52], shake: 1.4, track: ['head', 1, 1], ex: 1.8 },
   { id: 's3_listen9', t0: 3.6, t1: 5.2, pos: [W(0.25, 0.45, -0.5), W(0.24, 0.5, -0.55)], look: [W(0.4, 1.9, -2.3), W(0.4, 1.95, -2.3)], fov: [46, 42], shake: 1, track: ['head', 1, 1], ex: 1.6 },
   { id: 's4_strike10', t0: 5.2, t1: 6.6, pos: [W(-0.3, 1.2, 1.70), W(-0.3, 1.2, 1.69)], look: [W(0.45, 1.75, -2.6), W(0.45, 1.75, -2.6)], fov: [30, 27], shake: 0.8, track: ['head', 0.7, 0.7], ex: 1.6 },
   { id: 's5_turn', t0: 6.6, t1: 7.75, pos: [W(1.1, 1.7, 0.2), W(1.05, 1.72, 0.1)], look: [W(0.4, 2.0, -2.3), W(0.4, 2.0, -2.3)], fov: [40, 30], shake: 1.2, track: ['head', 1, 1], ex: 1.8 },
@@ -46,7 +46,7 @@ export const SHOTS: Shot[] = [
   { id: 's12_back', t0: 21.6, t1: 24.0, pos: [W(0.0, 0.62, 1.62), W(0.0, 0.66, 2.3)], look: [W(0.25, 0.5, 2.3), W(0.0, 0.66, 4.0)], fov: [72, 56], shake: 1, ex: 2.2 },
   { id: 's13_coats', t0: 24.0, t1: 27.0, pos: [W(0.0, 0.7, 2.3), W(0.0, 0.62, 5.6)], look: [W(0.0, 0.68, 4.0), W(0.0, 0.55, 8.0)], fov: [58, 60], shake: 1.5, ex: 2.0 },
   { id: 's14_underpov', t0: 27.0, t1: 30.0, pos: [W(-1.15, 0.12, 0.15), W(-1.12, 0.12, 0.1)], look: [W(-0.4, 0.3, 1.4), W(-0.38, 0.32, 1.4)], fov: [58, 54], shake: 0.8, track: ['shinL', 0.25, 0.25], ex: 3.0 },
-  { id: 's15_out', t0: 30.0, t1: 32.4, pos: [W(-0.9, 0.5, -0.9), W(1.2, 1.55, -1.5)], look: [W(0.2, 0.9, -1.4), W(0.0, 1.0, 1.4)], fov: [54, 50], shake: 2, ease: [0, 0.75], ex: 2.5 },
+  { id: 's15_out', t0: 30.0, t1: 32.4, pos: [W(-0.9, 0.5, -0.9), W(1.2, 1.55, -1.5)], look: [W(0.2, 0.9, -1.4), W(0.0, 1.0, 1.4)], fov: [54, 50], shake: 2, ease: [0, 0.75], ex: 1.5 },
   { id: 's16_door', t0: 32.4, t1: 34.72, pos: [W(1.2, 1.55, -1.5), W(1.05, 1.52, -1.76)], look: [W(2.0, 1.3, -1.86), W(2.0, 1.1, -1.86)], fov: [64, 56], shake: 1.2, ex: 4.2 },
   { id: 's17_ceiling', t0: 34.72, t1: 35.0, pos: [W(1.05, 1.52, -1.76), W(0.9, 1.46, -1.76)], look: [W(2.0, 1.1, -1.86), W(1.9, 2.05, -1.8)], fov: [46, 60], shake: 1.5, ease: [0.1, 0.8], track: ['eye', 0, 1], ex: 2.4 },
   // the lunge: the camera rides the face's own axis, so whatever it does it comes straight down the lens
