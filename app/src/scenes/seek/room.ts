@@ -96,16 +96,18 @@ export default class SpareRoom extends Scene {
     // a long grey hand that slides out from between the coats into your beam, fingers feeling for you
     const wrapC = document.createElement('canvas'); wrapC.width = 8; wrapC.height = 128; { const g = wrapC.getContext('2d')!; let y = 0, k = 0; while (y < 128) { const h = 3 + ((k * 7919) % 6); g.fillStyle = k % 2 ? '#2a231d' : '#4e4438'; g.fillRect(0, y, 8, h); y += h; k++; } }   // the Seeker's own wrappings
     const wrapT = new THREE.CanvasTexture(wrapC); wrapT.wrapS = wrapT.wrapT = THREE.RepeatWrapping; wrapT.repeat.set(1, 3); wrapT.colorSpace = THREE.SRGBColorSpace;
-    const skin = new THREE.MeshStandardMaterial({ map: wrapT, color: 0x161310, roughness: 0.9 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
-    const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.07, 6, 12), skin); palm.scale.set(1, 1, 0.42); palm.rotation.z = Math.PI / 2; H.add(palm);
-    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 10), skin); arm.rotation.z = Math.PI / 2; arm.position.x = 0.5; H.add(arm);   // back into the coats
-    const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), skin); wrist.position.x = 0.06; H.add(wrist);
+    const skin = new THREE.MeshStandardMaterial({ map: wrapT, color: 0x3a332b, roughness: 0.9 }), nailM = new THREE.MeshStandardMaterial({ color: 0x2e2618, roughness: 0.35 }), H = this.thand;
+    skin.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `outgoingLight = 0.5 * outgoingLight / (1.0 + 40.0 * outgoingLight); outgoingLight += vec3(0.32, 0.27, 0.21) * 0.02 * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 6.0);
+#include <opaque_fragment>`); };   // a near-silhouette in the beam, rim only
+    const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.07, 8, 20), skin); palm.scale.set(1, 1, 0.42); palm.rotation.z = Math.PI / 2; H.add(palm);
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 18), skin); arm.rotation.z = Math.PI / 2; arm.position.x = 0.5; H.add(arm);   // back into the coats
+    const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.026, 16, 12), skin); wrist.position.x = 0.06; H.add(wrist);
     for (let k = 0; k < 4; k++) {
       const base = new THREE.Group(); base.position.set(-0.075, 0, (k - 1.5) * 0.024); H.add(base); this.tfing.push(base); base.scale.x = [1, 1.12, 1.04, 0.84][k]!;
       let par: THREE.Object3D = base;
       for (const [q, [len, rad]] of ([[0.13, 0.0105], [0.1, 0.0085], [0.075, 0.0065]] as [number, number][]).entries()) {
-        const seg = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.8, rad, len, 8), skin); seg.rotation.z = Math.PI / 2; seg.position.x = -len / 2;
-        const kn = new THREE.Mesh(new THREE.SphereGeometry(rad * 1.4, 8, 6), skin); kn.scale.set(1, 0.85, 1);   // knuckle
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.8, rad, len, 16), skin); seg.rotation.z = Math.PI / 2; seg.position.x = -len / 2;
+        const kn = new THREE.Mesh(new THREE.SphereGeometry(rad * 1.4, 16, 10), skin); kn.scale.set(1, 0.85, 1);   // knuckle
         const j = new THREE.Group(); j.add(seg, kn); par.add(j); if (par !== base) j.position.x = -(par.userData.len as number); j.userData.len = len; par = j;
         if (q === 2) { const nl = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.9, 0.03, 6), nailM); nl.rotation.z = Math.PI / 2; nl.position.x = -len - 0.012; j.add(nl); }
       }
