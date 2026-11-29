@@ -207,14 +207,14 @@ export default class SpareRoom extends Scene {
     if (a.visible) {
       this.holder.position.set(...a.pos); this.holder.rotation.set(a.flip ? Math.PI / 2 : 0, a.yaw, 0, 'YXZ');
       this.seeker.pose(a.rots); this.seeker.eye.scale.set(1, Math.max(0.03, a.eye), 1);   // the lid: shut is a slit
-      const pu = this.seeker.eyeMat.userData.pupil as { value: number } | undefined; if (pu) pu.value = t >= CUE.ceiling && t < CUE.black + 0.18 ? lerp(0.32, 1.2, sstep(CUE.lunge, CUE.lunge + 0.08, t)) : t >= CUE.eyeOpen && t < CUE.close ? lerp(0.4, 1.15, sstep(CUE.eyeOpen + 0.5, CUE.eyeOpen + 0.58, t)) : 1;   // pinned, then it sees you
+      const pu = this.seeker.eyeMat.userData.pupil as { value: number } | undefined; if (pu) pu.value = t >= CUE.ceiling && t < CUE.black + 0.18 ? (t >= CUE.black ? 0.28 : lerp(0.32, 1.2, sstep(CUE.lunge, CUE.lunge + 0.08, t))) : t >= CUE.eyeOpen && t < CUE.close ? lerp(0.4, 1.15, sstep(CUE.eyeOpen + 0.5, CUE.eyeOpen + 0.58, t)) : 1;   // pinned, then it sees you
       this.seeker.eyeMat.emissive.setRGB(0.35, 0.12, 0.05); this.seeker.eyeMat.emissiveIntensity = 0.02 * a.eye;
       this.holder.updateMatrixWorld(true);
       this.eye.setFromMatrixPosition(this.seeker.eye.matrixWorld);
       // a breath of nightlight caught on its knuckles when it is close to you
       const near = sstep(CUE.fingers - 0.3, CUE.fingers + 0.3, t) * (1 - sstep(CUE.close, CUE.away + 0.3, t)) + sstep(CUE.doorsOpen, CUE.doorsOpen + 0.5, t) * (1 - sstep(CUE.crawlOut - 0.3, CUE.crawlOut, t)) + sstep(CUE.lookUp, CUE.lunge, t) * (t < CUE.black ? 1 : 0) + sstep(CUE.gap - 0.1, CUE.gap + 0.1, t) * (t < CUE.underBedPov ? 1 : 0);
       this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.25, -0.2, 0.3)); this.eyeLight.intensity = 0.1 * near;
-      if (t >= CUE.ceiling && t < CUE.black + 0.18) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.08, -0.24, 0)); this.eyeLight.intensity = 2.6 + 1.2 * sstep(CUE.lunge, CUE.lunge + 0.2, t); this.rim.position.copy(this.eye).add(new THREE.Vector3(0.4, 0.3, 0.15)); this.rim.intensity = 5; }   // and a cold edge off the plaster behind it
+      if (t >= CUE.ceiling && t < CUE.black + 0.18) { this.eyeLight.position.copy(this.eye).add(new THREE.Vector3(0.08, -0.24, 0)); this.eyeLight.intensity = 2.6 + 1.2 * sstep(CUE.lunge, CUE.lunge + 0.2, t) + 7 * sstep(CUE.black - 0.06, CUE.black, t); this.eyeLight.color.setHex(t >= CUE.black - 0.06 ? 0xeef2ff : 0xffc898); this.rim.position.copy(this.eye).add(new THREE.Vector3(0.4, 0.3, 0.15)); this.rim.intensity = 5; }   // and a cold edge off the plaster behind it
       this.rim.color.setHex(t >= CUE.ceiling && t < CUE.black + 0.18 ? 0x9ab0e0 : 0xffb070);   // lit from below in the hold
     }
   }
@@ -237,8 +237,8 @@ export default class SpareRoom extends Scene {
     const p = punch(t, [[CUE.headTurn, 0.35], [CUE.eyeOpen, 0.9], [CUE.gap, 0.6], [CUE.lunge, 1.5], [CUE.loop, 0.3]]);
     const scared = sstep(CUE.fingers, CUE.eyeOpen, t) * (1 - sstep(CUE.away, CUE.lookDown, t)) + sstep(CUE.lookUp, CUE.lunge, t);
     return {
-      exposure: ((this.ctx.params?.exposure as number | undefined) ?? 4.0) * (shotAt(t).ex ?? 1), grain: 0.07 + 0.03 * scared, ca: 1.3 + 1.5 * scared, vignette: 0.55 + 0.1 * scared,
-      bloom: 0.3, bloomThreshold: 1.0, bloomKnee: 0.6, bloomRadius: 0.7, halation: 0.15, toneMap: 'agx', toneMapHue: 0.35,
+      exposure: ((this.ctx.params?.exposure as number | undefined) ?? 4.0) * (shotAt(t).ex ?? 1) * (t >= CUE.black && t < CUE.black + 0.04 ? 2.4 : 1), grain: 0.07 + 0.03 * scared, ca: 1.3 + 1.5 * scared, vignette: 0.55 + 0.1 * scared,
+      bloom: t >= CUE.lunge && t < CUE.black + 0.18 ? 0.12 : 0.3, bloomThreshold: 1.0, bloomKnee: 0.6, bloomRadius: 0.7, halation: t >= CUE.lunge && t < CUE.black + 0.18 ? 0 : 0.15, toneMap: 'agx', toneMapHue: 0.35,
       hud: 0, frame: 0, metricReadout: 0, fade: id === 's18_black' ? 1 : 0, ...p,
     } as PostOverrides;
   }
