@@ -160,13 +160,13 @@ scratch(CUE.doorTally + 0.3, 0.42, -27, 0.6, -0.65); scratch(CUE.doorTally + 1.3
 { const r = R(); out(knock(1100, [[1, 1, 0.08], [2.7, 0.5, 0.04], [5.2, 0.2, 0.02]], 0.25, r, 0.5), CUE.reach + 0.3, -20, 0.1, 0.25); out(fnoise(r, 0.2, () => 2500, 1.5, 'bp', (x) => Math.sin(Math.PI * x / 0.2) * (0.6 + 0.4 * Math.sin(x * 160))), CUE.reach + 0.32, -24, 0.1, 0.25); }
 // the ceiling: wood groaning above you, then the clicking
 creak(CUE.creak - 0.05, 0.75, 36, 28, -13, 0, 0.5);
-for (let k = 0; k < 7; k++) pop(CUE.ceiling + 0.08 * k + 0.03 * (k % 2), -16 - (k % 3), -0.05);
-rasp(CUE.ceiling + 0.1, 0.45, 26, 30, -24, 0, 0.1);
+const ceilIn = 35.5;   // story 34.9-35.5 is cut: the ceiling is first on screen here
+for (let k = 0; k < 7; k++) pop(ceilIn + 0.04 * k + 0.015 * (k % 2), -16 - (k % 3), -0.05);
+rasp(ceilIn + 0.05, 0.45, 26, 30, -24, 0, 0.1);
 // the lunge: no voice. the ceiling cracks as it lets go, then a rush of air and cloth straight at you
 {
   const r = R(), D = CUE.black - CUE.lunge;
   const Dw = D - 0.19; out(fnoise(r, Dw, (x) => 300 + 2500 * (x / Dw) ** 1.5, 0.5, 'bp', (x) => (x / Dw) ** 2.5 * Math.min(1, (Dw - x) / 0.02), 'pink'), CUE.lunge + 0.02, -27, 0, 0.25);   // rises, then a 0.17 s vacuum before the hit
-  out(fnoise(r, 0.42, (x) => 2200 - 1200 * Math.min(1, x / 0.42), 0.45, 'bp', (x) => Math.min(1, x / 0.003) * Math.exp(-x / 0.3) * Math.min(1, (0.42 - x) / 0.06), 'pink'), CUE.black, -8, 0, 0.3);   // the hit's body lives where a phone speaker can play it
   out(knock(170, [[1, 1, 0.08], [2.3, 0.6, 0.05], [3.9, 0.3, 0.03]], 0.3, r, 0.5), CUE.lunge, -31, 0, 0.4);
   out(fnoise(r, 0.08, () => 2400, 1.2, 'bp', expEnv(0.001, 0.02)), CUE.lunge, -24, 0, 0.4);
 }
