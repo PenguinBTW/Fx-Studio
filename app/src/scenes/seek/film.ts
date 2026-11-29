@@ -50,7 +50,7 @@ export const SHOTS: Shot[] = [
   { id: 's17_ceiling', t0: 34.4, t1: 35.0, pos: [W(1.05, 1.52, -1.76), W(0.9, 1.46, -1.76)], look: [W(2.0, 1.1, -1.86), W(1.9, 2.05, -1.8)], fov: [46, 60], shake: 1.5, ease: [0.3, 0.7], track: ['eye', 0, 1], ex: 2.4 },
   // the lunge: the camera rides the face's own axis, so whatever it does it comes straight down the lens
   // the hold: face-on to it, lit from below, creeping in on its own axis
-  { id: 's17_hold', t0: 35.0, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [62, 56], shake: 1.2, ex: 0.4, rel: ['eye', 0.5, 0.42, 0.22] },
+  { id: 's17_hold', t0: 35.0, t1: 36.3, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [50, 42], shake: 1.2, ex: 0.32, rel: ['eye', 0.28, 0.26, 0.22] },
   { id: 's17_lunge', t0: 36.3, t1: 36.6, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [50, 30], shake: 2.4, ease: [0, 0.5], ex: 1.5, rel: ['eye', 0.42, 0.42, 0.22, 1] },
   { id: 's18_black', t0: 36.6, t1: 37.1, pos: [W(0.9, 1.46, -1.76), W(0.9, 1.46, -1.76)], look: [W(1.9, 2.05, -1.8), W(1.9, 2.05, -1.8)], fov: [60, 60], shake: 0 },
   { id: 's19_loop', t0: 39.0, t1: STORY_END, pos: [W(-0.29, 1.48, 1.66), W(-0.3, 1.46, 1.72)], look: [W(0.45, 1.95, -2.6), W(0.5, 2.0, -2.6)], fov: [33, 28], shake: 1, track: ['head', 0.85, 0.85], ex: 2.6 },
