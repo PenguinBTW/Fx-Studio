@@ -17,7 +17,7 @@ function skinMat(bare: boolean) {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vRest;
 float sk_h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-float sk_lap(float f) { return f * (1.0 - smoothstep(0.72, 1.0, f)); }`)
+float sk_lap(float f) { return smoothstep(0.0, 0.35, f) * (1.0 - smoothstep(0.55, 1.0, f)); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         { vec3 q = vRest; // q: rest pose, three axes (y up, +z front)
           ${bare ? `
@@ -26,7 +26,7 @@ float sk_lap(float f) { return f * (1.0 - smoothstep(0.72, 1.0, f)); }`)
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.45, 0.3, 0.3), 0.25 * smoothstep(0.02, 0.0, abs(fract(q.y * 18.0) - 0.5) - 0.46));
           // overlapping wrap strips: a dark crevice under each lapped edge, frayed, and grime pooled in the folds
           float ws = q.y * 34.0 + q.x * 11.0 + 0.7 * sin(q.z * 37.0 + q.x * 13.0); float wf = fract(ws + 0.12 * sk_h(floor(vec2(ws, atan(q.x, q.z) * 24.0))));
-          diffuseColor.rgb *= mix(0.35, 1.0, smoothstep(0.0, 0.16, wf)) * (0.86 + 0.24 * wf);
+          float hd = smoothstep(2.3, 2.5, q.y); diffuseColor.rgb *= mix(mix(0.5, 0.86, hd), 1.0, smoothstep(0.0, 0.22, wf)) * (0.9 + 0.16 * wf);
           float dirt = smoothstep(0.45, 0.95, sk_h(floor(q.xy * 23.0 + q.z * 5.0)) * 0.5 + 0.5 * (0.5 + 0.5 * sin(q.x * 13.0 + q.y * 7.0 + q.z * 11.0)));
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.15, 0.11, 0.08), 0.5 * dirt);
           // the skull between the head-hands is in deep shadow: the eye sits in a dark socket, not on a pale egg
@@ -47,7 +47,7 @@ float sk_lap(float f) { return f * (1.0 - smoothstep(0.72, 1.0, f)); }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 q = vRest; float ribs = ${bare ? '0.0' : 'smoothstep(1.78, 1.86, q.y) * smoothstep(2.12, 2.04, q.y) * pow(0.5 + 0.5 * sin(q.y * 70.0), 3.0) * smoothstep(0.02, 0.07, abs(q.x))'};
           float spine = ${bare ? '0.0' : 'smoothstep(1.4, 1.6, q.y) * smoothstep(2.3, 2.2, q.y) * step(q.z, -0.03) * pow(0.5 + 0.5 * sin(q.y * 48.0), 4.0) * smoothstep(0.03, 0.0, abs(q.x))'};
-          float wr = ${bare ? 'sk_lap(fract(q.y * 34.0 + q.x * 11.0 + 0.7 * sin(q.z * 37.0 + q.x * 13.0))) * 1.2 + pow(0.5 + 0.5 * sin(q.x * 160.0 + q.y * 90.0 + 3.0 * sin(q.z * 40.0)), 6.0) * 0.4' : '0.0'};
+          float wr = ${bare ? 'sk_lap(fract(q.y * 34.0 + q.x * 11.0 + 0.7 * sin(q.z * 37.0 + q.x * 13.0))) * 1.2 * (1.0 - 0.8 * smoothstep(2.3, 2.5, q.y)) + pow(0.5 + 0.5 * sin(q.x * 160.0 + q.y * 90.0 + 3.0 * sin(q.z * 40.0)), 6.0) * 0.4' : '0.0'};
           float hgt = ribs * 0.8 + spine + wr;
           vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float dhx = dFdx(hgt), dhy = dFdy(hgt);
           vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx); float det = dot(dpx, r1);

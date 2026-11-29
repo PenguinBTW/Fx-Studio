@@ -166,7 +166,7 @@ export default class SpareRoom extends Scene {
 
   private update(t: number) {
     // no slat shadows striping it when it is at the slats (reads as a broken mesh on a phone)
-    const noSh = (t >= CUE.fingers - 0.3 && t < CUE.lookDown) || t >= CUE.lunge; this.seeker.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.receiveShadow = !noSh; });
+    const noSh = (t >= CUE.fingers - 0.3 && t < CUE.lookDown) || t >= CUE.ceiling; this.seeker.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.receiveShadow = !noSh; });
     const rp = (n: string) => this.room.part(n);
     // wardrobe doors: shut, except when it opens them (27.8) until the loop
     const open = t >= CUE.doorsOpen && t < CUE.loop ? sstep(CUE.doorsOpen, CUE.doorsOpen + 0.9, t) : 0;
