@@ -7,6 +7,7 @@ import { LOOKS, lerpLook, type Look } from '../../../engine/voxel/render/looks';
 import { LightField } from '../../../engine/voxel/core/light';
 import type { MeshOpts } from '../../../engine/voxel/core/mesh';
 import type { Grid } from '../../../engine/voxel/core/grid';
+import { blockTables } from '../../../engine/voxel/core/blocks';
 import { buildVesper, VOLCANO, type Vesper } from './vesper';
 import beats from '../audio/analysis/beats.json';
 
@@ -43,7 +44,35 @@ export abstract class AshStage extends VoxelStage {
   farG = new THREE.Group();
   /** film time at which this act's entry starts: every act authors in absolute song time */
   protected t0 = 0;
-  override render(f: any, out: THREE.WebGLRenderTarget) { return super.render({ ...f, t: f.t + this.t0 }, out); }
+  /** every meshed grid, for the camera-clip QA (scripts/ashfall_qa.ts) */
+  private qaSolids: { grid: Grid; node: THREE.Object3D; span?: MeshOpts['span'] }[] = [];
+  override addGrid(g: Grid, o: Parameters<VoxelStage['addGrid']>[1] = {}) {
+    const ch = super.addGrid(g, o); this.qaSolids.push({ grid: g, node: ch, span: o.span }); return ch;
+  }
+  override render(f: any, out: THREE.WebGLRenderTarget) {
+    const r = super.render({ ...f, t: f.t + this.t0 }, out);
+    if ((globalThis as any).__ashQA) (globalThis as any).__ashCam = this.qaProbe(f.t + this.t0);
+    return r;
+  }
+  /** Camera pose plus the name of any solid grid the camera (or a point 0.15 around it) sits inside. */
+  private qaProbe(t: number) {
+    const s = this.lastShot, wt = this.worldTime(t); if (!s) return null;
+    const solid = blockTables().solid, inv = new THREE.Matrix4(), q = new THREE.Vector3(), M = 0.15; let hit: string | null = null;
+    this.S.updateMatrixWorld(true);
+    outer: for (const it of this.qaSolids) {
+      for (let n: THREE.Object3D | null = it.node; n; n = n.parent) if (!n.visible) continue outer;
+      if (!(Math.abs(it.node.matrixWorld.determinant()) >= 1e-12)) continue;
+      inv.copy(it.node.matrixWorld).invert();
+      for (const d of [[0, 0, 0], [M, 0, 0], [-M, 0, 0], [0, M, 0], [0, -M, 0], [0, 0, M], [0, 0, -M]]) {
+        q.set(s.p[0] + d[0]!, s.p[1] + d[1]!, s.p[2] + d[2]!).applyMatrix4(inv);
+        const x = Math.floor(q.x), y = Math.floor(q.y), z = Math.floor(q.z), id = it.grid.raw(x, y, z) & 4095;
+        if (!id || !solid[id]) continue;
+        const sp = it.span?.(x, y, z, id); if (sp && (wt < sp[0] || wt >= sp[1])) continue;
+        hit = `${it.grid.name}@${x},${y},${z}`; break outer;
+      }
+    }
+    return { t, p: s.p, l: s.l, fov: s.fov, hit };
+  }
   /** Mesh the city (whole or filtered) with a shared light field. */
   protected city(o: MeshOpts = {}, grid?: Grid) {
     this.V ??= buildVesper();
