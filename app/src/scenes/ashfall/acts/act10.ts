@@ -203,10 +203,11 @@ export default class Act10 extends AshStage {
 
     // ---- the gold tile under the ash
     const tg = new Grid('tile'); tg.set(0, 0, 0, B.gold_block!);
-    const tp = this.addPiece((t) => { const p = this.tilePos(t); return { p: [p[0] - 0.25, p[1] - 0.06, p[2] - 0.25], q: [0, 0, 0, 1], s: [0.5, 0.12, 0.5] as any }; });
-    this.addGrid(tg, { parent: tp.group, constLight: [15, 15], castShadow: false });
+    const tp = this.addPiece((t) => { const p = this.tilePos(t); return { p: [p[0] - 0.25, p[1] - 0.06, p[2] - 0.25], q: [0, 0, 0, 1], s: 1 }; });
+    const flat = new THREE.Group(); flat.scale.set(0.5, 0.12, 0.5); tp.group.add(flat);
+    this.addGrid(tg, { parent: flat, constLight: [15, 15], castShadow: false });
     const cover = new Grid('cover'); for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) cover.set(x, 0, z, B.gravel!);
-    const cv = this.addPiece((t) => { const u = smooth(140.9, T_TILE + 0.1, t); return { p: [TILE[0] - 0.45, 1 - 0.02, TILE[2] - 0.45], q: [0, 0, 0, 1], s: [0.3, 0.3 * (1 - u) + 0.001, 0.3] as any }; }, { visible: (t) => t < T_TILE + 0.1 });
+    const cv = this.addPiece((t) => { const u = smooth(140.9, T_TILE + 0.1, t); return { p: [TILE[0] - 0.45, 1 - 0.02 - u * 0.3, TILE[2] - 0.45], q: [0, 0, 0, 1], s: 0.3 }; }, { visible: (t) => t < T_TILE + 0.1 });
     this.addGrid(cover, { parent: cv.group, constLight: [12, 0], castShadow: false });
     for (let i = 0; i < 9; i++) this.fx.burst([TILE[0], 1.25, TILE[2]], 140.8 + i * 0.16, 7, PK.PUFF, { speed: 1.6, dir: [i % 2 ? 0.8 : -0.8, 0.5, 0.3], spread: 0.6, life: 1.2, size: 0.5, col: [0.5, 0.55, 0.66], gain: 0.5, jitter: 0.02 });
     this.fx.burst([TILE[0], 1.3, TILE[2]], T_TILE, 40, PK.SPARK, { speed: 2.6, dir: [0, 1, 0], spread: 0.7, life: 1.8, size: 0.09, col: [1, 0.78, 0.3], gain: 7, jitter: 0.05 });
