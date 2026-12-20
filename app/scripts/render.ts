@@ -383,7 +383,7 @@ async function audioOnly(page: Page, from: number, to: number, outOpt: string | 
 async function video(page: Page, from: number, to: number, fps: number, out: string) {
   const outDir = path.dirname(path.resolve(out));
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
-  let gpuEncode = flag('gpu-encode') || (mode === 'video' && flag('gpu'));
+  let gpuEncode = !flag('sw-encode') && (flag('gpu-encode') || (mode === 'video' && flag('gpu')));
   const format: ExportFormat = (opt('format') as ExportFormat) || (flag('transparent') ? 'webm-alpha' : out.endsWith('.webm') ? 'webm-alpha' : out.endsWith('.mov') ? 'prores-4444' : 'mp4');
   const crfVal = opt('crf') ? Number(opt('crf')) : (gpuEncode ? 22 : undefined);
   const explicitAudio = opt('audio');

@@ -22,10 +22,10 @@ export function viva2(k:Kit):Take{
   const kid=k.actor({hair:0x5a3a1a,hair2:0x7a5230,top:0x2e86ab,top2:0x1c5e80,tee:0xf6e7c0,bottom:0x3a2a1c},21);
   const lan=new Swarm(k.root,520),fl=new Swarm(k.root,520);
   const st={font:0,fill:0xfff3cf,edge:0x5a1408,glow:1,depth:.3,lead:1.42};
-  const l1=k.lyric(k.root,40,['FOR SOME REASON','I CAN\'T EXPLAIN'],{...st,fit:13,accent:{5:0xffd35a}});l1.node.position.set(0,G+8.6,-109);
+  const l1=k.lyric(k.root,40,['FOR SOME REASON','I CAN\'T EXPLAIN'],{...st,fit:19,depth:.5,accent:{5:0xffd35a}});l1.node.position.set(0,G+8.2,-109);
   const l2=k.lyric(k.root,41,['I KNOW SAINT PETER','WON\'T CALL MY NAME'],{...st,fill:0xffffff,edge:0x18244e,fit:17,accent:{2:0xffd35a,3:0xffd35a}});l2.node.position.set(-6,G+13,-113);l2.node.rotation.y=.35;
-  const l3=k.lyric(k.root,42,['NEVER AN','HONEST WORD'],{...st,fit:10,accent:{2:0xffd35a}});l3.node.position.set(0,G+8.2,SZ-9);
-  const l4=k.lyric(k.root,43,['BUT THAT WAS WHEN','I RULED THE WORLD'],{...st,fit:34,depth:.8,accent:{5:0xffd35a,7:0xffd35a}});l4.node.position.set(0,G+11.5,-127);
+  const l3=k.lyric(k.root,42,['NEVER AN','HONEST WORD'],{...st,fit:14,depth:.5,accent:{2:0xffd35a}});l3.node.position.set(0,G+7.6,SZ-9);
+  const l4=k.lyric(k.root,43,['BUT THAT WAS WHEN','I RULED THE WORLD'],{...st,fit:50,depth:.8,edge:0x3a0c04,accent:{5:0xffd35a,7:0xffd35a}});l4.node.position.set(-7,G+17.5,-128);
   const TURN=215.2,BROOM=217.5;
   const view=track([
     [208.8, 0,3.2,-67,           0,7.8,GATE,          54,0],
@@ -35,8 +35,8 @@ export function viva2(k:Kit):Take{
     [215.8, 1.6,G+1.7,-95.2,     0,G+1.9,SZ,          44,-.01],
     [217.7, -.9,G+1.6,-95.6,     0,G+1.7,SZ,          42,0],
     [219.2, .6,G+4.5,-91,        0,G+6,SZ-7,          52,.01],
-    [220.8, 0,G+10,-89.6,        0,G+5,-106,          56,0],
-    [223.8, 0,G+21,-89.6,        0,G+9.5,-114,          58,0]],.7);
+    [220.8, 0,G+8,-88.6,        0,G+9.5,-112,          56,0],
+    [223.8, 0,G+15,-90.5, 0,G+12.5,-116, 58,0]],.7);
   const sky={...lerpLook(dusk,golden,.85),fogDensity:.0026};
   return {door:5,look:()=>sky,lens:view,
     play(t){
@@ -50,9 +50,10 @@ export function viva2(k:Kit):Take{
       kid(t,[.5,gy(.5,kzz),kzz],q,PI,.62,'smile');
       if(abs(t-BROOM)<.009)k.spark([0,G+1.6,SZ+.6],t,1,[1,.85,.4],120);
       const down=s(211.4,213.2,t);stair.position.y=mix(G+70,G,1-(1-down)**3);shaft.visible=t>211.4&&t<220;(shaft.material as any).opacity=.1*down*(1-s(218,220,t));
+      const cp=view(t).p;
       for(let i=0;i<520;i++){const a=ran(i*2.3)*PI*2,r=3+ran(i*5.1)*30,d=s(209.2+ran(i*7)*2.5,213+ran(i*7)*2.5,t),ring=s(219.4,221.6,t),
-        a2=a+t*.5*ring,rr=mix(r,9+ran(i*3)*9,ring),x=cos(a2)*rr,zz=SZ+2+sin(a2)*rr*.9,y=G+mix(60+ran(i)*30,5+ran(i*9)*9+.4*sin(t*1.4+i),d)+ring*(4+3*sin(a2*3+t));
-        const g=1.5+.5*hit(t);lan.put(i,[x,y,zz],[.42,.54,.42],[0xffb040,0xff8a3a,0xffd070,0xff6a4a][i%4],g);fl.put(i,[x,y-.32,zz],.18,0xfff3c0,2.2);}
+        a2=a+t*.5*ring,rr=mix(r,13+ran(i*3)*9,ring),x=cos(a2)*rr,zz=SZ+2+sin(a2)*rr*.9,y=G+mix(60+ran(i)*30,mix(13+ran(i*9)*16,3.2+ran(i*9)*4.5,ring)+.4*sin(t*1.4+i),d),near=Math.hypot(x-cp[0],y-cp[1],zz-cp[2])<6;
+        const g=1.5+.5*hit(t);lan.put(i,[x,y,zz],near?0:[.42,.54,.42],[0xffb040,0xff8a3a,0xffd070,0xff6a4a][i%4],g);fl.put(i,[x,y-.32,zz],near?0:.18,0xfff3c0,2.2);}
       lan.done();fl.done();
       l1.play(t,213.4);l2.play(t,216.2);l3.play(t,219.8);l4.play(t,225);
     }};

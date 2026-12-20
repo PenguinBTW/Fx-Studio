@@ -5,6 +5,7 @@ import {B,Grid,POSES,PK,Kit,group,track,storm as grey,dawn,noon,lerpLook,beat,hi
 import {town,castle} from './sets';
 import {globe} from './world';
 import {nave} from './mirror';
+import {Swarm} from './deep';
 
 // Leaves and scraps streaming down -z; `gain` scales speed and count.
 export function gust(k:Kit,parent:Root,n:number,box:V3,cols=[0x7a8a2a,0xb3661f,0xd9a520,0x8a2a1a,0xe9dcc0]){
@@ -19,6 +20,11 @@ export function storm(k:Kit):Take{
   k.brick(hand,0xcfeaff,[0,0,0],[.74,.74,.74],0,.16);k.brick(hand,0x5b3e22,[0,-.42,0],[.6,.12,.6]);k.brick(hand,0xffc93c,[0,-.34,0],[.66,.05,.66],.4);
   const blow=gust(k,k.root,260,[26,16,120]);
   const flags=[-70,-52,-34,-16,2].flatMap(z=>[-1,1].map(sx=>{const f=group(k.root,sx*5.4,9.5,z);k.brick(f,0x5b3e22,[0,0,0],[.14,.14,2.4]);const c=group(f,0,-.1,0);k.brick(c,sx>0?0xb3161f:0xd9a520,[0,-1,0],[.06,2,1.2]);return c;}));
+  // The people rise with the wind: a torch-lit mob pours down the street toward the palace.
+  const MOB=90,mz=(i:number,t:number)=>6-ran(i*3.7)*112-max(0,t-101.6)*(2.6+ran(i*1.9)*.9),mx=(i:number)=>(ran(i*5.3)-.5)*7.4;
+  k.crowd(k.root,Array.from({length:MOB},()=>({p:[0,0,0] as V3,yaw:PI,scale:1})),(t,i)=>{const p=POSES.walk(beat(t)/2+i*.23,.9);if(i%3!==2)p.armR=[-2.7+.2*sin(t*6+i),0,-.2];if(i%5===0)p.armL=[-2.6,0,.3+.3*sin(beat(t)*PI+i)];return p;},[0x6a2a1a,0x4a3a2c,0x3a3a4a,0x7a1a1a,0x5a4a2a,0x2a3a2a],(t,i)=>({p:[mx(i),0,mz(i,t)],yaw:PI,scale:.95+ran(i)*.15}));
+  const fire=new Swarm(k.root,MOB*2,1);
+  const glow=[0,1,2,3,4].map(()=>k.light(k.root,0xff8a30,[0,3,0],0,22));
   const bolt=k.light(k.root,0xcfe0ff,[0,40,-60],0,400);
   const view=track([
     [98.2, .25,1.75,9.3,     0,1.52,8.3,    30,0],
@@ -41,6 +47,10 @@ export function storm(k:Kit):Take{
       blow(t,.15+w*1.1,-40);
       flags.forEach((c,i)=>{c.rotation.x=(-.5-1.0*w)+.35*w*sin(t*9+i*1.7);});
       const f=FL.reduce((a,x)=>max(a,t>x?Math.exp(-(t-x)*9):0),0);bolt.intensity=f*9000;
+      for(let i=0;i<MOB;i++){const on=i%3!==2,z=mz(i,t),fl=.8+.35*sin(t*23+i*2.1),y=2.55+.08*sin(t*6+i);
+        fire.put(i*2,[mx(i)-.38,y,z-.25],on?[.2,.32*fl,.2]:0,0xffb347,5);fire.put(i*2+1,[mx(i)-.38,y-.3,z-.25],on?[.09,.5,.09]:0,0x3a2618,1);}
+      fire.done();
+      glow.forEach((l,j)=>{l.position.set(0,3.2,-8-j*22-max(0,t-101.6)*3);l.intensity=(60+25*sin(t*17+j*3))*s(100.5,102.5,t);});
     }};
 }
 export function wind(k:Kit):Take{

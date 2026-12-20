@@ -45,6 +45,19 @@ export function deepTake(k:Kit):Take{
   const J=Array.from({length:120},(_,i)=>{const a=ran(i*2.1)*PI*2,r=2.5+Math.sqrt(i)*2.6;return {x:cos(a)*r,z:sin(a)*r,r,ph:ran(i*9)*6,c:[0xffc04a,0xff8a4a,0xffe07a,0x7fe0ff,0xff7ab0][i%5]};});
   const fallen=group(k.root);const cr=k.crown(fallen,1);cr.scale.setScalar(.085*1.3);const glow=k.light(fallen,0xffc04a,[0,.6,0],0,16);
   k.stage?.fx.field(PK.DUST,700,[60,40,60],[.6,.9,1],.8,.05);
+  // Everything he ruled sinks with him: dice, bell, key, sword, shield, mirror, banners, throne.
+  const mk:((g:Root)=>void)[]=[
+    g=>{k.brick(g,0xf4efe2,[0,0,0],[1.3,1.3,1.3]);for(const [x,y] of [[-.35,.35],[.35,-.35],[0,0]])k.brick(g,0x15151a,[x,y,.66],[.22,.22,.04]);for(const [x,z] of [[-.3,-.3],[.3,.3]])k.brick(g,0x15151a,[x,.66,z],[.22,.04,.22]);k.brick(g,0xb3161f,[.66,0,0],[.04,.26,.26]);},
+    g=>{for(const [y,w] of [[.9,.5],[.5,.9],[.05,1.2],[-.4,1.45],[-.8,1.8]])k.brick(g,0xe0a526,[0,y,0],[w,.46,w],.15);k.brick(g,0x6b4a12,[0,-1.2,0],[.3,.5,.3]);k.brick(g,0x5b3e22,[0,1.3,0],[1.6,.2,.3]);},
+    g=>{for(const [x,y,w,h] of [[0,1.1,1,.25],[0,.4,1,.25],[-.4,.75,.25,.6],[.4,.75,.25,.6],[0,-.5,.25,1.7],[.3,-.9,.45,.2],[.3,-1.25,.6,.2]])k.brick(g,0xffc93c,[x,y,0],[w,h,.22],.35);},
+    g=>{k.brick(g,0xcdd6e0,[0,.9,0],[.3,2.6,.08],.1);k.brick(g,0xd9a520,[0,-.45,0],[1.1,.2,.2],.2);k.brick(g,0x5b3e22,[0,-.9,0],[.2,.7,.2]);k.brick(g,0xb3161f,[0,-1.3,0],[.3,.2,.3],.3);},
+    g=>{k.brick(g,0xb3161f,[0,0,0],[1.6,1.9,.16]);k.brick(g,0xd9a520,[0,0,.1],[.3,1.9,.06],.2);k.brick(g,0xd9a520,[0,.25,.1],[1.6,.3,.06],.2);},
+    g=>{k.brick(g,0xd9a520,[0,0,0],[1.5,2.2,.14],.2);k.brick(g,0xbfe8ff,[0,0,.08],[1.15,1.85,.04],.5);},
+    g=>{k.brick(g,0x8a1620,[0,0,0],[1.2,3.2,.06]);k.brick(g,0xd9a520,[0,1.6,0],[1.5,.14,.14],.2);k.brick(g,0xd9a520,[0,-1.1,.04],[.5,.5,.04],.2);},
+    g=>{k.brick(g,0xd9a520,[0,0,0],[1.6,.3,1.5],.15);k.brick(g,0xd9a520,[0,1.2,-.65],[1.6,2.6,.25],.15);k.brick(g,0xb3161f,[0,.2,.05],[1.2,.14,1.2]);k.brick(g,0xb3161f,[0,1.1,-.5],[1.1,1.8,.06]);for(const x of [-.7,.7])k.brick(g,0xd9a520,[x,.5,0],[.22,.5,1.5],.15);},
+  ];
+  const sink=Array.from({length:17},(_,i)=>{const g=group(k.root);mk[i%mk.length](g);const a=i*2.4+.6,r=3.6+ran(i*3.3)*7.5,x=cos(a)*r+(i%2?1.5:-1),z=sin(a)*r*.7-1.5;g.scale.setScalar(.75+ran(i*7.1)*.5);
+    return {g,x,z,y0:13+i*2.2+ran(i)*4,v:1.5+ran(i*5.7)*1.4,rest:bedH(Math.round(x),Math.round(z))+1.1,w:[.5+ran(i),.4+ran(i*2),.3+ran(i*3)]};});
   const LAND=176.4,SEED=176.6;
   const hy=(t:number)=>mix(40,mix(15,2.2,s(169.5,178.5,t)),1-Math.exp(-(t-167.6)*2.2));
   const cy=(t:number)=>max(.45,mix(34,.45,s(168.2,LAND,t)));
@@ -80,6 +93,8 @@ export function deepTake(k:Kit):Take{
         jel.put(i*4,[x,by,z],[.8*pu*on,.56*on,.8*pu*on],j.c,g*1.3);jel.put(i*4+1,[x,by+.32,z],[.46*on,.2*on,.46*on],0xffffff,g*1.3);
         jel.put(i*4+2,[x-.2,by-.6,z],[.08*on,.8*on,.08*on],j.c,g*.8);jel.put(i*4+3,[x+.2,by-.55,z+.15],[.08*on,.65*on,.08*on],j.c,g*.8);});
       jel.done();
+      sink.forEach((o,i)=>{const y=o.y0-u*o.v,dn=y<=o.rest,q=dn?(o.y0-o.rest)/o.v:u;o.g.position.set(o.x+(dn?0:.5*sin(t*.7+i)),max(o.rest,y),o.z+(dn?0:.4*cos(t*.6+i*2)));
+        o.g.rotation.set(dn?PI/2-.15:q*o.w[0]*.55,q*o.w[1]*.5+i,dn?.2*i:q*o.w[2]*.45);});
       shafts.forEach((m,i)=>{(m.material as T.Material).opacity=.07;m.position.x+=0;m.rotation.z=.22+.03*sin(t*.4+i);});
     }};
 }

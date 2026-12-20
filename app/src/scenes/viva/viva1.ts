@@ -40,28 +40,31 @@ export function viva1(k:Kit):Take{
   const rz=(r:{lag:number},t:number)=>kz(198.4)+16+r.lag-(t-198.4)*12.5;
   k.crowd(k.root,riders.map(()=>({p:[0,0,0] as V3,yaw:PI,scale:1})),(t,i)=>{const p=POSES.ride(t+i);p.armR=[-2.6,0,.3];return p;},[0xb3161f,0xd9a520,0xf2ead6],(t,i)=>({p:[riders[i].x,1.27+.12*abs(sin((beat(t)+i*.21)*PI*2)),rz(riders[i],t)],yaw:PI,scale:1.15}));
   // the three windows hang over the street as an arch
-  const arch=group(k.root,0,0,-67);k.brick(arch,0x5b3e22,[0,13.2,0],[13,.5,.5]);for(const sx of [-1,1])k.brick(arch,0x5b3e22,[sx*6.2,6.6,0],[.5,13.2,.5]);
+  const arch=group(k.root,0,0,-56);k.brick(arch,0x5b3e22,[0,13.2,0],[13,.5,.5]);for(const sx of [-1,1])k.brick(arch,0x5b3e22,[sx*6.2,6.6,0],[.5,13.2,.5]);
   const names=['mirror','sword','shield'],wins=names.map((n,i)=>{const w=glass(k,arch,n,.44);w.node.position.set((i-1)*3.9,9.6,0);return w;});
   // lantern bearers come home through the gate
   const NB=14,bz=(i:number,t:number)=>GATE-6-i*2.1+(t-203.2)*3.2,bx=(i:number)=>(i%2?1:-1)*(1.3+.5*ran(i));
   k.crowd(k.root,Array.from({length:NB},()=>({p:[0,0,0] as V3,yaw:0,scale:.95})),(t,i)=>{const p=POSES.walk(beat(t)/2+i*.23,.7);p.armR=[-2.4,0,.2];return p;},[0xf2ead6,0x7a5a3a,0xf2ead6,0xc9b48a],(t,i)=>({p:[bx(i),0,min(-70-i*.4,bz(i,t))],yaw:0,scale:.95}));
   const lan=Array.from({length:NB},()=>{const g=group(k.root);k.brick(g,0xffc04a,[0,0,0],[.26,.34,.26],2.8);k.brick(g,0x3a2a1c,[0,.25,0],[.3,.06,.3]);return g;});
   const st={font:0,fill:0xfff3cf,edge:0x5a1408,glow:1,depth:.3,lead:1.42};
-  const l1=k.lyric(k.root,36,['HEAR JERUSALEM BELLS','A-RINGING'],{...st,fit:8.6,accent:{1:0xffd35a,2:0xffd35a}});l1.node.position.set(0,8.4,-25);
-  const l2=k.lyric(k.root,37,['ROMAN CAVALRY','CHOIRS ARE SINGING'],{...st,fit:8.6,accent:{0:0xff6a4a,1:0xff6a4a}});l2.node.position.set(0,8.4,-47);
-  const l3=k.lyric(k.root,38,['BE MY MIRROR','MY SWORD AND SHIELD'],{...st,fit:8.6,accent:{2:0x7fe0ff,4:0xffffff,6:0xff5a5a}});l3.node.position.set(0,14.7,-67);
-  const l4=k.lyric(k.root,39,['MY MISSIONARIES','IN A FOREIGN FIELD'],{...st,fit:8.6,accent:{4:0xffc24a,5:0xffc24a}});l4.node.position.set(0,10.6,GATE+1.8);
-  for(const [y,z,h] of [[8.4,-25,3.9],[8.4,-47,3.9],[14.7,-67,3.6],[10.6,GATE+1.8,3.9]]){const b=group(k.root,0,y,z-.3);k.brick(b,0x7a1019,[0,0,0],[9.6,h*.8,.12]);for(const e of [-1,1])k.brick(b,0xd8a93a,[0,e*h*.4,.02],[9.9,.16,.16]);}
+  const l1=k.lyric(k.root,36,['HEAR','JERUSALEM BELLS','A-RINGING'],{...st,fit:6.8,lead:1.3,accent:{1:0xffd35a,2:0xffd35a}});l1.node.position.set(0,7.75,-12);
+  const l2=k.lyric(k.root,37,['ROMAN CAVALRY','CHOIRS ARE SINGING'],{...st,fit:8.2,accent:{0:0xff6a4a,1:0xff6a4a}});l2.node.position.set(0,8.4,-33);
+  const l3=k.lyric(k.root,38,['BE MY MIRROR','MY SWORD AND SHIELD'],{...st,fit:9.2,accent:{2:0x7fe0ff,4:0xffffff,6:0xff5a5a}});l3.node.position.set(0,13.6,-56);
+  const l4=k.lyric(k.root,39,['MY MISSIONARIES','IN A FOREIGN FIELD'],{...st,fit:9.2,accent:{4:0xffc24a,5:0xffc24a}});l4.node.position.set(0,10.6,GATE+1.8);
+  const slabs=[[8.4,-12,3.9],[8.4,-33,3.9],[13.6,-56,3.6],[10.6,GATE+1.8,3.9]].map(([y,z,h])=>{const b=group(k.root,0,y,z-.3);k.brick(b,0x7a1019,[0,0,0],[9.6,h*.8,.12]);for(const e of [-1,1])k.brick(b,0xd8a93a,[0,e*h*.4,.02],[9.9,.16,.16]);return {b,y,h};});
   const c=cue(38),at=[c[2],c[4],c[6]];
   const view=track([
-    [195.4, 0,3,15, 0,3,-11, 48,0],
-    [197.2, 0.8,4.4,6, 0,4.6,-20, 52,0],
-    [198.8, -0.8,4.8,-3.5, 0,5.4,-29.5, 52,0],
-    [200.5, 0.8,4.6,-13.5, 0,5,-39.5, 52,0],
-    [202.0, -0.7,4.8,-22.5, 0,5.4,-48.5, 52,0],
-    [203.6, 0.7,4.6,-32, 0,6.6,-58, 52,0],
-    [205.6, -0.6,5,-44, 0,8,-70, 52,0],
-    [207.2, 0.6,4.6,-54, 0,7,-80, 52,0],
+    [195.4, 0,3,15, 0,6.5,-12, 48,0],
+    [197.2, 0.8,4.4,6, 0,7.6,-12, 52,0],
+    [198.8, -0.8,4.8,-3.5, 0,7.8,-12, 52,0],
+    [199.6, 0,4.7,-8.5, 0,7,-33, 52,0],
+    [200.5, 0.8,4.6,-13.5, 0,7.4,-33, 52,0],
+    [202.0, -0.7,4.8,-22.5, 0,7.8,-33, 52,0],
+    [202.8, 0,4.8,-27.5, 0,8.6,-56, 52,0],
+    [203.6, 0.7,4.6,-36, 0,9.8,-56, 52,0],
+    [205.6, -0.6,5,-46.5, 0,11,-56, 54,0],
+    [206.4, 0,4.8,-51, 0,9,-86, 52,0],
+    [207.2, 0.6,4.6,-56, 0,8.6,-86, 52,0],
     [209.3, 0,3.2,-68.5, 0,7.8,-86, 54,0]],.5);
   const sky={...lerpLook(golden,noon,.45),fogDensity:.0028,hemi:2.4};
   return {door:5,look:()=>sky,lens:view,
@@ -72,11 +75,12 @@ export function viva1(k:Kit):Take{
       bells.forEach((b,i)=>{const a=sin(beat(t)*PI/2+i*1.3);b.pivot.rotation.x=.6*a;b.clap.rotation.x=-.7*a;});
       riders.forEach((r,i)=>{r.h.root.position.set(r.x,0,rz(r,t));r.h.gallop(beat(t)+i*.21);r.h.root.visible=t>198;});
       wins.forEach((w,i)=>{const v=s(at[i]-.05,at[i]+.12,t);w.light((.35+.65*v)*(1+.25*hit(t)));w.node.scale.setScalar(1+.1*v*(1-s(at[i]+.1,at[i]+.5,t)));
-        if(abs(t-at[i])<.009)k.spark([(i-1)*3.9,9.6,-66.6],t,1.2,[[.4,.8,1],[1,1,1],[1,.3,.3]][i] as V3,90);});
+        if(abs(t-at[i])<.009)k.spark([(i-1)*3.9,9.6,-55.6],t,1.2,[[.4,.8,1],[1,1,1],[1,.3,.3]][i] as V3,90);});
       lan.forEach((g,i)=>{const zz=min(-70-i*.4,bz(i,t));g.position.set(bx(i)-.42,2.9+.05*sin(beat(t)*PI+i),zz+.1);});
       for(let i=0;i<420;i++){const x=(ran(i*1.3)-.5)*11,zz=z-1-ran(i*2.7)*40,y=((ran(i*4.1)*14-t*(1.6+ran(i)*1.4))%14+14)%14;
         conf.put(i,[x+.5*sin(t*2+i),y,zz],[.1,.1,.02],[0xff3a4a,0xffc93c,0x3a8aff,0x3ad07a,0xffffff,0xff7ab0][i%6],1.1,[t*3+i,t*2+i*2,i]);}
       conf.done();
-      l1.play(t,200.2);l2.play(t,203.6);l3.play(t,207.6);l4.play(t,211);
+      [199.5,202.9].forEach((o,i)=>{const r=s(o,o+.35,t),q=slabs[i];q.b.scale.y=1-.94*r;q.b.position.y=q.y+q.h*.4*r;});
+      l1.play(t,199.3);l2.play(t,202.7);l3.play(t,206.8);l4.play(t,211);
     }};
 }
