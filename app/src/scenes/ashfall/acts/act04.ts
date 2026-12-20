@@ -36,7 +36,7 @@ const qy = (a: number): [number, number, number, number] => [0, Math.sin(a / 2),
 const DUSK: Look = { ...GOLD, zenith: [0.02, 0.03, 0.14], mid: [0.1, 0.07, 0.24], horizon: [0.7, 0.26, 0.22], glow: [0.8, 0.3, 0.16], light: [1.5, 0.9, 0.7], hemi: 0.7, clouds: 0.12, cloudCover: 0.2, fog: [0.3, 0.18, 0.26] };
 const KID_Z = -27, KID_Y = 15;
 
-const SKINS: Skin[] = [
+export const SKINS: Skin[] = [
   { skin: 0xd9a57c, hair: 0x3a2a1c, top: 0xb5483a, bottom: 0xe8dcc0, shoes: 0x5a4030, sleeves: 'short' },
   { skin: 0xf0c6a4, hair: 0x6a4424, top: 0xe8e0cc, bottom: 0xcbb994, shoes: 0x6a4a30, longHair: true, skirt: true },
   { skin: 0xb07850, hair: 0x18120e, top: 0x3d6e9c, bottom: 0xd8c8a8, shoes: 0x4a3524, sleeves: 'short' },
