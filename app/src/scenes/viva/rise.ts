@@ -31,6 +31,7 @@ export function rise(k:Kit):Take{
   const held=at.map(a=>{const g=group(k.root,a.p[0]-.4,a.p[1]+2.2,a.p[2]);k.brick(g,0xffc04a,[0,0,0],[.3,.4,.3],2.6);return g;});
   const beam=group(k.root,-34,26,-50);k.brick(beam,0xfff3c0,[0,0,30],[1.2,1.2,60],1.3,.12);
   k.stage?.fx.field(PK.DUST,600,[60,50,60],[.6,.9,1],.8,.05);
+  const skin=k.brick(k.root,0x7fd8ff,[0,-4.4,-10],[140,.1,120],1.4,.42),shafts=[-9,-3,4,10].map((x,i)=>k.brick(k.root,0xcfeeff,[x,-20,-2+i*2],[.9+i*.2,40,.9],1,.06));
   const SURF=186.5,ky=(t:number)=>mix(-33,-.6,clamp((t-181.5)/(SURF-181.5))**.9);
   const view=track([
     [181.4, 3,-35,8,         0,-31,0,       56,.03],
@@ -46,6 +47,7 @@ export function rise(k:Kit):Take{
     play(t){
       const under=t<SURF,p=under?POSES.fly(t):POSES.cheer(t);
       if(under){p.armR=[-2.9+.5*sin(beat(t)*PI),0,.3];p.armL=[-2.9-.5*sin(beat(t)*PI),0,-.3];p.legR=[.5*sin(beat(t)*PI*2),0,0];p.legL=[-.5*sin(beat(t)*PI*2),0,0];}else p.head=[-.5,0,0];
+      skin.visible=under;shafts.forEach(m=>m.visible=under);
       k.hasCrown(false);k.hasBroom(false);
       const onPier=t>189.6;
       k.hero('king',t,onPier?[7.6,2,-5.2]:[.4*sin(t),under?ky(t):-.9+.12*sin(t*3),.3*cos(t*.8)],p,onPier?PI*.92:PI*.9,onPier?1.05:1.15,'smile',onPier,.6);

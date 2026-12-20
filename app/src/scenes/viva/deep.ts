@@ -54,8 +54,8 @@ export function deepTake(k:Kit):Take{
     [172.0, -7,13,11,        -1,13,0,       50,-.02],
     [174.6, -6,8.5,12,       1,6,-1,        48,0],
     [176.6, 5,6.5,12,        2,2.5,-2,      46,.01],
-    [179.0, 8,7.5,16,        1,4,-2,        50,0],
-    [181.9, 3,10,22,         0,8,-2,        56,-.02]],.9);
+    [179.0, 2,3.6,10,        1,4,-2,        50,0],
+    [181.9, 0,7,15,          0,9,-2,        56,-.02]],.9);
   return {door:6,look:()=>sea,lens:view,
     play(t){
       const u=t-167.6,y=hy(t),wake=s(172.4,173.4,t),let_=s(174.2,175.4,t),stand=s(179,180.2,t);
@@ -71,8 +71,9 @@ export function deepTake(k:Kit):Take{
         bub.put(i,[bx+.4*sin(a*3+i),by,(plunge?(ran(i*7)-.5)*4:0)+.4*cos(a*2.3+i)],(plunge?.12+ran(i*11)*.3:.08+ran(i)*.12)*(1-a/life*.5),0xdff6ff,1.2);}
       bub.done();
       // fish schools circle the colonnade
+      const cp=view(t).p;
       for(let i=0;i<240;i++){const sc=i%4,a=t*(.22+sc*.05)*(sc%2?1:-1)+i*.07+ran(i)*.5,r=17+sc*4+ran(i*3)*3,yy=7+sc*5+ran(i*7)*3+sin(t+i)*.3;
-        fish.put(i,[cos(a)*r,yy,sin(a)*r-3],[.42,.18,.08],[0xff8a3a,0x7fd0ff,0xffe07a,0xc0c8d8][sc],.9,[0,-a+(sc%2?PI:0)+PI/2,0]);}
+        fish.put(i,[cos(a)*r,yy,sin(a)*r-3],Math.hypot(cos(a)*r-cp[0],yy-cp[1],sin(a)*r-3-cp[2])<7?0:[.42,.18,.08],[0xff8a3a,0x7fd0ff,0xffe07a,0xc0c8d8][sc],.9,[0,-a+(sc%2?PI:0)+PI/2,0]);}
       fish.done();
       // lantern jellies wake outward from the crown, on the beat, and begin to rise
       J.forEach((j,i)=>{const on=s(SEED+j.r*.13,SEED+j.r*.13+.4,t),up=max(0,t-(179.2+j.r*.05)),x=3+j.x,z=-2+j.z,by=bedH(Math.round(x),Math.round(z))+1.2+.25*sin(t*1.6+j.ph)+up*up*.9,g=on*(1.3+.5*hit(t)),pu=1+.12*sin(t*3+j.ph);
