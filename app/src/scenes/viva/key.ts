@@ -70,6 +70,6 @@ export function key(k:Kit):Take{
       kg.visible=t<59.9;
       l1.play(t,58.9);l2.play(t,62.2);l2.node.scale.setScalar(l2k*min(1,(2*x-.3)/6.4));l3.play(t,66.3);l4.play(t,70.5);l5.play(t,70.5);
       for(const b of bits){const u=t-b.at;b.m.visible=u>0;if(u>0){b.m.position.set(b.x,b.y-7*u*u,b.z);b.m.rotation.set(u*3*b.sp,u*2,0);}}
-      if(t>65&&(t*60|0)%2===0)for(const sx of [-1,1])k.stage?.fx.burst([sx*8+(ran(t*7)-.5)*13,ran(t*3+sx)*50-10,Z+7],t,14,PK.DUST,{speed:1,dir:[0,-1,.3],spread:.5,life:2.2,size:.5,col:sx<0?[1,1,1]:[1,.85,.55],gain:.9});
+      if(t>65&&(t*60|0)%2===0)for(const sx of [-1,1])k.burst([sx*8+(ran(t*7)-.5)*13,ran(t*3+sx)*50-10,Z+7],t,6,PK.BIT,{speed:1,dir:[0,-1,.3],spread:.5,life:2.2,size:.2,col:sx<0?[1,1,1]:[1,.85,.55],gain:.9});
     }};
 }

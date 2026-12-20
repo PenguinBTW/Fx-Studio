@@ -6,7 +6,7 @@ import {clamp,lerp as mix,smooth as s,easeOutBack,type V3} from '../../engine/vo
 import {POSES,partPoses,lerpPose,type Pose,type Placement} from '../../engine/voxel/core/rig';
 import {plant} from '../../engine/voxel/core/performance';
 import {VoxelCharacter,VoxelCrowd,type Expr,type Look as Skin} from '../../engine/voxel/render/character';
-import {PK} from '../../engine/voxel/render/particles';
+import {PK,type BurstOpts} from '../../engine/voxel/render/particles';
 import {LOOKS,lerpLook,type Look} from '../../engine/voxel/render/looks';
 import type {VoxelStage,Shot} from '../../engine/voxel/render/stage';
 import {textPolys,glyphShapes,voxelText,type Font} from '../icefairy/lib/vfont';
@@ -102,7 +102,8 @@ export class Kit {
   private box=new T.BoxGeometry();
   private paint=new Map<string,T.Material>();
   private cape:T.Group[]=[];
-  private broom?:T.Group;
+  private broom?:T.Group;private broomK?:T.Group;
+  baking=false;private sparked=new Set<string>();
   crownOn?:T.Group;
   constructor(public stage?:VoxelStage){
     this.root=stage?.S??new T.Scene();
@@ -133,9 +134,11 @@ export class Kit {
     for(const i of [-1,1]){this.brick(oh,0xe9e6dd,[i*2,5.3,4.25],[2.4,.7,.5]);this.brick(oh,0xe9e6dd,[i*3.9,2.2,2.6],[.8,3.6,3.2]);}
     this.brick(oh,0x4d4640,[0,8.3,-.2],[9,1.5,9.2]);this.brick(oh,0x3b3530,[0,7.9,5.2],[7,.7,2.2]);
     this.brick(oc,0x8a2f2a,[0,11.2,.1],[9,1.7,5]);this.brick(oc,0x8a2f2a,[2.6,8,2.3],[2,5.4,.6]);
-    const b=this.broom=group(arm,0,-10.5,-1);b.rotation.x=-.35;
-    this.brick(b,0x8a6238,[0,2,0],[.9,30,.9]);this.brick(b,0x5b3e22,[0,-13.5,0],[5.4,1.6,2]);
-    for(let i=-2;i<=2;i++)this.brick(b,i%2?0xd9b45a:0xc79c3f,[i*1.05,-16.6,0],[.9,4.8,1.6]);
+    for(const [a,who] of [[arm,'old'],[part(k,'armR'),'king']] as const){
+      const b=group(a,0,-10.5,-1);b.rotation.x=-.35;if(who==='old')this.broom=b;else{this.broomK=b;b.visible=false;}
+      this.brick(b,0x8a6238,[0,2,0],[.9,30,.9]);this.brick(b,0x5b3e22,[0,-13.5,0],[5.4,1.6,2]);
+      for(let i=-2;i<=2;i++)this.brick(b,i%2?0xd9b45a:0xc79c3f,[i*1.05,-16.6,0],[.9,4.8,1.6]);
+    }
   }
   // A crown prop in pixel units (16 px = 1 block): band 9 wide. Parent decides the scale.
   crown(parent:Root,glow=1){
@@ -185,7 +188,7 @@ export class Kit {
   }
   limb(who:Who,n:string){return this[who]?.meshes.find(m=>m.part===n)!.mesh as Root|undefined;}
   hasCrown(v:boolean){if(this.crownOn)this.crownOn.visible=v;}
-  hasBroom(v:boolean){if(this.broom)this.broom.visible=v;}
+  hasBroom(v:boolean,king=false){if(this.broom)this.broom.visible=v;if(this.broomK)this.broomK.visible=king;}
   part(who:Who,n:'head'|'body'|'armR'|'armL'){const b=this.bodies.findLast(a=>a.who===who)!;return partPoses(b.pl,b.pose)[n];}
   // World point on a part of the last-posed hero: `off` is in rig pixels from the part pivot (hand = [0,-10,0], head top = [0,8,0]).
   at(who:Who,n:'head'|'body'|'armR'|'armL',off:V3=[0,-10,0]):V3{
@@ -227,9 +230,12 @@ export class Kit {
   }
   watch(fn:(t:number)=>void){this.watchers.push(fn);}
   update(t:number){this.watchers.forEach(fn=>fn(t));}
+  // Particle buffers are built once after build(), so timed bursts are collected by a bake pass over the entry window (film.ts).
+  burst(p:V3,t:number,n:number,kind:number,o:BurstOpts){if(this.baking)this.stage?.fx.burst(p,t,n,kind,o);}
   spark(p:V3,t:number,r=1,col:V3=[1,.6,.12],n=120){
-    this.stage?.fx.burst(p,t,n,PK.SPARK,{speed:r*8,life:.7,size:r*.06,col,gain:3.6});
-    this.stage?.fx.burst(p,t,round(n*.45),PK.BIT,{speed:r*3.4,life:.7,size:.11*r,col,gain:1.3});
+    const key=p.join()+'|'+round(t*10);if(!this.baking||this.sparked.has(key))return;this.sparked.add(key);
+    this.burst(p,t,n,PK.SPARK,{speed:r*8,life:.7,size:r*.06,col,gain:3.6});
+    this.burst(p,t,round(n*.45),PK.BIT,{speed:r*3.4,life:.7,size:.11*r,col,gain:1.3});
   }
   light(parent:Root,c:number,p:V3,power=30,range=18){
     const l=new T.PointLight(c,power,range,1.6);l.position.set(...p);parent.add(l);return l;

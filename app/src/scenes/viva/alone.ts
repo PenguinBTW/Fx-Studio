@@ -49,6 +49,6 @@ export function alone(k:Kit):Take{
       }else k.hero('old',t,[1.6-.3*(t-25),0,25.5-.45*(t-25)],sweep(t),PI-.5,1,'open');
       l1.play(t,24.4);l2.play(t,29);
       sun.intensity=50+20*sin(t*.8);
-      if(t>25&&(beat(t)%1)<.06)k.stage?.fx.burst([1.2,.2,24.4-.45*(t-25)],t,8,PK.PUFF,{speed:.8,dir:[-.6,.3,-.5],spread:.6,life:1.3,size:.25,col:[.8,.76,.7],gain:.5});
+      if(t>25&&(beat(t)%1)<.06)k.burst([1.2,.2,24.4-.45*(t-25)],t,8,PK.PUFF,{speed:.8,dir:[-.6,.3,-.5],spread:.6,life:1.3,size:.25,col:[.8,.76,.7],gain:.5});
     }};
 }

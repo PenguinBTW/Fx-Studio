@@ -77,7 +77,7 @@ export function dice(k:Kit):Take{
         if(u<=0){d.position.set(-.55+i*.3,1.55+1.6*th,4.1-.5*th);d.rotation.set(t*3,t*2,0);return;}
         d.position.set(mix(-.5,i?.9:-.7,e),1.3+abs(sin(u*PI*2.5))*q*2.2,mix(3.6,-1.2+i*.5,e));
         d.rotation.set(q*(9+i*4),q*(7-i*3)+i*.3,q*5);
-        if(i===0&&abs(u-.4)<.02)k.stage?.fx.burst([d.position.x,1.1,d.position.z],t,14,PK.DUST,{speed:1.2,life:.5,size:.1,col:[1,.9,.7],gain:1});
+        if(i===0&&abs(u-.4)<.02)k.burst([d.position.x,1.1,d.position.z],t,14,PK.PUFF,{speed:1.2,life:.5,size:.1,col:[1,.9,.7],gain:1});
       });
       l1.play(t,45.3);l2.play(t,49.7);l3.play(t,52.35);l4.play(t,60);
       ban.position.y=mix(-1,5.4,s(51.4,52.5,t))+.12*sin(t*5);

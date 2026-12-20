@@ -52,6 +52,6 @@ export function rule(k:Kit):Take{
       },-40,(x,z,h)=>col((h+17)/24+.25*ran(x*1.7+z*.9),foam));
       l1.play(t,17.95);l2.play(t,22);
       l2.node.position.y=7.4+1.6*up;l2.node.position.z=-20+crash*12;
-      if(t>rise&&t<20.6&&(t*60|0)%3===0)k.stage?.fx.burst([(ran(t)-.5)*50,2+up*14,-34],t,26,PK.BIT,{speed:5,dir:[0,1,.5],spread:.9,life:1,size:.3,col:[.8,.95,1],gain:1.2});
+      if(t>rise&&t<20.6&&(t*60|0)%3===0)k.burst([(ran(t)-.5)*50,2+up*14,-34],t,26,PK.BIT,{speed:5,dir:[0,1,.5],spread:.9,life:1,size:.3,col:[.8,.95,1],gain:1.2});
     }};
 }

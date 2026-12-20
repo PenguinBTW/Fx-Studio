@@ -79,6 +79,9 @@ export default class Viva extends VoxelStage {
     this.kit=new Kit(this);
     this.kit.fonts=await Promise.all(FONTS.map(loadFont));
     this.take=takes[this.ctx.id](this.kit);
+    this.kit.baking=true;
+    for(let i=Math.floor(this.ctx.start*60);i<=this.ctx.end*60;i++)this.update(i/60);
+    this.kit.baking=false;
   }
   protected override update(t:number){this.kit.clear();this.take.play(t);this.kit.update(t);}
   protected override lookAt(t:number){return this.take.look(t);}
