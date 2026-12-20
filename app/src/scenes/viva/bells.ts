@@ -57,8 +57,8 @@ function city(k:Kit,dt:number,dark:boolean):Take{
   const choir:{p:V3,yaw:number,scale:number}[]=[];
   for(let row=0;row<5;row++)for(let x=-15;x<=15;x+=1.25)if(abs(x)>1.5)choir.push({p:[x,row+1,92.5+row],yaw:0,scale:.95});
   k.crowd(city,choir,(t,i)=>{const p=POSES.stand(t+i);p.head=[-.25-.1*sin(beat(t)*PI+i),0,0];p.armR=[-1.1,0,.5+.2*sin(beat(t)*PI)];p.armL=[-1.1,0,.5+.2*sin(beat(t)*PI)];p.body=[0,0,.08*sin(beat(t)*PI/2+i%2*PI)];return p;},[0xf6f1e4,0xf6f1e4,0xe9d9b0,0xffffff]);
-  const l1=k.lyric(k.root,dark?28:12,['I HEAR','JERUSALEM BELLS','A-RINGING'],{font:0,fill:0xfff3cf,edge:0x5a1408,glow:.9,depth:.3,fit:24,lead:1.45,accent:{2:0xffd35a,3:0xffd35a}});l1.node.position.set(0,10,-12);
-  const l2=k.lyric(city,dark?29:13,['ROMAN CAVALRY','CHOIRS ARE SINGING'],{font:0,fill:0xfff3cf,edge:0x6a1a10,glow:.8,depth:.4,fit:26,lead:1.5,accent:{0:0xff6a4a,1:0xff6a4a}});l2.node.position.set(0,10.5,74);if(dark){l2.node.position.set(4,14,77.2);l2.node.rotation.y=PI/2;l2.node.scale.multiplyScalar(.62);}
+  const l1=k.lyric(k.root,dark?28:12,['I HEAR','JERUSALEM BELLS','A-RINGING'],{font:0,fill:0xfff3cf,edge:0x5a1408,glow:.9,depth:.5,fit:20,lead:1.45,accent:{2:0xffd35a,3:0xffd35a}});l1.node.position.set(0,13.3,2.5);
+  const l2=k.lyric(city,dark?29:13,['ROMAN CAVALRY','CHOIRS ARE SINGING'],{font:0,fill:0xfff3cf,edge:0x6a1a10,glow:.8,depth:.4,fit:26,lead:1.5,accent:{0:0xff6a4a,1:0xff6a4a}});l2.node.position.set(0,10.5,74);if(dark){l2.node.position.set(4,14,77.2);l2.node.rotation.y=PI/2;l2.node.scale.multiplyScalar(.9);}
   k.stage?.fx.field(PK.PETAL,700,[60,40,60],[1,.9,.6],1,.12);
   const K=(a:number[][])=>a.map(q=>[q[0]+dt,...q.slice(1)]);
   const view=track(K(dark?[

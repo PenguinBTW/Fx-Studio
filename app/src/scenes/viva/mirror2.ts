@@ -24,8 +24,8 @@ export function mirror2(k:Kit):Take{
   const wz=(i:number,t:number)=>-30-i*2.4-(t-149)*1.5,wx=(z:number)=>pathX(z-FZ);
   k.crowd(k.root,at,(t,i)=>{const p=POSES.walk(beat(t)/2+i*.23,.6);p.armR=[-1.2,0,.1];p.head=[.25,0,0];return p;},[0xf2ead6,0x7a5a3a,0xf2ead6,0xc9b48a],(t,i)=>{const z=wz(i,t),x=wx(z);return {p:[x,gy(x,z),z],yaw:PI,scale:.95};});
   const lan=at.map(()=>{const g=group(k.root);k.brick(g,0xffc04a,[0,0,0],[.24,.32,.24],2.8);k.brick(g,0x3a2a1c,[0,.24,0],[.28,.06,.28]);return g;});
-  const l1=k.lyric(k.root,30,['BE MY MIRROR','MY SWORD AND SHIELD'],{font:0,fill:0xfff3cf,edge:0x2a1404,glow:1,fit:10.5,lead:1.4,accent:{2:0x7fe0ff,4:0xffffff,6:0xff5a5a}});l1.node.position.set(0,14.6,-16.6);
-  const l2=k.lyric(k.root,31,['MY MISSIONARIES','IN A FOREIGN FIELD'],{font:0,fill:0xdfe9ff,edge:0x0a1030,glow:1.2,depth:.3,fit:24,lead:1.5,accent:{4:0xffc24a,5:0xffc24a}});l2.node.position.set(0,gy(0,-60)+10,-60);
+  const l1=k.lyric(k.root,30,['BE MY MIRROR','MY SWORD AND SHIELD'],{font:0,fill:0xfff3cf,edge:0x2a1404,glow:1,fit:12.5,lead:1.4,accent:{2:0x7fe0ff,4:0xffffff,6:0xff5a5a}});l1.node.position.set(0,12.6,-16.6);
+  const l2=k.lyric(k.root,31,['MY MISSIONARIES','IN A FOREIGN FIELD'],{font:0,fill:0xdfe9ff,edge:0x0a1030,glow:1.2,depth:.3,fit:32,lead:1.5,accent:{4:0xffc24a,5:0xffc24a}});l2.node.position.set(0,gy(0,-60)+10,-60);
   const c=cue(30),SW=c[4],SD=c[6],BRK=149.25;
   const moon=k.light(k.root,0x8aa8ff,[0,9,-30],0,60),warm=k.light(k.root,0xffb060,[0,5,-12],60,20),cold=k.light(k.root,0x9fe6ff,[0,6,-19],40,16);
   k.stage?.fx.field(PK.FIREFLY,400,[50,8,70],[1,.85,.4],1.4,.09);

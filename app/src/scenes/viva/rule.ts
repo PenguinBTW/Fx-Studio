@@ -28,8 +28,8 @@ export function rule(k:Kit):Take{
   const col=seaCol();
   const l1=k.lyric(k.root,0,['I USED TO','RULE THE WORLD'],{font:0,fill:0xffe9a8,edge:0x7a4a08,glow:.5,fit:15,accent:{3:0xffffff}});
   l1.node.position.set(0,3.4,-13);
-  const l2=k.lyric(k.root,1,['SEAS WOULD RISE','WHEN I GAVE THE WORD'],{font:3,fill:0xffffff,edge:0x05235c,glow:.9,depth:.5,fit:25,accent:{2:0x8ff0ff}});
-  l2.node.position.set(0,7,-20);
+  const l2=k.lyric(k.root,1,['SEAS WOULD RISE','WHEN I GAVE THE WORD'],{font:3,fill:0xffffff,edge:0x05235c,glow:.9,depth:.5,fit:34,accent:{2:0x8ff0ff}});
+  l2.node.position.set(0,8.5,-22);
   const c1=cue(1),rise=c1[2];let foam=0;
   const view=track([
     [13.6, .5,1.5,1.6,    0,2.5,-8,   44,0],
@@ -50,7 +50,7 @@ export function rule(k:Kit):Take{
         foam=wall>3?s(.72,.98,wall/(30*up+.01))+.25*s(.3,.7,ran(x*7.1+floor(wz/3)*3.3+floor(t*5))):.5*s(1.2,1.9,swell);
         return -15+swell+wall+hit(t)*.5*up;
       },-40,(x,z,h)=>col((h+17)/24+.25*ran(x*1.7+z*.9),foam));
-      l1.play(t,19.2);l2.play(t,22);
+      l1.play(t,18.3);l2.play(t,22);
       l2.node.position.y=2.5+6.5*up;l2.node.position.z=-20+crash*12;
       if(t>rise&&t<20.6&&(t*60|0)%3===0)k.stage?.fx.burst([(ran(t)-.5)*50,2+up*14,-34],t,26,PK.BIT,{speed:5,dir:[0,1,.5],spread:.9,life:1,size:.3,col:[.8,.95,1],gain:1.2});
     }};

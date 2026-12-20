@@ -72,7 +72,7 @@ export function wind(k:Kit):Take{
   const st2={font:0,fill:0xfff3cf,edge:0x1a0c04,glow:1,depth:.2,fit:4.4,lead:1.5};
   const dl=k.lyric(leaves[0].body,21,['BLEW DOWN','THE DOORS'],{...st2,accent:{3:0xffc24a}});dl.node.position.set(2.75,7.2,.5);
   const dr=k.lyric(leaves[1].body,21,['TO LET','ME IN'],{...st2,fit:3.5,skip:4});dr.node.position.set(-2.75,7.2,.5);
-  const l1=k.lyric(k.root,20,['IT WAS A WICKED','AND WILD WIND'],{font:0,fill:0xffffff,edge:0x10141c,glow:1.1,depth:.4,fit:21,lead:1.5,accent:{3:0x9fd0ff,5:0x9fd0ff,6:0x9fd0ff}});l1.node.position.set(0,16.6,14.4);
+  const l1=k.lyric(k.root,20,['IT WAS A WICKED','AND WILD WIND'],{font:0,fill:0xffffff,edge:0x10141c,glow:1.1,depth:.4,fit:27,lead:1.5,accent:{3:0x9fd0ff,5:0x9fd0ff,6:0x9fd0ff}});l1.node.position.set(0,16.6,14.4);
   const blow=gust(k,k.root,300,[30,18,110]);
   const flags=[-13,-9,9,13].map((x,i)=>{const f=group(k.root,x,22,13.8);const c=group(f);k.brick(c,i%2?0xb3161f:0xd9a520,[0,-2.6,.2],[2.2,5.2,.08]);return c;});
   const bolt=k.light(k.root,0xcfe0ff,[0,30,40],0,300);

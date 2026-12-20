@@ -35,7 +35,7 @@ export function nave(len=28,w=11,h=16){
 export function mirror(k:Kit):Take{
   k.put(nave());
   const names=['mirror','sword','shield'],wins=names.map((n,i)=>{const w=glass(k,k.root,n,.62);w.node.position.set((i-1)*4.9,7,-16.6);return w;});
-  const l=k.lyric(k.root,14,['BE MY MIRROR','MY SWORD AND SHIELD'],{font:0,fill:0xfff3cf,edge:0x2a1404,glow:1,fit:12.5,lead:1.4,accent:{2:0x7fe0ff,4:0xffffff,6:0xff5a5a}});l.node.position.set(0,13.2,-16.5);
+  const l=k.lyric(k.root,14,['BE MY MIRROR','MY SWORD AND SHIELD'],{font:0,fill:0xfff3cf,edge:0x2a1404,glow:1,fit:17,lead:1.4,accent:{2:0x7fe0ff,4:0xffffff,6:0xff5a5a}});l.node.position.set(0,13.2,-16.5);
   const c=cue(14),at=[c[2],c[4],c[6]];
   const lamps=wins.map((w,i)=>k.light(k.root,[0x7fd8ff,0xffffff,0xff6a5a][i],[(i-1)*4.9,6,-14],0,22));
   k.stage?.fx.field(PK.DUST,400,[20,14,30],[1,.9,.7],.8,.05);

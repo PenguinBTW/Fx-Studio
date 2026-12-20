@@ -29,7 +29,7 @@ export function fall(k:Kit):Take{
   for(let i=0;i<60;i++)k.brick(sea,0x6fc4ff,[(ran(i*3)-.5)*300,.6,(ran(i*7)-.5)*300],[10+ran(i)*30,.2,1.2],1.2);
   const isle=group(sea,0,0,0);k.put(chunk(2,1),isle,0,6,0,3);k.put(chunk(0,1),isle,0,12,0,1.2);
   const l1=k.lyric(k.root,34,['NEVER AN','HONEST WORD'],{font:0,fill:0xffffff,edge:0x2a1404,glow:.8,depth:.5,fit:9,lead:1.45,accent:{2:0xff4a3a}});
-  const l2=k.lyric(k.root,35,['BUT THAT WAS WHEN','I RULED','THE WORLD'],{font:0,fill:0xfff3cf,edge:0x10243a,glow:1,depth:.5,fit:13,lead:1.45,accent:{5:0xffc93c,7:0xffc93c}});
+  const l2=k.lyric(k.root,35,['BUT THAT WAS WHEN','I RULED','THE WORLD'],{font:0,fill:0xfff3cf,edge:0x10243a,glow:1,depth:.5,fit:17,lead:1.45,accent:{5:0xffc93c,7:0xffc93c}});
   const c34=cue(34),HON=c34[2];
   k.stage?.fx.field(PK.CLOUD,260,[50,60,50],[1,1,1],1,.5);
   const view=track([

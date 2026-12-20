@@ -32,9 +32,9 @@ export function key(k:Kit):Take{
   const dunes=new Grid('dunes');
   for(let x=-90;x<=90;x+=1)for(let z=-90;z<=70;z+=1){const h=floor(-28+5*sin(x*.05+1)*cos(z*.06)+2.5*sin(x*.13+z*.09));dunes.box(x,h-2,z,x,h,z,ran(x*3+z*7)>.85?B.sandstone:B.sand);}
   k.put(dunes,out,0,0,0,3);
-  const l1=k.lyric(hall,8,['ONE MINUTE','I HELD THE KEY'],{font:0,fill:0xffe2a0,edge:0x4a2a06,glow:.7,fit:6.4,accent:{5:0xffffff}});l1.node.position.set(0,3.6,-7.7);
-  const l2=k.lyric(hall,9,['NEXT THE WALLS','WERE CLOSED ON ME'],{font:3,fill:0xf4f0ea,edge:0x16161c,glow:.6,fit:5.6,accent:{2:0xff5a4a,4:0xff5a4a}});l2.node.position.set(0,3.6,-7.7);
-  const l3=k.lyric(out,10,['AND I DISCOVERED','THAT MY CASTLES STAND'],{font:0,fill:0xffffff,edge:0x1a2450,glow:.9,depth:.3,fit:52,accent:{5:0xffd35a}});l3.node.position.set(0,128,10);
+  const l1=k.lyric(hall,8,['ONE MINUTE','I HELD THE KEY'],{font:0,fill:0xffe2a0,edge:0x4a2a06,glow:.7,fit:8.2,accent:{5:0xffffff}});l1.node.position.set(0,3.6,-7.7);
+  const l2=k.lyric(hall,9,['NEXT THE WALLS','WERE CLOSED ON ME'],{font:3,fill:0xf4f0ea,edge:0x16161c,glow:.6,fit:6.2,accent:{2:0xff5a4a,4:0xff5a4a}});l2.node.position.set(0,3.6,-7.7);
+  const l3=k.lyric(out,10,['AND I DISCOVERED','THAT MY CASTLES STAND'],{font:0,fill:0xffffff,edge:0x1a2450,glow:.9,depth:.9,fit:120,accent:{5:0xffd35a}});l3.node.position.set(0,119,10);
   const l4=k.lyric(out,11,['UPON','PILLARS','OF SALT'],{font:3,fill:0x1c2a52,edge:0xffffff,glow:.25,depth:.12,fit:11.5,lead:1.5});l4.node.position.set(-8,22,7.6);
   const l5=k.lyric(out,11,['AND','PILLARS','OF SAND'],{font:3,fill:0xffffff,edge:0x6a3a0a,glow:.9,depth:.12,fit:11.5,lead:1.5,skip:4});l5.node.position.set(8,22,7.6);
   // rubble that lets go of the pillars

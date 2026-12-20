@@ -43,11 +43,12 @@ export function rise(k:Kit):Take{
     [193.6, 3,4.8,10,        0,20,-60,      58,0],
     [195.9, 6.4,4.2,3,       1.5,22,-60,    56,0]],.9);
   const air=lerpLook(night,dusk,.22),sky={...air,fogDensity:.0016};
-  return {door:6,look:t=>t<SURF-.15?sea:lerpLook({...sky,light:[6,5,4] as V3},sky,s(SURF-.15,SURF+.6,t)),lens:view,
+  let OUT=186;while(OUT<187.2&&view(OUT).p[1]<-2.1)OUT+=1/120;
+  return {door:6,look:t=>t<OUT?sea:lerpLook({...sky,light:[7,6.4,5.6] as V3,hemi:3},sky,s(OUT,OUT+.7,t)),lens:view,
     play(t){
       const under=t<SURF,p=under?POSES.fly(t):POSES.cheer(t);
       if(under){p.armR=[-2.9+.5*sin(beat(t)*PI),0,.3];p.armL=[-2.9-.5*sin(beat(t)*PI),0,-.3];p.legR=[.5*sin(beat(t)*PI*2),0,0];p.legL=[-.5*sin(beat(t)*PI*2),0,0];}else p.head=[-.5,0,0];
-      skin.visible=under;shafts.forEach(m=>m.visible=under);
+      skin.visible=t<OUT;top.mesh.visible=t>=OUT;shafts.forEach(m=>m.visible=t<OUT);
       k.hasCrown(false);k.hasBroom(false);
       const onPier=t>189.6;
       k.hero('king',t,onPier?[7.6,2,-5.2]:[.4*sin(t),under?ky(t):-.9+.12*sin(t*3),.3*cos(t*.8)],p,onPier?PI*.92:PI*.9,onPier?1.05:1.15,'smile',onPier,.6);

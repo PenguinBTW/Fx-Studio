@@ -30,7 +30,7 @@ export function alone(k:Kit):Take{
   const sun=k.light(k.root,0xffb070,[0,Y+3,Z-7],60,16);
   const l1=k.lyric(k.root,2,['NOW IN THE MORNING','I SLEEP ALONE'],{font:2,fill:0xfff1d6,edge:0x3a2416,glow:.55,fit:8.4,lead:1.5,accent:{5:0xffb070,6:0xffb070}});
   l1.node.position.set(0,Y+2.7,Z+5.5);l1.node.rotation.y=PI;
-  const l2=k.lyric(k.root,3,['SWEEP THE STREETS','I USED TO OWN'],{font:3,fill:0xfff6dc,edge:0x4a2a12,glow:.6,fit:7.4,lead:1.55,depth:.3,accent:{0:0xffc24a,6:0xffc24a}});
+  const l2=k.lyric(k.root,3,['SWEEP THE STREETS','I USED TO OWN'],{font:3,fill:0xfff6dc,edge:0x4a2a12,glow:.6,fit:10,lead:1.55,depth:.3,accent:{0:0xffc24a,6:0xffc24a}});
   l2.node.position.set(0,.06,19);l2.node.rotation.x=-PI/2;l2.node.rotation.z=PI;
   const view=track([
     [20.4, .5,Y+2.3,Z+.2,    0,Y+2.5,Z+5,      46,0],

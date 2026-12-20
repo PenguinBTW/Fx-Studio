@@ -25,8 +25,8 @@ export function puppet(k:Kit):Take{
   k.brick(hand,0x5b3e22,[0,.4,0],[7,.3,.4]);k.brick(hand,0x5b3e22,[0,.4,0],[.4,.3,5]);
   const ropes=[0,1,2].map(()=>k.rope(k.root,0xcfc6b0,.03,0));
   const fallen=group(k.root);const cr=k.crown(fallen,1);cr.scale.setScalar(.085*1.8);
-  const l1=k.lyric(k.root,26,['JUST A PUPPET','ON A LONELY STRING'],{font:0,fill:0xfff3cf,edge:0x2a0c04,glow:1.1,depth:.25,fit:8.6,lead:1.5,accent:{2:0xffd35a,5:0xff5a4a}});l1.node.position.set(-5.6,8.4,-5);l1.node.rotation.y=.25;
-  const l2=k.lyric(k.root,27,['OH WHO WOULD EVER','WANT TO BE KING?'],{font:0,fill:0xfff3cf,edge:0x2a0c04,glow:1.1,depth:.25,fit:8.6,lead:1.5,accent:{7:0xffd35a}});l2.node.position.set(4.0,8.2,-5);l2.node.rotation.y=-.25;
+  const l1=k.lyric(k.root,26,['JUST A PUPPET','ON A LONELY STRING'],{font:0,fill:0xfff3cf,edge:0x2a0c04,glow:1.1,depth:.25,fit:11,lead:1.5,accent:{2:0xffd35a,5:0xff5a4a}});l1.node.position.set(-5.6,8.4,-5);l1.node.rotation.y=.25;
+  const l2=k.lyric(k.root,27,['OH WHO WOULD EVER','WANT TO BE KING?'],{font:0,fill:0xfff3cf,edge:0x2a0c04,glow:1.1,depth:.25,fit:11,lead:1.5,accent:{7:0xffd35a}});l2.node.position.set(2.0,8.2,-5);l2.node.rotation.y=-.25;
   const cards=[l1,l2].map(l=>[-1,1].map(sx=>{const r=k.brick(l.node,0xf6efd8,[sx*l.width*.42/l.node.scale.x,6,0],[.06,10,.06],.4);return r;}));
   const spot=k.light(k.root,0xfff0d0,[0,9,3],120,22);k.light(k.root,0xff6a4a,[-9,4,0],30,16);k.light(k.root,0x6a8aff,[9,4,0],30,16);
   k.stage?.fx.field(PK.DUST,300,[24,14,10],[1,.9,.7],.9,.05);

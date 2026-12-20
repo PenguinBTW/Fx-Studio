@@ -29,7 +29,7 @@ export function honest(k:Kit):Take{
     for(const sx of [-1,1])if(z%2===0){k.brick(k.root,0xf2ead6,[sx*1.05,2.04,z],[.5,.06,.5]);k.brick(k.root,0xffc93c,[sx*.55,2.17,z+.3],[.14,.32,.14],.5);k.brick(k.root,[0x8a3a1a,0x3f8f3a,0xb3161f][(z/2+sx+30)%3|0],[sx*1.05,2.14,z],[.26,.14,.26]);}
     if(n>.6){k.brick(k.root,0xf6efd8,[x*.3,2.28,z+.5],[.1,.56,.1]);k.brick(k.root,0xffb040,[x*.3,2.64,z+.5],[.08,.14,.08],3);}
     else if(n>.3)k.brick(k.root,0xffc93c,[x*.3,2.12,z+.5],[.5,.24,.5],.4);}
-  const l1=k.lyric(k.root,17,['ONCE YOU\'D GONE','THERE WAS NEVER'],{font:0,fill:0xfff3cf,edge:0x2a0c04,glow:1,depth:.25,fit:8.5,lead:1.45});l1.node.position.set(0,8.7,7.6);l1.node.rotation.y=PI;
+  const l1=k.lyric(k.root,17,['ONCE YOU\'D GONE','THERE WAS NEVER'],{font:0,fill:0xfff3cf,edge:0x2a0c04,glow:1,depth:.25,fit:12,lead:1.45});l1.node.position.set(0,8.7,7.6);l1.node.rotation.y=PI;
   const l2=k.lyric(k.root,18,['NEVER AN','HONEST','WORD'],{font:0,fill:0xfff3cf,edge:0x2a0c04,glow:1,depth:.25,fit:8.5,lead:1.5,accent:{2:0xff3a3a}});l2.node.position.set(0,6.3,-14);
   const H=l2.words[2].h,h0=H.position.clone(),CR=cue(18)[2]+.75;
   for(const z of [-16,-10,-4,2])k.light(k.root,0xffb060,[0,4.5,z],26,13);
