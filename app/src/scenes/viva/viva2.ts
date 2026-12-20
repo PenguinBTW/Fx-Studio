@@ -57,6 +57,6 @@ export function viva2(k:Kit):Take{
         a2=a+t*.5*ring,rr=mix(r,13+ran(i*3)*9,ring),x=cos(a2)*rr,zz=SZ+2+sin(a2)*rr*.9,y=G+mix(60+ran(i)*30,mix(13+ran(i*9)*16,3.2+ran(i*9)*4.5,ring)+.4*sin(t*1.4+i),d),near=Math.hypot(x-cp[0],y-cp[1],zz-cp[2])<6;
         const g=1.5+.5*hit(t);lan.put(i,[x,y,zz],near?0:[.42,.54,.42],[0xffb040,0xff8a3a,0xffd070,0xff6a4a][i%4],g);fl.put(i,[x,y-.32,zz],near?0:.18,0xfff3c0,2.2);}
       lan.done();fl.done();
-      l1.play(t,213.4);l2.play(t,215.55);l3.play(t,219.8);l4.play(t,225);
+      l1.play(t,213.4);l2.node.position.y=G+13+5*s(215.45,216.05,t)**2;l2.play(t,215.8);l3.play(t,219.8);l4.play(t,225);
     }};
 }
