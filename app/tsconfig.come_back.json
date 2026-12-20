@@ -1,0 +1,4 @@
+{
+  "extends":"./tsconfig.json",
+  "include":["src/scenes/come_back/**/*.ts","scripts/qa/come_back.ts","src/**/*.d.ts"]
+}

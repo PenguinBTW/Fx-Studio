@@ -1,0 +1,4 @@
+{
+  "extends":"./tsconfig.json",
+  "include":["src/scenes/catch_me/**/*.ts","scripts/qa/catch_me.ts","src/**/*.d.ts"]
+}

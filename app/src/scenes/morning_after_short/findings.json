@@ -1,0 +1,110 @@
+{
+  "project": "morning_after_short",
+  "audit_timestamp": "2026-12-12T21:58:55.356490+00:00",
+  "checked_frames": 1600,
+  "blocking": 0,
+  "lyric_onset_misses": 0,
+  "margin_exceptions": 0,
+  "preview_overruns": [
+    {
+      "id": "F13-0-0-001",
+      "t0": 0,
+      "t1": 0,
+      "evidence": "frame time 167.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-440-440-002",
+      "t0": 4.4,
+      "t1": 4.4,
+      "evidence": "frame time 66.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1282-1282-003",
+      "t0": 12.816666666666666,
+      "t1": 12.816666666666666,
+      "evidence": "frame time 98.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1500-1500-001",
+      "t0": 15,
+      "t1": 15,
+      "evidence": "frame time 40.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1805-1805-002",
+      "t0": 18.05,
+      "t1": 18.05,
+      "evidence": "frame time 40.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-2147-2147-003",
+      "t0": 21.46666666666667,
+      "t1": 21.46666666666667,
+      "evidence": "frame time 60.7ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-2335-2335-004",
+      "t0": 23.35,
+      "t1": 23.35,
+      "evidence": "frame time 29.0ms exceeded 25.0ms budget"
+    }
+  ],
+  "waivers": {
+    "F12-0-1498-001": "0.000-14.983s: The limited flat swatches omit skin, dappled foliage and warm window light; preserve the graded textures.",
+    "F09-1026-1041-001": "10.260-10.410s: Keep the pullback unbroken while the four faces fold downward.",
+    "F15-1072-1073-001": "10.717-10.733s: Moving tree lines and fence posts turn down into the side of the cube; inspect the four-sample export.",
+    "F15-1078-1080-002": "10.783-10.800s: Moving tree lines and fence posts turn down into the side of the cube; inspect the four-sample export.",
+    "F09-1344-1359-002": "13.440-13.590s: Keep the two scales locked while the case replaces the sky.",
+    "F02-10-87-001": "0.099-0.869s: word \"Don't\" peaked at 4.0% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-87-123-002": "0.869-1.229s: word \"stay\" peaked at 4.3% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-123-193-003": "1.229-1.929s: word \"awake\" peaked at 4.4% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-235-268-004": "2.349-2.679s: word \"too\" peaked at 4.6% of frame height. Keep the words together clear of the face and phone controls.",
+    "F01-612-629-001": "6.119-6.289s: word \"a\" (6.12\u20136.29s) visible for 80.0% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-612-629-005": "6.119-6.289s: word \"a\" peaked at 4.1% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-629-649-006": "6.289-6.489s: word \"cup\" peaked at 4.5% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-649-670-007": "6.489-6.699s: word \"of\" peaked at 4.5% of frame height. Keep the words together clear of the face and phone controls.",
+    "F01-923-945-002": "9.229-9.449s: word \"get\" (9.23\u20139.45s) visible for 84.6% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-1343-1420-008": "13.433-14.203s: word \"Don't\" peaked at 4.5% of frame height. Keep the words together clear of the face and phone controls.",
+    "F12-1500-2665-001": "15.000-26.650s: Keep paper grain and the graphite colours distinct from the textured blocks.",
+    "F15-1877-1877-001": "18.767-18.767s: Hatching and the cream spiral share a moving edge as the paper opens.",
+    "F01-1456-1526-001": "14.563-15.263s: word \"awake\" (14.56\u201315.26s) visible for 87.5% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-1568-1601-001": "15.683-16.013s: word \"too\" peaked at 4.6% of frame height. Keep the words together clear of the face and phone controls.",
+    "F01-1945-1962-002": "19.453-19.623s: word \"a\" (19.45\u201319.62s) visible for 80.0% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-1945-1962-002": "19.453-19.623s: word \"a\" peaked at 3.8% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-2107-2144-003": "21.073-21.443s: word \"your\" peaked at 4.6% of frame height. Keep the words together clear of the face and phone controls.",
+    "F01-2256-2278-003": "22.563-22.783s: word \"get\" (22.56\u201322.78s) visible for 84.6% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group."
+  },
+  "master": {
+    "master": "Below_the_Bridge_Directors_Cut_1080p60.mp4",
+    "bytes": 270920068,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60,
+    "frames": 1600,
+    "distinct": 1600,
+    "cfr": true,
+    "sync_windows": 17,
+    "max_lag_samples": 0,
+    "min_similarity": 0.999982,
+    "lufs": -14.2,
+    "dBTP": -2.2,
+    "sha256": "67f24a281995e2dc5e4e5d8ec4e26d66b35e036cff97ac5c5924cd7685caf804",
+    "min_luma": 86.7,
+    "max_luma": 190.5,
+    "max_step": 17.56,
+    "min_step": 1.116,
+    "chunk_steps": [
+      [
+        9.0,
+        11.5
+      ],
+      [
+        18.0,
+        11.27
+      ]
+    ],
+    "loop_step": 3.54
+  }
+}

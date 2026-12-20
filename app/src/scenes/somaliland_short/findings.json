@@ -1,0 +1,25 @@
+{
+  "project": "somaliland_short",
+  "audit_timestamp": "2026-12-20T00:16:59.667186+00:00",
+  "waivers": {
+    "F12-0-5698-001": "0.000-56.983 / south: Textured surfaces and secondary light in ledger extend beyond six swatches.",
+    "F15-163-165-001": "1.633-1.650 / south: Optical handoff into calendar; compare the fine strip.",
+    "F15-403-405-002": "4.033-4.050 / calendar: Optical handoff into north; compare the fine strip.",
+    "F15-600-602-003": "6.000-6.017 / north: Optical handoff into wait; compare the fine strip.",
+    "F15-970-970-004": "9.700-9.700 / decades: Optical handoff into decades; compare the fine strip.",
+    "F15-1338-1340-005": "13.383-13.400 / july: Optical handoff into admitted; compare the fine strip.",
+    "F15-2020-2020-006": "20.200-20.200 / town: Optical handoff into town; compare the fine strip.",
+    "F15-2363-2365-007": "23.633-23.650 / vote: Optical handoff into notes; compare the fine strip.",
+    "F15-2453-2453-008": "24.533-24.533 / cover: Optical handoff into cover; compare the fine strip.",
+    "F15-2582-2583-009": "25.817-25.833 / cover: Optical handoff into flag; compare the fine strip.",
+    "F15-2790-2790-010": "27.900-27.900 / flag: Optical handoff into erase; compare the fine strip.",
+    "F15-3105-3105-011": "31.050-31.050 / blank: Optical handoff into blank; compare the fine strip.",
+    "F15-3400-3402-012": "34.000-34.017 / blank: Optical handoff into nib; compare the fine strip.",
+    "F15-3578-3580-013": "35.783-35.800 / nib: Optical handoff into sign; compare the fine strip.",
+    "F15-3977-3978-014": "39.767-39.783 / sign: Optical handoff into unsigned; compare the fine strip.",
+    "F15-4287-4287-015": "42.867-42.867 / atlas: Optical handoff into atlas; compare the fine strip.",
+    "F15-4535-4537-016": "45.350-45.367 / atlas: Optical handoff into sides; compare the fine strip.",
+    "F15-4898-4898-017": "48.983-48.983 / sides: Optical handoff into close; compare the fine strip.",
+    "F15-5352-5352-018": "53.517-53.517 / inside: Optical handoff into inside; compare the fine strip."
+  }
+}

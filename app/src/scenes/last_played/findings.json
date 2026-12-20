@@ -1,0 +1,82 @@
+{
+  "project": "last_played",
+  "audit_timestamp": "2026-12-12T22:29:47.757940+00:00",
+  "checked_frames": 1600,
+  "blocking": 0,
+  "lyric_onset_misses": 0,
+  "margin_exceptions": 0,
+  "preview_overruns": [
+    {
+      "id": "F13-0-0-001",
+      "t0": 0,
+      "t1": 0,
+      "evidence": "frame time 160.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-523-523-002",
+      "t0": 5.233333333333333,
+      "t1": 5.233333333333333,
+      "evidence": "frame time 25.9ms exceeded 25.0ms budget"
+    }
+  ],
+  "waivers": {
+    "F12-0-1498-001": "0.000-14.983s: Keep the warm moving light on timber and the seasonal colours on the bank.",
+    "F15-1332-1332-001": "13.317-13.317s: Single match cut from the shared seat to the unoccupied boards, on the repeat between shutter windows.",
+    "F02-10-87-001": "0.099-0.869s: word \"Don't\" peaked at 4.3% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-87-123-002": "0.869-1.229s: word \"stay\" peaked at 4.7% of frame height. Keep the words together clear of the face and phone controls.",
+    "F01-612-629-001": "6.119-6.289s: word \"a\" (6.12\u20136.29s) visible for 80.0% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-612-629-003": "6.119-6.289s: word \"a\" peaked at 3.9% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-629-649-004": "6.289-6.489s: word \"cup\" peaked at 4.2% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-649-670-005": "6.489-6.699s: word \"of\" peaked at 4.3% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-670-728-006": "6.699-7.279s: word \"coffee\" peaked at 4.5% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-732-774-007": "7.319-7.739s: word \"for\" peaked at 4.2% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-774-811-008": "7.739-8.109s: word \"your\" peaked at 4.1% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-811-885-009": "8.109-8.849s: word \"head\" peaked at 4.1% of frame height. Keep the words together clear of the face and phone controls.",
+    "F01-923-945-002": "9.229-9.449s: word \"get\" (9.23\u20139.45s) visible for 84.6% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-1343-1420-010": "13.433-14.203s: word \"Don't\" peaked at 4.2% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-1420-1456-011": "14.203-14.563s: word \"stay\" peaked at 4.8% of frame height. Keep the words together clear of the face and phone controls.",
+    "F12-1500-2665-001": "15.000-26.650s: Keep amber reflected glass distinct from the cool unlit shore above.",
+    "F01-1456-1526-001": "14.563-15.263s: word \"awake\" (14.56\u201315.26s) visible for 87.5% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-1456-1526-001": "14.563-15.263s: word \"awake\" peaked at 4.7% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-1885-1925-002": "18.853-19.253s: word \"I'll\" peaked at 4.1% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-1925-1945-003": "19.253-19.453s: word \"make\" peaked at 4.8% of frame height. Keep the words together clear of the face and phone controls.",
+    "F01-1945-1962-002": "19.453-19.623s: word \"a\" (19.45\u201319.62s) visible for 80.0% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-1945-1962-004": "19.453-19.623s: word \"a\" peaked at 2.8% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-2107-2144-005": "21.073-21.443s: word \"your\" peaked at 4.8% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-2225-2256-006": "22.253-22.563s: word \"It'll\" peaked at 4.8% of frame height. Keep the words together clear of the face and phone controls.",
+    "F01-2256-2278-003": "22.563-22.783s: word \"get\" (22.56\u201322.78s) visible for 84.6% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group."
+  },
+  "master": {
+    "master": "The_Last_Time_We_Played_1080p60.mp4",
+    "bytes": 187983319,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60,
+    "frames": 1600,
+    "distinct": 1600,
+    "cfr": true,
+    "sync_windows": 24,
+    "max_lag_samples": 0,
+    "min_similarity": 0.999982,
+    "lufs": -14.2,
+    "dBTP": -2.2,
+    "sha256": "33c75175e3978a82e9141c77a01d86ef23cce909ba0c1741fd5fe95058e4c346",
+    "min_luma": 59.3,
+    "max_luma": 137.8,
+    "max_step": 50.98,
+    "min_step": 0.449,
+    "chunk_steps": [
+      [
+        9.0,
+        4.97
+      ],
+      [
+        18.0,
+        1.07
+      ]
+    ],
+    "loop_step": 5.27
+  }
+}

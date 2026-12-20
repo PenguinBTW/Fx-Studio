@@ -1,0 +1,9 @@
+{
+  "project": "child_lock_short",
+  "size": [1080, 1920],
+  "audio": "assets/mix.wav",
+  "trimToTimeline": true,
+  "entries": [
+    { "scene": "child_lock_short/short", "id": "the_key", "start": 0, "end": 52 }
+  ]
+}

@@ -1,3 +1,4 @@
+// Don't forget to ground yourself when its time USE THE SKILL and REREAD IT ALL
 // Visual generators: timeline.png, slitscan.png, rgbtime_<label>.png, strip_<label>.png
 import type { Page } from 'playwright-core';
 import type { FrameMetrics, AudioEvent } from './config';
@@ -250,17 +251,18 @@ export async function renderTimelinePlot(
 
 export async function renderSlitscan(
   page: Page,
-  centerColumns: Uint8Array[], // array of 270x4 RGBA bytes per frame
+  centerColumns: Uint8Array[], // one RGBA pixel per row
   frameCount: number
 ): Promise<string> {
   // Wrap every 480 frames -> 480 * 4 = 1920 px width
   const colsPerRow = 480;
   const numRows = Math.ceil(frameCount / colsPerRow);
-  const W = 1920, H = numRows * 270;
+  const rows = centerColumns[0]!.length / 4;
+  const W = 1920, H = numRows * rows;
 
   // Flatten buffers to base64 chunks or transfer
   return await page.evaluate(
-    ({ frameCount, colsPerRow, numRows, W, H, colDataList }) => {
+    ({ frameCount, colsPerRow, rows, W, H, colDataList }) => {
       const cv = document.createElement('canvas');
       cv.width = W; cv.height = H;
       const ctx = cv.getContext('2d')!;
@@ -271,11 +273,11 @@ export async function renderSlitscan(
         const r = Math.floor(i / colsPerRow);
         const c = i % colsPerRow;
         const x0 = c * 4;
-        const y0 = r * 270;
+        const y0 = r * rows;
         const raw = atob(colDataList[i]!);
 
-        const img = ctx.createImageData(4, 270);
-        for (let y = 0; y < 270; y++) {
+        const img = ctx.createImageData(4, rows);
+        for (let y = 0; y < rows; y++) {
           const rVal = raw.charCodeAt(y * 4);
           const gVal = raw.charCodeAt(y * 4 + 1);
           const bVal = raw.charCodeAt(y * 4 + 2);
@@ -294,7 +296,7 @@ export async function renderSlitscan(
     {
       frameCount,
       colsPerRow,
-      numRows,
+      rows,
       W,
       H,
       colDataList: centerColumns.map((col) => Buffer.from(col).toString('base64')),
@@ -361,7 +363,7 @@ export async function renderEventStrip(
   return await page.evaluate(
     async ({ tileCaptions }) => {
       const P = (window as any).__motion || (window as any).__pdoom;
-      const tw = 480, th = 270, capH = 24, pad = 6;
+      const tw = P.width < P.height ? 270 : 480, th = P.width < P.height ? 480 : 270, capH = 24, pad = 6;
       const cols = tileCaptions.length;
       const cv = document.createElement('canvas');
       cv.width = cols * (tw + pad) + pad;

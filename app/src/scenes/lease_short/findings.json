@@ -1,0 +1,29 @@
+{
+  "project": "lease_short",
+  "audit_timestamp": "2026-12-20T00:24:29.131792+00:00",
+  "waivers": {
+    "F12-0-5798-001": "0.000-57.983 / offer: Textured surfaces and secondary light in island extend beyond six swatches.",
+    "F15-183-183-001": "1.833-1.833 / offer: Optical handoff into reveal; compare the fine strip.",
+    "F15-505-505-002": "5.050-5.050 / reveal: Optical handoff into myth; compare the fine strip.",
+    "F11-507-942-001": "5.067-9.417 / myth: Sunlit envelope in the architectural model; ink and edges retain contrast.",
+    "F15-942-942-003": "9.417-9.417 / denied: Optical handoff into coast; compare the fine strip.",
+    "F15-1587-1587-004": "15.867-15.867 / room: Optical handoff into grant; compare the fine strip.",
+    "F15-1822-1827-005": "18.217-18.267 / grant: Optical handoff into power; compare the fine strip.",
+    "F15-2182-2182-006": "21.817-21.817 / zone: Optical handoff into law; compare the fine strip.",
+    "F15-2340-2340-007": "23.400-23.400 / law: Optical handoff into trap; compare the fine strip.",
+    "F11-2872-3158-002": "28.717-31.583 / payroll: Sunlit pay packets in the architectural model; ink and edges retain contrast.",
+    "F15-3158-3160-010": "31.583-31.600 / payroll: Optical handoff into objection; compare the fine strip.",
+    "F15-3573-3573-011": "35.733-35.733 / takeover: Optical handoff into key; compare the fine strip.",
+    "F11-3575-4053-003": "35.750-40.533 / key: Sunlit porcelain control panel in the architectural model; ink and edges retain contrast.",
+    "F15-3803-3805-012": "38.033-38.050 / key: Optical handoff into stop; compare the fine strip.",
+    "F15-4053-4055-013": "40.533-40.550 / stop: Optical handoff into sheds; compare the fine strip.",
+    "F11-4145-4155-004": "41.450-41.550 / sheds: Sunlit unroofed plaster walls in the architectural model; ink and edges retain contrast.",
+    "F15-4207-4208-014": "42.067-42.083 / sheds: Optical handoff into lost; compare the fine strip.",
+    "F11-4208-4423-005": "42.083-44.233 / lost: Sunlit remaining envelopes in the architectural model; ink and edges retain contrast.",
+    "F15-4623-4623-016": "46.233-46.233 / lost: Optical handoff into decade; compare the fine strip.",
+    "F15-4875-4875-017": "48.750-48.750 / decade: Optical handoff into approach; compare the fine strip.",
+    "F11-4877-5333-006": "48.767-53.333 / approach: Sunlit lease paper in the architectural model; ink and edges retain contrast.",
+    "F15-5110-5110-018": "51.100-51.100 / deal: Optical handoff into deal; compare the fine strip.",
+    "F15-5335-5335-019": "53.350-53.350 / exit: Optical handoff into exit; compare the fine strip."
+  }
+}

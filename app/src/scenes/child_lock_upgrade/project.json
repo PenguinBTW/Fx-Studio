@@ -1,0 +1,29 @@
+{
+  "project": "child_lock_upgrade",
+  "title": "Child Lock: shadow play upgrade test",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_parts/shadow_upgrade2",
+      "id": "u01_shadow_v3",
+      "start": 0,
+      "end": 11,
+      "params": {
+        "label": "HOW IT IS \u00b7 YOU KNOW. IT WAITS.",
+        "styleName": "shadow play v4 (physical)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_upgrade2",
+      "id": "u02_shadow_replay",
+      "start": 11,
+      "end": 22,
+      "params": {
+        "mode": "replay",
+        "label": "WHAT IF? \u00b7 ONE KEY THE LOCK ACCEPTS",
+        "styleName": "shadow play v4 (physical)"
+      }
+    }
+  ],
+  "transitions": []
+}

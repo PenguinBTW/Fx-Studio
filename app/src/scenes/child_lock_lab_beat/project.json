@@ -1,0 +1,96 @@
+{
+  "project": "child_lock_lab_beat",
+  "title": "Child Lock Style Lab: beat-synced cut (dark electronic, 124.4 bpm)",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_lab/p1_kitchen",
+      "id": "p1_kitchen",
+      "start": 0.0,
+      "end": 9.644,
+      "params": {
+        "beat": true
+      }
+    },
+    {
+      "scene": "child_lock_lab/p3_blueprint",
+      "id": "p3_blueprint",
+      "start": 8.844,
+      "end": 19.289,
+      "params": {
+        "beat": true
+      }
+    },
+    {
+      "scene": "child_lock_lab/p2_booth",
+      "id": "p2_booth",
+      "start": 19.289,
+      "end": 30.862,
+      "params": {
+        "beat": true
+      }
+    },
+    {
+      "scene": "child_lock_lab/p4_override",
+      "id": "p4_override",
+      "start": 30.862,
+      "end": 40.506,
+      "params": {
+        "beat": true
+      }
+    },
+    {
+      "scene": "child_lock_lab/p5_tasks",
+      "id": "p5_tasks",
+      "start": 40.506,
+      "end": 50.35,
+      "params": {
+        "beat": true
+      }
+    },
+    {
+      "scene": "child_lock_lab/p6_keyway",
+      "id": "p6_keyway",
+      "start": 49.95,
+      "end": 59.795,
+      "params": {
+        "beat": true
+      }
+    },
+    {
+      "scene": "child_lock_lab/p7_stairs",
+      "id": "p7_stairs",
+      "start": 58.995,
+      "end": 71.368,
+      "params": {
+        "beat": true
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1-draft-over",
+      "transition": "draft_over",
+      "from": "p1_kitchen",
+      "to": "p3_blueprint",
+      "at": 8.844,
+      "dur": 0.8
+    },
+    {
+      "id": "t2-whip-smear",
+      "transition": "whip_smear",
+      "from": "p5_tasks",
+      "to": "p6_keyway",
+      "at": 49.95,
+      "dur": 0.4
+    },
+    {
+      "id": "t3-light-wipe",
+      "transition": "light_wipe",
+      "from": "p6_keyway",
+      "to": "p7_stairs",
+      "at": 58.995,
+      "dur": 0.8
+    }
+  ]
+}

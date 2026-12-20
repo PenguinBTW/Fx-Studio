@@ -1,0 +1,11 @@
+{
+  "project": "icefairy",
+  "title": "Fairy (ICE recreation) — Minecraft animation, f(x) Studio voxel engine",
+  "size": [1920, 1080],
+  "fps": 60,
+  "audio": "audio/song.mp3",
+  "audioOffset": 0,
+  "trimToTimeline": true,
+  "entries": [{ "scene": "icefairy/fairy", "id": "fairy", "start": 0, "end": 40.72 }],
+  "transitions": []
+}

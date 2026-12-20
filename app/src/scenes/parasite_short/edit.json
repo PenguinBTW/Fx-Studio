@@ -1,0 +1,534 @@
+{
+  "title": "Who is controlling whom?",
+  "duration": 58,
+  "stock": "theatre",
+  "shots": [
+    {
+      "at": 0,
+      "set": "stage",
+      "id": "face",
+      "mm": 83,
+      "power": 4,
+      "action": "Open on the ivory face under a rising velvet curtain. The eyes open independently of the strings.",
+      "anchor": "You",
+      "index": 0,
+      "cue": "You didn't build your body."
+    },
+    {
+      "at": 1.65,
+      "set": "stage",
+      "id": "wake",
+      "mm": 54,
+      "power": 3,
+      "action": "Withdraw to the wooden figure seated inside the moving theatre.",
+      "anchor": "You just",
+      "index": 5,
+      "cue": "You just woke up inside it one day..."
+    },
+    {
+      "at": 4.033333333333333,
+      "set": "stage",
+      "id": "claim",
+      "mm": 70,
+      "power": 4,
+      "action": "Follow an enamel ownership tag as it swings from the neck.",
+      "anchor": "and started",
+      "index": 13,
+      "cue": "and started calling it yours."
+    },
+    {
+      "at": 5.95,
+      "set": "basement",
+      "id": "crowd",
+      "mm": 36,
+      "power": 4,
+      "action": "Descend through the boards into a working field of cells.",
+      "anchor": "Thirty",
+      "index": 18,
+      "cue": "Thirty trillion cells"
+    },
+    {
+      "at": 7.35,
+      "set": "works",
+      "id": "drive",
+      "mm": 54,
+      "power": 4,
+      "action": "The same red rhythm turns a brass crank attached to a lifting rod.",
+      "anchor": "were already",
+      "index": 21,
+      "cue": "were already running this machine for"
+    },
+    {
+      "at": 9.05,
+      "set": "works",
+      "id": "dial",
+      "mm": 76,
+      "power": 3,
+      "action": "Circle the numbered rim and follow its driving tooth.",
+      "anchor": "hundreds",
+      "index": 27,
+      "cue": "hundreds of millions of years before you ever showed up."
+    },
+    {
+      "at": 12.333333333333334,
+      "set": "stage",
+      "id": "lost",
+      "mm": 56,
+      "power": 2,
+      "action": "Return to the puppet looking down through its own strings.",
+      "anchor": "You don't",
+      "index": 37,
+      "cue": "You don't even know how to run ninety nine percent of it."
+    },
+    {
+      "at": 15.3,
+      "set": "works",
+      "id": "meter",
+      "mm": 72,
+      "power": 4,
+      "action": "Ride a brass meter arm until it takes one fifth of the arc.",
+      "anchor": "Yet",
+      "index": 49,
+      "cue": "Yet you drain twenty percent of its energy"
+    },
+    {
+      "at": 17.45,
+      "set": "stage",
+      "id": "draw",
+      "mm": 57,
+      "power": 3,
+      "action": "One in five warm lamps lights above the figure.",
+      "anchor": "just to power",
+      "index": 57,
+      "cue": "just to power your brain,"
+    },
+    {
+      "at": 19.333333333333332,
+      "set": "stage",
+      "id": "sweet",
+      "mm": 80,
+      "power": 3,
+      "action": "A sugar cube on a pivot rises to the puppet.",
+      "anchor": "feed",
+      "index": 62,
+      "cue": "feed it junk food because it tastes good,"
+    },
+    {
+      "at": 22.033333333333335,
+      "set": "stage",
+      "id": "late",
+      "mm": 48,
+      "power": 4,
+      "action": "The theatre dims to a blue-white reading light. The eyelids droop.",
+      "anchor": "and keep",
+      "index": 70,
+      "cue": "and keep it awake till three in the morning staring at a screen."
+    },
+    {
+      "at": 25.616666666666667,
+      "set": "works",
+      "id": "above",
+      "mm": 44,
+      "power": 2,
+      "action": "Look from the turning crank up to the cables supporting the thing above.",
+      "anchor": "From your",
+      "index": 83,
+      "cue": "From your cells' point of view..."
+    },
+    {
+      "at": 27.583333333333332,
+      "set": "stage",
+      "id": "accusation",
+      "mm": 81,
+      "power": 3,
+      "action": "Fill the frame with a questioning tilt of the porcelain face.",
+      "anchor": "you might",
+      "index": 89,
+      "cue": "you might literally be a parasite."
+    },
+    {
+      "at": 29.6,
+      "set": "stage",
+      "id": "flip",
+      "mm": 47,
+      "power": 5,
+      "action": "Roll all the way over the puppet until the string origin is above us.",
+      "anchor": "Wait",
+      "index": 95,
+      "cue": "Wait. Or flip it upside down."
+    },
+    {
+      "at": 31.866666666666667,
+      "set": "stage",
+      "id": "alone",
+      "mm": 63,
+      "power": 3,
+      "action": "Spotlight narrows around the suspended figure. Both arms reach in the same direction.",
+      "anchor": "Why do",
+      "index": 101,
+      "cue": "Why do you panic when you're alone?"
+    },
+    {
+      "at": 33.916666666666664,
+      "set": "stage",
+      "id": "sugar",
+      "mm": 72,
+      "power": 4,
+      "action": "The white cube returns. Light travels between the five lamps.",
+      "anchor": "Why does",
+      "index": 108,
+      "cue": "Why does sugar light up your brain like fireworks?"
+    },
+    {
+      "at": 37.233333333333334,
+      "set": "works",
+      "id": "lever",
+      "mm": 62,
+      "power": 4,
+      "action": "Three brass levers drop in sequence under the stage.",
+      "anchor": "Why do you crave",
+      "index": 117,
+      "cue": "Why do you crave warmth, status, approval?"
+    },
+    {
+      "at": 40.0,
+      "set": "stage",
+      "id": "lifted",
+      "mm": 52,
+      "power": 3,
+      "action": "One string lifts a wrist. The other follows with a delay.",
+      "anchor": "You didn't",
+      "index": 124,
+      "cue": "You didn't invent a single one of those urges."
+    },
+    {
+      "at": 43.06666666666667,
+      "set": "works",
+      "id": "fulcrum",
+      "mm": 76,
+      "power": 5,
+      "action": "Match the red thread to a lever that visibly pulls it.",
+      "anchor": "Those are",
+      "index": 133,
+      "cue": "Those are levers being pulled from downstairs."
+    },
+    {
+      "at": 46.083333333333336,
+      "set": "stage",
+      "id": "theft",
+      "mm": 60,
+      "power": 3,
+      "action": "With the camera upright the puppet seems to work the strings.",
+      "anchor": "Either",
+      "index": 140,
+      "cue": "Either you're a parasite hijacking your own body..."
+    },
+    {
+      "at": 49.71666666666667,
+      "set": "stage",
+      "id": "owned",
+      "mm": 42,
+      "power": 4,
+      "action": "Track above its head, revealing the brass control bar tilting first.",
+      "anchor": "or you're",
+      "index": 148,
+      "cue": "or you're just the latest thing your body learned to control."
+    },
+    {
+      "at": 53.416666666666664,
+      "set": "stage",
+      "id": "blink",
+      "mm": 83,
+      "power": 2,
+      "action": "The two spotlights merge on the ivory face.",
+      "anchor": "And from",
+      "index": 159,
+      "cue": "And from the inside?"
+    },
+    {
+      "at": 55.016666666666666,
+      "set": "stage",
+      "id": "return",
+      "mm": 74,
+      "power": 2,
+      "action": "Return the head to its opening angle and close both eyes into replay.",
+      "anchor": "Both",
+      "index": 163,
+      "cue": "Both feel completely identical."
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "hit": 0.0561,
+      "end": 1.5561,
+      "text": "YOUR BODY?",
+      "hits": [
+        0.8272,
+        0.9772
+      ]
+    },
+    {
+      "start": 1.6204,
+      "hit": 1.6954,
+      "end": 3.1954000000000002,
+      "text": "WOKE UP",
+      "hits": [
+        2.0993,
+        2.3243
+      ]
+    },
+    {
+      "start": 3.9993,
+      "hit": 4.0743,
+      "end": 5.5743,
+      "text": "YOURS?",
+      "hits": [
+        5.1743
+      ]
+    },
+    {
+      "start": 5.9192,
+      "hit": 5.9942,
+      "end": 7.3225,
+      "text": "30 TRILLION",
+      "hits": [
+        null,
+        6.4475
+      ]
+    },
+    {
+      "start": 7.3225,
+      "hit": 7.3975,
+      "end": 8.8975,
+      "text": "ALREADY RUNNING",
+      "hits": [
+        7.5975,
+        7.9975
+      ]
+    },
+    {
+      "start": 9.0225,
+      "hit": 9.0975,
+      "end": 10.5975,
+      "text": "MILLIONS OF YEARS",
+      "hits": [
+        9.6725,
+        9.5225,
+        10.2225
+      ]
+    },
+    {
+      "start": 12.297500000000001,
+      "hit": 12.3725,
+      "end": 13.8725,
+      "text": "99 PERCENT",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 15.2725,
+      "hit": 15.3475,
+      "end": 16.8475,
+      "text": "20 PERCENT",
+      "hits": [
+        null,
+        16.3475
+      ]
+    },
+    {
+      "start": 17.4225,
+      "hit": 17.4975,
+      "end": 18.9975,
+      "text": "YOUR BRAIN",
+      "hits": [
+        18.2975,
+        18.4725
+      ]
+    },
+    {
+      "start": 19.2975,
+      "hit": 19.3725,
+      "end": 20.8725,
+      "text": "JUNK FOOD",
+      "hits": [
+        19.7225,
+        20.1225
+      ]
+    },
+    {
+      "start": 21.997500000000002,
+      "hit": 22.0725,
+      "end": 23.5725,
+      "text": "3 A.M.",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 24.0475,
+      "hit": 24.1225,
+      "end": 25.5807,
+      "text": "STILL AWAKE",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 25.5807,
+      "hit": 25.6557,
+      "end": 27.1557,
+      "text": "THEIR VIEW",
+      "hits": [
+        null,
+        26.8781
+      ]
+    },
+    {
+      "start": 27.5531,
+      "hit": 27.6281,
+      "end": 29.1281,
+      "text": "A PARASITE?",
+      "hits": [
+        28.5531,
+        28.6281
+      ]
+    },
+    {
+      "start": 29.576900000000002,
+      "hit": 29.6519,
+      "end": 31.1519,
+      "text": "FLIP IT",
+      "hits": [
+        30.3985,
+        30.6485
+      ]
+    },
+    {
+      "start": 31.8373,
+      "hit": 31.9123,
+      "end": 33.4123,
+      "text": "ALONE?",
+      "hits": [
+        32.9916
+      ]
+    },
+    {
+      "start": 33.8916,
+      "hit": 33.9666,
+      "end": 35.4666,
+      "text": "SUGAR",
+      "hits": [
+        34.4666
+      ]
+    },
+    {
+      "start": 35.941599999999994,
+      "hit": 36.0166,
+      "end": 37.2016,
+      "text": "FIREWORKS",
+      "hits": [
+        36.0166
+      ]
+    },
+    {
+      "start": 37.2016,
+      "hit": 37.2766,
+      "end": 38.6036,
+      "text": "WARMTH",
+      "hits": [
+        38.0766
+      ]
+    },
+    {
+      "start": 38.6036,
+      "hit": 38.6786,
+      "end": 39.1806,
+      "text": "STATUS",
+      "hits": [
+        38.6786
+      ]
+    },
+    {
+      "start": 39.1806,
+      "hit": 39.2556,
+      "end": 39.969699999999996,
+      "text": "APPROVAL",
+      "hits": [
+        39.2556
+      ]
+    },
+    {
+      "start": 39.969699999999996,
+      "hit": 40.0447,
+      "end": 41.5447,
+      "text": "NOT YOUR IDEA",
+      "hits": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "start": 43.039699999999996,
+      "hit": 43.1147,
+      "end": 44.564699999999995,
+      "text": "THE LEVERS",
+      "hits": [
+        null,
+        43.6397
+      ]
+    },
+    {
+      "start": 44.564699999999995,
+      "hit": 44.6397,
+      "end": 46.049699999999994,
+      "text": "DOWNSTAIRS",
+      "hits": [
+        44.8397
+      ]
+    },
+    {
+      "start": 46.049699999999994,
+      "hit": 46.1247,
+      "end": 47.6247,
+      "text": "PARASITE?",
+      "hits": [
+        46.7924
+      ]
+    },
+    {
+      "start": 49.6924,
+      "hit": 49.7674,
+      "end": 51.2674,
+      "text": "OR CONTROLLED?",
+      "hits": [
+        49.7674,
+        null
+      ]
+    },
+    {
+      "start": 53.392599999999995,
+      "hit": 53.4676,
+      "end": 54.9676,
+      "text": "FROM INSIDE",
+      "hits": [
+        53.6416,
+        53.9666
+      ]
+    },
+    {
+      "start": 54.9916,
+      "hit": 55.0666,
+      "end": 56.5666,
+      "text": "IDENTICAL",
+      "hits": [
+        56.2916
+      ]
+    }
+  ]
+}

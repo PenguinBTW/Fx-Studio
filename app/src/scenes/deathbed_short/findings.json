@@ -1,0 +1,133 @@
+{
+  "project": "deathbed_short",
+  "audit_timestamp": "2026-12-12T21:03:09.615812+00:00",
+  "master": {
+    "master": "Below_the_Bridge_1080p60.mp4",
+    "bytes": 257829459,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60,
+    "frames": 1600,
+    "distinct": 1600,
+    "cfr": true,
+    "sync_windows": 17,
+    "max_lag_samples": 0,
+    "min_similarity": 0.999982,
+    "lufs": -14.2,
+    "dBTP": -2.2,
+    "sha256": "abac8717aac14d438f1d67f776f5addfc6ea5818596c29d8314c60df7b7419fe",
+    "min_luma": 86.9,
+    "max_luma": 192.4,
+    "max_step": 18.91,
+    "min_step": 1.248,
+    "chunk_steps": [
+      [
+        9.0,
+        10.63
+      ],
+      [
+        18.0,
+        11.36
+      ]
+    ],
+    "loop_step": 4.23
+  },
+  "checked_frames": 1600,
+  "blocking": 0,
+  "lyric_onset_misses": 0,
+  "margin_exceptions": 0,
+  "performance_note": "Offline export; measured preview frames above 25 ms are advisory. Check the decoded master frame cadence independently.",
+  "preview_overruns": [
+    {
+      "id": "F13-0-0-001",
+      "evidence": "frame time 221.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-167-167-002",
+      "evidence": "frame time 29.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-233-233-003",
+      "evidence": "frame time 26.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-352-352-004",
+      "evidence": "frame time 32.9ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-440-440-005",
+      "evidence": "frame time 92.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-443-443-006",
+      "evidence": "frame time 25.7ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-483-483-007",
+      "evidence": "frame time 34.9ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-530-530-008",
+      "evidence": "frame time 28.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-615-615-009",
+      "evidence": "frame time 25.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-983-983-010",
+      "evidence": "frame time 26.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1103-1103-011",
+      "evidence": "frame time 25.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1282-1282-012",
+      "evidence": "frame time 59.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1500-1500-001",
+      "evidence": "frame time 32.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1805-1805-002",
+      "evidence": "frame time 39.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-2147-2147-003",
+      "evidence": "frame time 108.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-2188-2188-004",
+      "evidence": "frame time 56.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-2253-2253-005",
+      "evidence": "frame time 47.8ms exceeded 25.0ms budget"
+    }
+  ],
+  "waivers": {
+    "F12-0-1498-001": "0.00-14.98s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F02-10-87-001": "0.10-0.87s: word \"Don't\" peaked at 4.0% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F02-87-123-002": "0.87-1.23s: word \"stay\" peaked at 4.3% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F02-123-193-003": "1.23-1.93s: word \"awake\" peaked at 4.4% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F02-235-268-004": "2.35-2.68s: word \"too\" peaked at 4.6% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F01-612-629-001": "6.12-6.29s: word \"a\" (6.12\u00e2\u20ac\u201c6.29s) visible for 80.0% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F02-612-629-005": "6.12-6.29s: word \"a\" peaked at 4.1% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F02-629-649-006": "6.29-6.49s: word \"cup\" peaked at 4.5% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F02-649-670-007": "6.49-6.70s: word \"of\" peaked at 4.5% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F01-923-945-002": "9.23-9.45s: word \"get\" (9.23\u00e2\u20ac\u201c9.45s) visible for 84.6% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F02-1343-1420-008": "13.43-14.20s: word \"Don't\" peaked at 4.5% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F12-1500-2665-001": "15.00-26.65s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F15-1877-1877-001": "18.77-18.77s: Graphite hatching unfolds at the driven edge of the stain. Four temporal samples on the master.",
+    "F01-1456-1526-001": "14.56-15.26s: word \"awake\" (14.56\u00e2\u20ac\u201c15.26s) visible for 87.5% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F02-1568-1601-001": "15.68-16.01s: word \"too\" peaked at 4.6% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F01-1945-1962-002": "19.45-19.62s: word \"a\" (19.45\u00e2\u20ac\u201c19.62s) visible for 80.0% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F02-1945-1962-002": "19.45-19.62s: word \"a\" peaked at 3.8% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F02-2107-2144-003": "21.07-21.44s: word \"your\" peaked at 4.6% of frame height; grouped with adjacent words so the faces and mobile controls stay clear.",
+    "F01-2256-2278-003": "22.56-22.78s: word \"get\" (22.56\u00e2\u20ac\u201c22.78s) visible for 84.6% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit."
+  }
+}

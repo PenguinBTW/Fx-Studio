@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/scenes/deathbed/**/*.ts",
+    "src/scenes/deathbed_short/**/*.ts",
+    "src/scenes/morning_after/**/*.ts",
+    "src/scenes/morning_after_short/**/*.ts",
+    "src/scenes/still_water/**/*.ts",
+    "src/scenes/last_played/**/*.ts",
+    "src/engine/voxel/**/*.ts",
+    "src/**/*.d.ts"
+  ]
+}

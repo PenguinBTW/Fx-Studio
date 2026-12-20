@@ -1,0 +1,61 @@
+{
+  "project": "catch_me",
+  "audit_timestamp": "2026-12-12T23:35:22.593632+00:00",
+  "checked_frames": 800,
+  "blocking": 0,
+  "lyric_onset_misses": 0,
+  "margin_exceptions": 0,
+  "preview_overruns": [
+    {
+      "id": "F13-0-0-001",
+      "t0": 0,
+      "t1": 0,
+      "evidence": "frame time 147.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-418-418-002",
+      "t0": 4.183333333333334,
+      "t1": 4.183333333333334,
+      "evidence": "frame time 58.8ms exceeded 25.0ms budget"
+    }
+  ],
+  "waivers": {
+    "F12-0-1332-001": "0.000-13.317s: Keep the distinct red flower and full tonal range of lit skin, grass, cream stock and the evening loft.",
+    "F09-545-560-001": "5.450-5.600s: Settle on the print and the girl behind it, keeping the frame stable until the throw.",
+    "F09-560-575-002": "5.600-5.750s: Settle on the print and the girl behind it, keeping the frame stable until the throw.",
+    "F15-955-985-001": "9.550-9.850s: Moving paper and the sides of the expanding negative. Inspected in the four-sample print.",
+    "F15-1005-1007-002": "10.050-10.067s: Moving paper and the sides of the expanding negative. Inspected in the four-sample print.",
+    "F01-1143-1252-002": "11.433-12.523s: The last word leaves after half a second to reveal the red heart above their heads.",
+    "F09-1322-1337-003": "13.220-13.370s: Carry the falling shot through the repeated downbeat without a second impulse.",
+    "F01-606-623-001": "6.063-6.233s: word \"a\" (6.06\u20136.23s) visible for 80.0% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-606-623-001": "6.063-6.233s: word \"a\" peaked at 4.1% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-623-643-002": "6.233-6.433s: word \"cup\" peaked at 4.4% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-643-664-003": "6.433-6.643s: word \"of\" peaked at 4.5% of frame height. Keep the words together clear of the face and phone controls."
+  },
+  "master": {
+    "master": "Catch_Me_1080p60.mp4",
+    "bytes": 87407589,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60,
+    "frames": 800,
+    "distinct": 800,
+    "cfr": true,
+    "sync_windows": 19,
+    "max_lag_samples": 0,
+    "min_similarity": 0.999974,
+    "lufs": -14.0,
+    "dBTP": -2.3,
+    "sha256": "70879627cfafa709eab1da83bd8c372542f65a62fc9369d525fe08d46614bccd",
+    "min_luma": 61.38,
+    "max_luma": 175.971,
+    "max_step": 27.383,
+    "min_step": 1.269,
+    "chunk_step": 3.892,
+    "loop_step": 6.148,
+    "loop_before": 5.566,
+    "loop_after": 5.768
+  }
+}

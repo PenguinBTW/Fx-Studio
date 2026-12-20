@@ -1,0 +1,15 @@
+{
+  "project":"showdown_r4_horizon",
+  "audit":".fx/captures/showdown_r4_horizon/proof",
+  "waivers":{
+    "F12-0-2398-001":"0-23.98: The continuous thermal spectrum shifts from near-white to amber and deep copper across the rotating flow.",
+    "F15-398-400-001":"3.98-4.00: Cutting from the pin lights on the gallery to the stern thrust ignition.",
+    "F11-405-798-001":"4.05-7.98: Approaching limb of the plasma flow rim-lights the hardware. Shadow-side truss separation checked.",
+    "F15-1298-1300-002":"12.98-13.00: Scale snap to near centrifuge details on the shear sound.",
+    "F11-1300-1937-002":"13.00-19.37: Sustained high-key disc backlight; highlights retained after bloom and exposure revision.",
+    "F15-1698-1698-003":"16.98: End of the rake across the fine engine baffles at the chase cut.",
+    "F11-2100-2157-003":"21.00-21.57: Recoil light on the last low impulse and ignition core.",
+    "F09-2118-2133-001":"21.18-21.33: Hold the inertial pullback through the decay rather than add a second jolt.",
+    "F15-2398-2400-004":"23.98-24.00: The close aperture replaces the wide aperture at the title note."
+  }
+}

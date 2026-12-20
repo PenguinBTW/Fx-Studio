@@ -1,0 +1,21 @@
+{
+ "project": "spiderverse_v3",
+ "title": "Spider-Verse v3: the multiverse in your pocket (Annihilate)",
+ "size": [
+  1920,
+  1080
+ ],
+ "audio": "../spiderverse/audio/music/annihilate.mp3",
+ "audioOffset": 23.39,
+ "audioFadeOut": 0.4,
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "scene": "spiderverse/sv3",
+   "id": "sv3",
+   "start": 0,
+   "end": 42.62
+  }
+ ],
+ "transitions": []
+}

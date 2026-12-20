@@ -1,0 +1,34 @@
+{
+ "project": "child_lock_museum",
+ "title": "Child Lock presentation test T2: The Museum of You, after closing",
+ "trimToTimeline": false,
+ "entries": [
+  {
+   "scene": "child_lock_draft/museum",
+   "id": "t2_museum",
+   "start": 105.97200000000001,
+   "end": 171.98,
+   "params": {
+    "K": {
+     "s09": 106.022,
+     "doorBetween": 110.155,
+     "s10": 114.172,
+     "imagine": 118.421,
+     "pulled": 121.37,
+     "floor": 125.167,
+     "floorboard": 126.316,
+     "adrenaline": 129.509,
+     "evenIf": 133.213,
+     "quietly": 137.207,
+     "lockIsnt": 139.482,
+     "remember": 147.145,
+     "takeOver": 156.317,
+     "snap": 165.249,
+     "door": 167.962,
+     "end": 171.98
+    }
+   }
+  }
+ ],
+ "transitions": []
+}

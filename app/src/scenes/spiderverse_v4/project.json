@@ -1,0 +1,21 @@
+{
+ "project": "spiderverse_v4",
+ "title": "Spider-Verse v4 (Superhero, Gemini blueprint)",
+ "size": [
+  1920,
+  1080
+ ],
+ "audio": "../spiderverse/audio/music/superhero.mp3",
+ "audioOffset": 0.13,
+ "audioFadeOut": 0.15,
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "scene": "spiderverse/sv4",
+   "id": "sv4",
+   "start": 0,
+   "end": 32.8
+  }
+ ],
+ "transitions": []
+}

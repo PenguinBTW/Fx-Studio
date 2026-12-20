@@ -1,0 +1,17 @@
+{
+  "project": "parasite_short",
+  "size": [
+    1080,
+    1920
+  ],
+  "audio": "assets/mix.wav",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "id": "parasite",
+      "scene": "parasite_short/short",
+      "start": 0,
+      "end": 58
+    }
+  ]
+}

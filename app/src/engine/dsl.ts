@@ -596,6 +596,8 @@ export interface DeclarativeSceneDef {
   setup?: (ctx: SceneContext) => void | Promise<void>;
   /** Synchronous closed-form evaluation f(t) executed per sub-frame */
   render: (ctx: SceneContext, f: Frame, out: THREE.WebGLRenderTarget) => PostOverrides | void;
+  /** Async per-frame preparation for local times [fromLt, toLt] (footage frames etc.), awaited before render in exports and stills. */
+  prepare?: (ctx: SceneContext, fromLt: number, toLt: number) => Promise<void> | void;
 }
 
 /**
@@ -661,6 +663,10 @@ export function defineScene(def: DeclarativeSceneDef): SceneClass {
         await def.setup(this.sc);
       }
       this.setupDone = true;
+    }
+
+    override async prepare(fromLt: number, toLt: number): Promise<void> {
+      if (this.setupDone && def.prepare) await def.prepare(this.sc, fromLt, toLt);
     }
 
     override render(f: Frame, out: THREE.WebGLRenderTarget): PostOverrides | void {

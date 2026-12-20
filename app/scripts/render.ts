@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+// Don't forget to ground yourself when its time USE THE SKILL and REREAD IT ALL
 // Offline renderer. Drives the app in headless Chrome (?export=1) and either
 //   stills:  bun scripts/render.ts stills --t 1.5,23,40.2 [--only id1,id2] [--out dir]
 //   sheet:   bun scripts/render.ts sheet --from 20 --to 35 [--n 12] [--cols 4] [--only ids] [--out file.png]   (or --times a,b,c | --cuts)
@@ -16,6 +17,7 @@
 //   godview: bun scripts/render.ts godview --scene demo [--corridor]
 //   stitch:  bun scripts/render.ts stitch --from-scene sceneA --to-scene sceneB [--window 300ms|0.3s|--window-ms 300|--window-s 0.3]
 //   compare: bun scripts/render.ts compare --active-scene demo --ref-scene loss
+//   --alpha (stills): keep the scene's transparent alpha in the PNGs (premultiplied RGBA; see docs/cli/footage-compositing.md)
 //   --size WxH (all modes): logical canvas (default: project.json "size", else 1920x1080; 1080x1920 = vertical)
 //   --vertical / --shorts / --portrait: force vertical 9:16 aspect ratio (1080x1920, or 720x1280 with --720p)
 //   --horizontal / --landscape: force horizontal 16:9 aspect ratio (1920x1080, or 1280x720 with --720p)
@@ -228,7 +230,10 @@ async function stills(page: Page, times: number[], outDir: string) {
   mkdirSync(outDir, { recursive: true });
   const files: string[] = [];
   let currentResolve: ((buf: Uint8Array) => void) | null = null;
-  const server = SCALE !== 1 ? Bun.serve({
+  // --alpha: read the engine's own pixel buffer (keeps the transparent alpha a scene outputs with post
+  // `transparent: true`) instead of a page screenshot, which flattens onto the page background.
+  const ALPHA = flag('alpha');
+  const server = SCALE !== 1 || ALPHA ? Bun.serve({
     port: 0,
     fetch(req, srv) { return srv.upgrade(req) ? undefined : new Response('ws only', { status: 400 }); },
     websocket: {
@@ -248,8 +253,8 @@ async function stills(page: Page, times: number[], outDir: string) {
       const k: number = await page.evaluate(([t, s, sh]) => ((window as any).__motion || (window as any).__pdoom).still(t, s, sh), [t, SAMPLES, numOpt('shutter', 0.5, 0, 1)] as const);
       const f = path.join(outDir, `f_${t.toFixed(2).padStart(7, '0')}.png`);
       if (typeof SAMPLES !== 'number') console.log(`t=${t}: ${k} sub-frames`);
-      // at scale > 1 stream full-resolution PNG directly over WebSocket to avoid base64 IPC explosion
-      if (SCALE !== 1 && server) {
+      // at scale > 1 (or --alpha) stream full-resolution PNG directly over WebSocket to avoid base64 IPC explosion
+      if ((SCALE !== 1 || ALPHA) && server) {
         const framePromise = new Promise<Uint8Array>((resolve) => { currentResolve = resolve; });
         await page.evaluate((wsUrl) => ((window as any).__motion || (window as any).__pdoom).png(wsUrl), `ws://localhost:${server.port}`);
         const pngBuf = await framePromise;
@@ -556,13 +561,19 @@ async function motion(page: Page) {
   const plateLabel = activeFirst.map((e) => e.id).join('+') || (tl[0]?.id ?? 'scene');
   console.log(`[motion] Analyzing window [${from.toFixed(2)}–${to.toFixed(2)}s] (${(to - from).toFixed(2)}s) at ${fps} fps on plate(s): ${plateLabel}`);
 
+  // Audit the same song as the player, including projects with a separate short edit.
+  const dataDir = path.join(APP, 'public/data');
+  const localData = (name: string) => path.join(dataDir, projManifest.project || opt('project') || '', name);
   const lyricsFile = opt('lyrics') || opt('lyrics-file');
-  const lyricsPath = lyricsFile ? resolveOut(lyricsFile) : path.join(APP, 'public/data/lyrics.json');
+  const lyricsPath = lyricsFile ? resolveOut(lyricsFile)
+    : [localData('lyrics.json'), localData('lyrics.approx.json')].find(p => existsSync(p)) ?? path.join(dataDir, 'lyrics.json');
   const lyricsData = (!flag('no-lyrics') && existsSync(lyricsPath))
     ? await Bun.file(lyricsPath).json()
     : null;
-  const audioData = existsSync(path.join(APP, 'public/data/audio.json'))
-    ? await Bun.file(path.join(APP, 'public/data/audio.json')).json()
+  const analysisPath = opt('analysis') ? resolveOut(opt('analysis'))
+    : existsSync(localData('audio.json')) ? localData('audio.json') : path.join(dataDir, 'audio.json');
+  const audioData = existsSync(analysisPath)
+    ? await Bun.file(analysisPath).json()
     : null;
 
   const allEvents: AudioEvent[] = [];
@@ -616,6 +627,7 @@ async function motion(page: Page) {
 
   const totalFrames = Math.round(to * fps) - Math.round(from * fps);
   const motionDeadline = performance.now() + 60000 + Math.max(0, totalFrames) * 2000;
+  const [probeW, probeH] = OW < OH ? [270, 480] : [480, 270];
   const frames480: Uint8Array[] = [];
   const centerCols: Uint8Array[] = [];
   let frameCount = 0;
@@ -628,12 +640,12 @@ async function motion(page: Page) {
       maxPayloadLength: Math.max(64 * 1024 * 1024, OW * OH * 4 + 1024),
       async message(ws, msg) {
         const raw = msg as Uint8Array;
-        const d480 = downscaleFrame(raw, OW, OH, 480, 270);
+        const d480 = downscaleFrame(raw, OW, OH, probeW, probeH);
         frames480.push(d480);
 
-        const col = new Uint8Array(270 * 4);
-        for (let y = 0; y < 270; y++) {
-          const idx = (y * 480 + 240) * 4;
+        const col = new Uint8Array(probeH * 4);
+        for (let y = 0; y < probeH; y++) {
+          const idx = (y * probeW + probeW / 2) * 4;
           col[y * 4] = d480[idx]!;
           col[y * 4 + 1] = d480[idx + 1]!;
           col[y * 4 + 2] = d480[idx + 2]!;
@@ -681,11 +693,11 @@ async function motion(page: Page) {
   for (let i = 0; i < frameCount; i++) {
     const fBuf = frames480[i]!;
     const curT = from + i / fps;
-    const luma = computeLuma(fBuf, 480, 270);
+    const luma = computeLuma(fBuf, probeW, probeH);
     lumas.push(luma);
 
     const { lumaMean, contrast } = computeLumaAndContrast(luma);
-    const { edgeDensity, edgeMap } = computeSobelEdges(luma, 480, 270);
+    const { edgeDensity, edgeMap } = computeSobelEdges(luma, probeW, probeH);
     edgeMaps.push(edgeMap);
 
     let E = 0, E_p95 = 0, flow_dx = 0, flow_dy = 0, flow_invalid = false;
@@ -693,14 +705,14 @@ async function motion(page: Page) {
       const eRes = computeMotionEnergy(luma, lumas[i - 1]!);
       E = eRes.E;
       E_p95 = eRes.E_p95;
-      const flow = computePhaseCorrelationFlow(luma, lumas[i - 1]!, fps, 480, 270, contrast);
+      const flow = computePhaseCorrelationFlow(luma, lumas[i - 1]!, fps, probeW, probeH, contrast);
       flow_dx = flow.flow_dx;
       flow_dy = flow.flow_dy;
       flow_invalid = flow.invalid ?? false;
     }
 
-    const { signalPct, brightNonsignalPct } = computeSignalMetrics(fBuf, 480, 270);
-    const { shares: pShares, otherPct } = computePaletteShares(fBuf, palette, 480, 270);
+    const { signalPct, brightNonsignalPct } = computeSignalMetrics(fBuf, probeW, probeH);
+    const { shares: pShares, otherPct } = computePaletteShares(fBuf, palette, probeW, probeH);
     const meta = frameMeta[i] || {};
 
     frameMetrics.push({
@@ -941,7 +953,7 @@ async function motion(page: Page) {
 
     const evIdx = Math.max(0, Math.min(frameCount - 1, Math.round((ev.t - from) * fps)));
     const i0 = Math.max(0, evIdx - 2), i1 = evIdx, i2 = Math.min(frameCount - 1, evIdx + 2);
-    const rgbDataUrl = await renderRgbTimeComposite(page, lumas[i0]!, lumas[i1]!, lumas[i2]!);
+    const rgbDataUrl = await renderRgbTimeComposite(page, lumas[i0]!, lumas[i1]!, lumas[i2]!, probeW, probeH);
     const rgbName = `rgbtime_${ev.label}.png`;
     await Bun.write(path.join(outDir, rgbName), Buffer.from(rgbDataUrl.split(',')[1]!, 'base64'));
     evidenceFiles.push({

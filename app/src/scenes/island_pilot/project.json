@@ -1,0 +1,17 @@
+{
+  "project": "island_pilot",
+  "size": [
+    1920,
+    1080
+  ],
+  "audio": "assets/mix.wav",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "island_pilot/opening",
+      "id": "island",
+      "start": 0,
+      "end": 60
+    }
+  ]
+}

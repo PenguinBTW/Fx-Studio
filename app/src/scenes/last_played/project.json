@@ -1,0 +1,7 @@
+{
+  "project":"last_played", "title":"The Last Time We Played",
+  "size":[1080,1920], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"last_played/bridge","id":"reply","start":0,"end":26.666666666666668}],
+  "transitions":[]
+}

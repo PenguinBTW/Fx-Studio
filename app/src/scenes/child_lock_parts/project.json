@@ -1,0 +1,194 @@
+{
+  "project": "child_lock_parts",
+  "title": "Child Lock: full-video style animatic (labelled parts)",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "s00_shadow_parts_title",
+      "start": 0.0,
+      "end": 6.5,
+      "params": {
+        "label": "00 \u00b7 COLD OPEN / TITLE",
+        "style": "shadow play",
+        "part": "title"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w5_shadowplay",
+      "id": "s01_w5_shadowplay",
+      "start": 6.5,
+      "end": 15.5,
+      "params": {
+        "label": "01 \u00b7 HOOK: DRINKING THE POISON",
+        "style": "shadow play"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p1_kitchen",
+      "id": "s02_p1_kitchen",
+      "start": 15.5,
+      "end": 26.3,
+      "params": {
+        "label": "01b \u00b7 HOOK ALT: 2 A.M.",
+        "style": "night macro realism"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p3_blueprint",
+      "id": "s03_p3_blueprint",
+      "start": 26.3,
+      "end": 36.7,
+      "params": {
+        "label": "02 \u00b7 YOU KNOW, IT WAITS",
+        "style": "blueprint schematic"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w1_endoscope",
+      "id": "s04_w1_endoscope",
+      "start": 36.7,
+      "end": 44.7,
+      "params": {
+        "label": "02b \u00b7 THE TOXIN'S POV",
+        "style": "medical endoscope"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w4_sem",
+      "id": "s05_w4_sem",
+      "start": 44.7,
+      "end": 52.7,
+      "params": {
+        "label": "02c \u00b7 THE BODY ONLY FEELS CONTACT",
+        "style": "electron microscope"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p2_booth",
+      "id": "s06_p2_booth",
+      "start": 52.7,
+      "end": 63.7,
+      "params": {
+        "label": "03 \u00b7 LOCKED OUT ON PURPOSE",
+        "style": "miniature diorama"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w6_riso",
+      "id": "s07_w6_riso",
+      "start": 63.7,
+      "end": 71.7,
+      "params": {
+        "label": "03b \u00b7 CHAPTER CARD: THE THESIS",
+        "style": "risograph print"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "s08_shadow_parts_breath",
+      "start": 71.7,
+      "end": 79.2,
+      "params": {
+        "label": "04 \u00b7 BREATH: YOU CAN TAKE OVER...",
+        "style": "shadow play",
+        "part": "breath"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p4_override",
+      "id": "s09_p4_override",
+      "start": 79.2,
+      "end": 89.4,
+      "params": {
+        "label": "04b \u00b7 ...UNTIL IT OVERRIDES YOU",
+        "style": "industrial product macro"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "s10_shadow_parts_bladder",
+      "start": 89.4,
+      "end": 96.9,
+      "params": {
+        "label": "05 \u00b7 BLADDER: CONTROL, WITH AN OVERRIDE",
+        "style": "shadow play",
+        "part": "bladder"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "s11_shadow_parts_sport",
+      "start": 96.9,
+      "end": 105.4,
+      "params": {
+        "label": "06 \u00b7 WHY? TRY PLAYING SPORT MANUALLY",
+        "style": "shadow play / marionette",
+        "part": "sport"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p5_tasks",
+      "id": "s12_p5_tasks",
+      "start": 105.4,
+      "end": 116.0,
+      "params": {
+        "label": "07 \u00b7 PLANNER, NOT PROCESSOR",
+        "style": "tactile kinetic type"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "s13_shadow_parts_gateway",
+      "start": 116.0,
+      "end": 124.0,
+      "params": {
+        "label": "08 \u00b7 WHAT IF: A GATEWAY WITH ONE KEY",
+        "style": "shadow play",
+        "part": "gateway"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p6_keyway",
+      "id": "s14_p6_keyway",
+      "start": 124.0,
+      "end": 134.2,
+      "params": {
+        "label": "08b \u00b7 ONE INPUT, NO FALSE POSITIVES",
+        "style": "lightbox cutaway"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p7_stairs",
+      "id": "s15_p7_stairs",
+      "start": 134.2,
+      "end": 145.0,
+      "params": {
+        "label": "09 \u00b7 DID EVOLUTION STOP ONE STEP SHORT?",
+        "style": "surreal monumental"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w3_engraving",
+      "id": "s16_w3_engraving",
+      "start": 145.0,
+      "end": 153.0,
+      "params": {
+        "label": "09b \u00b7 ALT CLOSER: KEPT BEHIND GLASS",
+        "style": "copperplate engraving"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "s17_shadow_parts_end",
+      "start": 153.0,
+      "end": 159.5,
+      "params": {
+        "label": "10 \u00b7 END CARD: WHAT IF?",
+        "style": "shadow play",
+        "part": "end"
+      }
+    }
+  ],
+  "transitions": []
+}

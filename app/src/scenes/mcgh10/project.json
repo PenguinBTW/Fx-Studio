@@ -1,0 +1,11 @@
+{
+  "project": "mcgh10",
+  "title": "golden hour — first 10 s (ICE transition study applied)",
+  "size": [1920, 1080],
+  "fps": 60,
+  "audio": "audio/song.mp3",
+  "audioOffset": 0,
+  "trimToTimeline": true,
+  "entries": [{ "scene": "mcgh10/flow", "id": "flow", "start": 0, "end": 10.0 }],
+  "transitions": []
+}

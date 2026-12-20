@@ -27,6 +27,13 @@ app/public/data/
 **/audio/
 !docs/audio/
 !app/src/engine/audio/
+# Scene song analyses (beat/onset JSON) are imported by scene code (longform -> spiderverse/audio/analysis);
+# the songs, stems and mixes beside them stay local.
+!app/src/scenes/*/audio/
+app/src/scenes/*/audio/*
+!app/src/scenes/*/audio/analysis/
+app/src/scenes/*/audio/analysis/*
+!app/src/scenes/*/audio/analysis/*.json
 
 
 # Tool and bundler caches
@@ -65,3 +72,23 @@ scripts/sync_nightly.*
 # Local scratch work and font sources (the runtime fonts + licences are tracked)
 scratch/
 app/public/fonts/src/
+
+# Footage clips for scripts/footage.ts (large binaries; keep them local)
+app/src/scenes/*/footage/
+app/public/footage/
+
+# vanilla Minecraft textures extracted for personal renders (Mojang assets: never commit)
+app/public/mcpack/
+
+# Generated narration/score renders (Kokoro voice.wav, mix.wav, showdown score.wav); rebuild with each project's tools
+app/src/scenes/*/assets/*.wav
+app/src/scenes/*/score.wav
+
+# Copied song lyrics (copyrighted text; the timed words live in app/public/data)
+app/src/scenes/*/lyrics.txt
+
+# Channel brand assets (banners, logos) stay local
+brand/
+
+# One-off scratch probes in the app root
+app/_*.ts

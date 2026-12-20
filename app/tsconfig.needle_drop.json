@@ -1,0 +1,4 @@
+{
+  "extends":"./tsconfig.json",
+  "include":["src/scenes/needle_drop/**/*.ts","scripts/qa/needle_drop.ts","src/**/*.d.ts"]
+}

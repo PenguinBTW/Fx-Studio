@@ -1,0 +1,21 @@
+{
+ "project": "prime_noah_op",
+ "title": "PRIME NOAH v2: 90s anime opening",
+ "size": [
+  1920,
+  1080
+ ],
+ "audio": "audio/music/cruel_angel.mp3",
+ "audioOffset": 1.8,
+ "audioFadeOut": 0.6,
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "scene": "prime_noah_op/op",
+   "id": "op",
+   "start": 0,
+   "end": 36.4
+  }
+ ],
+ "transitions": []
+}

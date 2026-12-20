@@ -1,0 +1,107 @@
+[
+  {
+    "at": 0.0,
+    "set": "impact",
+    "power": 4,
+    "action": "55 mm slow arc along the curved glass. Start with copper already travelling toward the head. Catch the long reflected strip.",
+    "sound": "Upper voice"
+  },
+  {
+    "at": 3.533333333333333,
+    "set": "impact",
+    "power": 5,
+    "action": "105 mm extreme close-up of the contact. Copper deforms on glass, pancakes then sprays backward. No shattering of the head.",
+    "sound": "Upper voice"
+  },
+  {
+    "at": 7.016666666666667,
+    "set": "impact",
+    "power": 3,
+    "action": "75 mm travel down the neck. Pliers advance onto the tip; close only on pinch.",
+    "sound": "Upper voice"
+  },
+  {
+    "at": 11.516666666666667,
+    "set": "impact",
+    "power": 5,
+    "action": "52 mm take in the whole silhouette. Fracture front races from pinched tip to bulb, throws a cloud of white fragments forward.",
+    "sound": "Upper voice"
+  },
+  {
+    "at": 15.183333333333334,
+    "set": "gate",
+    "power": 2,
+    "action": "42 mm pan against travelling perforations. Seven exposures record the impact and the fracture wave.",
+    "sound": "A thin thread"
+  },
+  {
+    "at": 19.0,
+    "set": "gate",
+    "power": 3,
+    "action": "66 mm enter the fracture exposure. Reverse the film to find a red grease-pencil mark at the tip.",
+    "sound": "A thin thread"
+  },
+  {
+    "at": 22.233333333333334,
+    "set": "gate",
+    "power": 4,
+    "action": "90 mm rack to the tail and halt the transport on punchline. Match to live glass in the identical orientation.",
+    "sound": "A thin thread"
+  },
+  {
+    "at": 26.566666666666666,
+    "set": "optical",
+    "power": 2,
+    "action": "65 mm orbit the thread as a polariser rolls over the glass and reveals tight coloured fringes at its edge.",
+    "sound": "A thin thread"
+  },
+  {
+    "at": 30.583333333333332,
+    "set": "optical",
+    "power": 3,
+    "action": "48 mm whole specimen beauty turn. The reflections and stress bands exchange places on bulletproof.",
+    "sound": "Falling bead"
+  },
+  {
+    "at": 35.31666666666667,
+    "set": "optical",
+    "power": 4,
+    "action": "84 mm tilt down the thread: an absurd little red pushbutton swings from it on self-destruct.",
+    "sound": "Falling bead"
+  },
+  {
+    "at": 39.46666666666667,
+    "set": "optical",
+    "power": 2,
+    "action": "50 mm reframe on the whole object. Button drops away. Drift from the tail to a bead-shaped reflection.",
+    "sound": "Falling bead"
+  },
+  {
+    "at": 43.43333333333333,
+    "set": "bath",
+    "power": 4,
+    "action": "66 mm upright molten glass draws down, stretches on gravity and meets the water line on water. Bubbles and ripples spread.",
+    "sound": "Falling bead"
+  },
+  {
+    "at": 47.28333333333333,
+    "set": "chamber",
+    "power": 3,
+    "action": "42 mm from the steel throat of the lab chamber. Symmetric tooling travels towards the centre.",
+    "sound": "The circle closes"
+  },
+  {
+    "at": 50.46666666666667,
+    "set": "chamber",
+    "power": 4,
+    "action": "70 mm hold the glowing bead suspended, drain the front water reservoir and draw it aside. Retract the thread on tail.",
+    "sound": "The circle closes"
+  },
+  {
+    "at": 54.416666666666664,
+    "set": "chamber",
+    "power": 5,
+    "action": "85 mm arc through electrode tips. Light contracts to a perfect clear sphere, backed by the ring the drop could never match.",
+    "sound": "The circle closes"
+  }
+]

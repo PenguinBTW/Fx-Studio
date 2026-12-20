@@ -1,0 +1,6 @@
+{
+  "project": "showdown_r1_mc",
+  "audio": "score.wav",
+  "size": [1920,1080],
+  "entries": [{"scene":"showdown_r1_mc/tide","id":"tide","start":0,"end":28}]
+}

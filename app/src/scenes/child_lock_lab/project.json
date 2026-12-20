@@ -1,0 +1,19 @@
+{
+  "project": "child_lock_lab",
+  "title": "Your Body Has a Permanent Child Lock: Style Lab",
+  "trimToTimeline": true,
+  "entries": [
+    { "scene": "child_lock_lab/p1_kitchen", "id": "p1_kitchen", "start": 0.0, "end": 10.8 },
+    { "scene": "child_lock_lab/p3_blueprint", "id": "p3_blueprint", "start": 10.0, "end": 20.4 },
+    { "scene": "child_lock_lab/p2_booth", "id": "p2_booth", "start": 20.4, "end": 31.4 },
+    { "scene": "child_lock_lab/p4_override", "id": "p4_override", "start": 31.4, "end": 41.6 },
+    { "scene": "child_lock_lab/p5_tasks", "id": "p5_tasks", "start": 41.6, "end": 52.2 },
+    { "scene": "child_lock_lab/p6_keyway", "id": "p6_keyway", "start": 51.8, "end": 62.0 },
+    { "scene": "child_lock_lab/p7_stairs", "id": "p7_stairs", "start": 61.2, "end": 72.0 }
+  ],
+  "transitions": [
+    { "id": "t1-draft-over", "transition": "draft_over", "from": "p1_kitchen", "to": "p3_blueprint", "at": 10.0, "dur": 0.8 },
+    { "id": "t2-whip-smear", "transition": "whip_smear", "from": "p5_tasks", "to": "p6_keyway", "at": 51.8, "dur": 0.4 },
+    { "id": "t3-light-wipe", "transition": "light_wipe", "from": "p6_keyway", "to": "p7_stairs", "at": 61.2, "dur": 0.8 }
+  ]
+}

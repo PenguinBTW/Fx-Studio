@@ -1,0 +1,100 @@
+[
+  {
+    "at": 0.0,
+    "set": "ranks",
+    "power": 4,
+    "action": "65 mm chest close-up in motion, one turn of a head. Retreat on empire to show the long ranked hall, stencilled concrete and the first sweep of light.",
+    "sound": "Count the line"
+  },
+  {
+    "at": 5.366666666666666,
+    "set": "ranks",
+    "power": 3,
+    "action": "38 mm oblique crane up the rows. The architecture and march agree too perfectly for sci-fi. Find the orange head again.",
+    "sound": "Count the line"
+  },
+  {
+    "at": 10.333333333333334,
+    "set": "intake",
+    "power": 4,
+    "action": "85 mm, slam in on face. A faceplate and its bright reflection come within inches, no eyes anywhere.",
+    "sound": "Count the line"
+  },
+  {
+    "at": 12.833333333333334,
+    "set": "intake",
+    "power": 2,
+    "action": "45 mm draw down to a human mould. Slide the covers apart on born. The assigned suit is already wired to its plinth.",
+    "sound": "Count the line"
+  },
+  {
+    "at": 16.433333333333334,
+    "set": "intake",
+    "power": 4,
+    "action": "72 mm orbit from the branching intake as light travels down the hoses to both shoulders. The head drops on obey.",
+    "sound": "The intake"
+  },
+  {
+    "at": 21.033333333333335,
+    "set": "field",
+    "power": 3,
+    "action": "48 mm low glide through amber harvest heads to a single worker in a narrow bay. Grain arcs at farmer.",
+    "sound": "The intake"
+  },
+  {
+    "at": 25.333333333333332,
+    "set": "field",
+    "power": 4,
+    "action": "68 mm close inspection. Sections separate outwards at stripped away. Keep the person intact as the specialised carrier locks in.",
+    "sound": "The intake"
+  },
+  {
+    "at": 29.133333333333333,
+    "set": "field",
+    "power": 3,
+    "action": "44 mm withdraw through working rows. The plates lock into six sockets and leave the worker wired to the trough.",
+    "sound": "The intake"
+  },
+  {
+    "at": 33.96666666666667,
+    "set": "vault",
+    "power": 4,
+    "action": "50 mm near axial field of round shutters. Seal in ranks as the percent is spoken, one warm aperture among cold black centres.",
+    "sound": "One warm seed"
+  },
+  {
+    "at": 41.15,
+    "set": "vault",
+    "power": 2,
+    "action": "82 mm move through the rings towards the one protected golden seed; a guarded wall, not a statistic billboard.",
+    "sound": "One warm seed"
+  },
+  {
+    "at": 46.68333333333333,
+    "set": "ranks",
+    "power": 3,
+    "action": "40 mm tracking return. Everyone else keeps marching. Hero halts on listening then steps to the side.",
+    "sound": "The missing step"
+  },
+  {
+    "at": 52.11666666666667,
+    "set": "intake",
+    "power": 5,
+    "action": "92 mm, find the same collar again. Crimson replaces amber and a row of contacts closes.",
+    "sound": "The missing step"
+  },
+  {
+    "at": 55.8,
+    "set": "ranks",
+    "power": 5,
+    "action": "43 mm crane nearly overhead. The orange mark leaves its line, neighbours signal outward then inward.",
+    "sound": "The missing step"
+  },
+  {
+    "at": 58.03333333333333,
+    "set": "tissue",
+    "power": 2,
+    "action": "Macro withdrawal on trigger. The gridded architecture softens into membranes and one nucleus folds in; leave a silent visual clue.",
+    "sound": "The missing step"
+  }
+]

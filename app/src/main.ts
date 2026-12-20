@@ -38,6 +38,7 @@ async function boot() {
   engine.project = activeProjectName(PROJECT);
   engine.transitions = makeTransitions(PROJECT);
   engine.trimToTimeline = Boolean(loadManifest(PROJECT).trimToTimeline);
+  { const m = loadManifest(PROJECT); engine.transparentGaps = Boolean(m.transparent || m.footage); }
   await engine.init(onlySet ? (e) => onlySet.has(e.id) || (Boolean(e.file) && onlySet.has(e.file!)) : undefined);
   TIMELINE = engine.timeline;
   if (EXPORT) { exposeFxStats(engine.renderer); setupExport(); }
@@ -145,7 +146,7 @@ function setupExport() {
     currentTime: 0,
     timeline: TIMELINE.map(({ id, start, end }) => ({ id, start, end })),
     /** Render a single frame at t (seeks as needed). */
-    still(t: number, samples: number | AdaptiveSampling = 1, shutter = 0.5) { return engine.render(t, 1 / 60, true, samples, shutter); },
+    async still(t: number, samples: number | AdaptiveSampling = 1, shutter = 0.5) { await engine.prepare(t - 1 / 30, t + 1 / 60); return engine.render(t, 1 / 60, true, samples, shutter); },
     /** The last rendered frame as a full-resolution (PW x PH) PNG. If wsUrl is given, streams binary PNG over WebSocket; otherwise returns base64. */
     async png(wsUrl?: string) {
       const px = await engine.readPixelsAsync(), row = PW * 4;
@@ -186,7 +187,7 @@ function setupExport() {
       const buf = new Uint8Array(PW * PH * 4);
       // warm-up: render one frame before the range so the first frame is sequential for stateful scenes
       const S = opts.samples ?? 1, SH = opts.shutter ?? 0.5;
-      if (n0 > 0) engine.render((n0 - 1) * dt, dt, false, typeof S === 'number' ? S : 1, SH);
+      if (n0 > 0) { await engine.prepare((n0 - 2) * dt, n0 * dt); engine.render((n0 - 1) * dt, dt, false, typeof S === 'number' ? S : 1, SH); }
       if (opts.probe) {
         bridge.probe = true;
         bridge.textProbes = [];
@@ -199,6 +200,7 @@ function setupExport() {
         bridge.currentFrameIdx = frameIdx;
         bridge.currentTime = curT;
         const a = performance.now();
+        await engine.prepare(curT - dt, curT + dt * 0.5);
         const k = engine.render(curT, dt, false, S, SH);
         used[k] = (used[k] ?? 0) + 1;
         await engine.readPixelsAsync(buf);

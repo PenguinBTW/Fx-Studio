@@ -1,0 +1,7 @@
+{
+  "project":"accidentally_short", "title":"Accidentally | One scoop for two",
+  "size":[1080,1920], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"accidentally/film","id":"sundae","start":0,"end":44,"params":{"short":true}}],
+  "transitions":[]
+}

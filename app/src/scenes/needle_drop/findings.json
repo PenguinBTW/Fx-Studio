@@ -1,0 +1,14 @@
+{
+  "project": "needle_drop",
+  "audit": ".fx/captures/needle_drop/approved",
+  "waivers": {
+    "F12-0-1198-001": "The swatches describe the unlit enamel and paper. Keep the amber shop shadows and their shift to cool garden daylight.",
+    "F15-305-317-001": "The speaker rims and tuning marks move laterally as the camera leaves the radio. Retain the fine circular detail with 4K downsampling.",
+    "F15-363-388-002": "The five ruled lines of music unroll across the record sleeves. Keep the lines separate; use four temporal samples for the movement.",
+    "F15-397-447-003": "The note stems travel down a pitched stave during the pan. Preserve the connection to the four sung words with temporal and spatial supersampling.",
+    "F09-523-538-001": "Keep her head turn quiet so the listener can follow the last notes into the earcup before the plunge.",
+    "F15-578-600-004": "The concentric rings expand past the lens. Keep the fine gold trim continuous into the garden with 4K sampling.",
+    "F09-632-647-002": "Decelerate rather than shake as the two figures come into focus on the bridge.",
+    "F15-997-1073-005": "Keep the moving leaves, staff and vinyl grooves legible during the scale reveal. Resolve the fine geometry at twice the delivery resolution."
+  }
+}

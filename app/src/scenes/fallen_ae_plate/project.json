@@ -1,0 +1,14 @@
+{
+  "project": "fallen_ae_plate",
+  "title": "fallen_intro: After Effects breakdown pass (plate)",
+  "size": [1920, 1080],
+  "fps": 60,
+  "audio": "audio/tongue_tied_padded.mp3",
+  "audioOffset": 6.6006,
+  "audioFadeOut": 0.3,
+  "trimToTimeline": true,
+  "entries": [
+    { "scene": "fallen_ae_plate/pass", "id": "pass", "start": 0, "end": 99.1 }
+  ],
+  "transitions": []
+}

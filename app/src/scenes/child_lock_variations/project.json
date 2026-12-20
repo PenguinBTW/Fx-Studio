@@ -1,0 +1,372 @@
+{
+  "project": "child_lock_variations",
+  "title": "Child Lock: same beats, many looks",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x00_room_shadow",
+      "start": 0,
+      "end": 7.0,
+      "params": {
+        "part": "room",
+        "look": "shadow",
+        "frame": "theatre",
+        "label": "VARIATION \u00b7 SCREAMING IN AN EMPTY ROOM",
+        "style": "look: shadow (theatre)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x01_room_chalk",
+      "start": 7.0,
+      "end": 14.0,
+      "params": {
+        "part": "room",
+        "look": "chalk",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 SCREAMING IN AN EMPTY ROOM",
+        "style": "look: chalk (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x02_room_cyanotype",
+      "start": 14.0,
+      "end": 21.0,
+      "params": {
+        "part": "room",
+        "look": "cyanotype",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 SCREAMING IN AN EMPTY ROOM",
+        "style": "look: cyanotype (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x03_words_shadow",
+      "start": 21.0,
+      "end": 28.5,
+      "params": {
+        "part": "words",
+        "look": "shadow",
+        "frame": "theatre",
+        "label": "VARIATION \u00b7 YOU CAN'T TELL YOUR BODY",
+        "style": "look: shadow (theatre)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x04_words_darkroom",
+      "start": 28.5,
+      "end": 36.0,
+      "params": {
+        "part": "words",
+        "look": "darkroom",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 YOU CAN'T TELL YOUR BODY",
+        "style": "look: darkroom (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x05_words_neon",
+      "start": 36.0,
+      "end": 43.5,
+      "params": {
+        "part": "words",
+        "look": "neon",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 YOU CAN'T TELL YOUR BODY",
+        "style": "look: neon (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x06_words_riso",
+      "start": 43.5,
+      "end": 51.0,
+      "params": {
+        "part": "words",
+        "look": "riso",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 YOU CAN'T TELL YOUR BODY",
+        "style": "look: riso (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x07_passenger_shadow",
+      "start": 51.0,
+      "end": 58.0,
+      "params": {
+        "part": "passenger",
+        "look": "shadow",
+        "frame": "theatre",
+        "label": "VARIATION \u00b7 A PASSENGER, NOT A DRIVER",
+        "style": "look: shadow (theatre)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x08_passenger_chalk",
+      "start": 58.0,
+      "end": 65.0,
+      "params": {
+        "part": "passenger",
+        "look": "chalk",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 A PASSENGER, NOT A DRIVER",
+        "style": "look: chalk (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x09_passenger_cyanotype",
+      "start": 65.0,
+      "end": 72.0,
+      "params": {
+        "part": "passenger",
+        "look": "cyanotype",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 A PASSENGER, NOT A DRIVER",
+        "style": "look: cyanotype (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x10_heart_shadow",
+      "start": 72.0,
+      "end": 80.5,
+      "params": {
+        "part": "heart",
+        "look": "shadow",
+        "frame": "theatre",
+        "label": "VARIATION \u00b7 FALL ASLEEP AND IT STOPS",
+        "style": "look: shadow (theatre)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x11_heart_darkroom",
+      "start": 80.5,
+      "end": 89.0,
+      "params": {
+        "part": "heart",
+        "look": "darkroom",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 FALL ASLEEP AND IT STOPS",
+        "style": "look: darkroom (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x12_heart_neon",
+      "start": 89.0,
+      "end": 97.5,
+      "params": {
+        "part": "heart",
+        "look": "neon",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 FALL ASLEEP AND IT STOPS",
+        "style": "look: neon (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x13_heart_riso",
+      "start": 97.5,
+      "end": 106.0,
+      "params": {
+        "part": "heart",
+        "look": "riso",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 FALL ASLEEP AND IT STOPS",
+        "style": "look: riso (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x14_checklist_shadow",
+      "start": 106.0,
+      "end": 113.5,
+      "params": {
+        "part": "checklist",
+        "look": "shadow",
+        "frame": "theatre",
+        "label": "VARIATION \u00b7 MANUAL CONTROL = A CHECKLIST",
+        "style": "look: shadow (theatre)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x15_checklist_chalk",
+      "start": 113.5,
+      "end": 121.0,
+      "params": {
+        "part": "checklist",
+        "look": "chalk",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 MANUAL CONTROL = A CHECKLIST",
+        "style": "look: chalk (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x16_checklist_cyanotype",
+      "start": 121.0,
+      "end": 128.5,
+      "params": {
+        "part": "checklist",
+        "look": "cyanotype",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 MANUAL CONTROL = A CHECKLIST",
+        "style": "look: cyanotype (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x17_cord_shadow",
+      "start": 128.5,
+      "end": 136.0,
+      "params": {
+        "part": "cord",
+        "look": "shadow",
+        "frame": "theatre",
+        "label": "VARIATION \u00b7 A NARROW DOOR THAT CAN'T MISFIRE",
+        "style": "look: shadow (theatre)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x18_cord_darkroom",
+      "start": 136.0,
+      "end": 143.5,
+      "params": {
+        "part": "cord",
+        "look": "darkroom",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 A NARROW DOOR THAT CAN'T MISFIRE",
+        "style": "look: darkroom (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x19_cord_neon",
+      "start": 143.5,
+      "end": 151.0,
+      "params": {
+        "part": "cord",
+        "look": "neon",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 A NARROW DOOR THAT CAN'T MISFIRE",
+        "style": "look: neon (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x20_cord_riso",
+      "start": 151.0,
+      "end": 158.5,
+      "params": {
+        "part": "cord",
+        "look": "riso",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 A NARROW DOOR THAT CAN'T MISFIRE",
+        "style": "look: riso (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x21_blink_shadow",
+      "start": 158.5,
+      "end": 165.0,
+      "params": {
+        "part": "blink",
+        "look": "shadow",
+        "frame": "theatre",
+        "label": "VARIATION \u00b7 TRY NOT TO BLINK",
+        "style": "look: shadow (theatre)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x22_blink_chalk",
+      "start": 165.0,
+      "end": 171.5,
+      "params": {
+        "part": "blink",
+        "look": "chalk",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 TRY NOT TO BLINK",
+        "style": "look: chalk (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x23_blink_cyanotype",
+      "start": 171.5,
+      "end": 178.0,
+      "params": {
+        "part": "blink",
+        "look": "cyanotype",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 TRY NOT TO BLINK",
+        "style": "look: cyanotype (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x24_fork_shadow",
+      "start": 178.0,
+      "end": 185.5,
+      "params": {
+        "part": "fork",
+        "look": "shadow",
+        "frame": "theatre",
+        "label": "VARIATION \u00b7 THE FORK",
+        "style": "look: shadow (theatre)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x25_fork_darkroom",
+      "start": 185.5,
+      "end": 193.0,
+      "params": {
+        "part": "fork",
+        "look": "darkroom",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 THE FORK",
+        "style": "look: darkroom (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x26_fork_neon",
+      "start": 193.0,
+      "end": 200.5,
+      "params": {
+        "part": "fork",
+        "look": "neon",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 THE FORK",
+        "style": "look: neon (full frame)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "x27_fork_riso",
+      "start": 200.5,
+      "end": 208.0,
+      "params": {
+        "part": "fork",
+        "look": "riso",
+        "frame": "flat",
+        "label": "VARIATION \u00b7 THE FORK",
+        "style": "look: riso (full frame)"
+      }
+    }
+  ],
+  "transitions": []
+}

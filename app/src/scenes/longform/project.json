@@ -1,0 +1,21 @@
+{
+ "project": "longform",
+ "title": "I tried making edits with just an AI (talking timeline)",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 60,
+ "entries": [
+  {
+   "scene": "longform/lf",
+   "id": "lf",
+   "start": 0,
+   "end": 271.52
+  }
+ ],
+ "transitions": [],
+ "audio": "audio/vo_padded.wav",
+ "audioOffset": 0,
+ "trimToTimeline": true
+}

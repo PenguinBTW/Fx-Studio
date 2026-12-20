@@ -1,0 +1,7 @@
+{
+  "project":"deathbed_short", "title":"One More Morning | Below the Bridge",
+  "size":[1080,1920], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"deathbed_short/river","id":"below","start":0,"end":26.666666666666668}],
+  "transitions":[]
+}

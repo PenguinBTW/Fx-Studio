@@ -1,3 +1,4 @@
+// Don't forget to ground yourself when its time USE THE SKILL and REREAD IT ALL
 // Text probe analysis: runs, lyric join, slots, collisions, clipping.
 import { CONFIG, type TextProbeRecord, type TextRun, type TextSlot } from './config';
 
@@ -108,16 +109,17 @@ export function analyzeTextProbes(
           for (const ar of candidates) {
             if (claimedInFrame.has(ar)) continue;
 
-          const lastRec = ar.records[ar.records.length - 1]!;
-          // Allow a small gap (gap <= 2) to prevent transient frame drops from splitting runs
-          if (ar.normalizedText === norm && ar.normalizedText !== "" && fIdx >= lastRec.frameIdx + 1 && fIdx <= lastRec.frameIdx + 2) {
-            const d = Math.hypot(rec.cx - lastRec.cx, rec.cy - lastRec.cy);
-            if (d < minDist) {
-              minDist = d;
-              bestRun = ar;
+            const lastRec = ar.records[ar.records.length - 1]!;
+            // Allow a dropped probe within a layer, but don't join separate
+            // sculptures that spell the same word on consecutive beats.
+            if (lastRec.layerId === rec.layerId && fIdx >= lastRec.frameIdx + 1 && fIdx <= lastRec.frameIdx + 2) {
+              const d = Math.hypot(rec.cx - lastRec.cx, rec.cy - lastRec.cy);
+              if (d < minDist) {
+                minDist = d;
+                bestRun = ar;
+              }
             }
           }
-        }
         }
       }
 
@@ -249,12 +251,17 @@ export function analyzeTextProbes(
     });
   }
 
-  // Filter words to the window (with 1s padding)
-  const targetWords = allWords.filter((w) => w.end >= windowFrom - 0.2 && w.start <= windowTo + 0.2);
+  // Streamed samples are on the frame grid, with an exclusive end. Don't
+  // score a word in a neighbouring chunk that contains none of its frames.
+  const firstFrame = Math.round(windowFrom * fps), endFrame = Math.round(windowTo * fps);
+  const atOrAfter = (t: number) => Math.ceil(t * fps - 1e-8);
 
   // Lyric join
   const wordMetrics: WordSyncMetric[] = [];
-  for (const tw of targetWords) {
+  for (const tw of allWords) {
+    const start = Math.max(firstFrame, atOrAfter(tw.start));
+    const end = Math.min(endFrame, atOrAfter(tw.end));
+    if (start >= end) continue;
     const normWord = normalizeText(tw.w);
     const normLine = normalizeText(tw.lineText);
 
@@ -262,13 +269,14 @@ export function analyzeTextProbes(
     let matchedRun: TextRun | null = null;
     let matchType: 'word' | 'line' | 'none' = 'none';
 
+    // In repeated calls several identical words can fall in the tolerance
+    // window. Match the nearest entrance, not always the first refrain.
     for (const r of runs) {
-      if (Math.abs(r.first_t - tw.start) <= 1.0) {
-        if (r.normalizedText === normWord) {
-          matchedRun = r;
-          matchType = 'word';
-          break;
-        }
+      const delta = Math.abs(r.first_t - Math.max(tw.start, windowFrom));
+      if (delta <= 1 && r.normalizedText === normWord &&
+          (!matchedRun || delta < Math.abs(matchedRun.first_t - Math.max(tw.start, windowFrom)))) {
+        matchedRun = r;
+        matchType = 'word';
       }
     }
 
@@ -289,10 +297,7 @@ export function analyzeTextProbes(
     let peakH = 0, meanH = 0, travel = 0, clip = 0;
     let visibleSungCount = 0;
 
-    // Denominator = overlap of sung window with analysis window (edge-truncated words
-    // can never reach 100% otherwise → spurious F01).
-    const overlapStart = Math.max(tw.start, windowFrom), overlapEnd = Math.min(tw.end, windowTo);
-    const totalSungFrames = Math.max(1, Math.round(Math.max(0, overlapEnd - overlapStart) * fps) + 1);
+    const totalSungFrames = end - start;
 
     if (matchedRun) {
       firstVis = matchedRun.first_t;
@@ -305,7 +310,8 @@ export function analyzeTextProbes(
       const visibleFrames = new Set<number>();
       let maxSungClip = 0;
       for (const rec of matchedRun.records) {
-        if (rec.t >= tw.start && rec.t <= tw.end && rec.globalAlpha > 0.15) {
+        const frame = Math.round(rec.t * fps);
+        if (frame >= start && frame < end && rec.globalAlpha > 0.15) {
           visibleFrames.add(rec.frameIdx);
           const area = Math.max(1, rec.w * rec.h);
           const inW = Math.max(0, Math.min(rec.bbox[2], 1920) - Math.max(rec.bbox[0], 0));

@@ -1,0 +1,6 @@
+{
+  "project":"needle_drop","title":"Side A | Stereo Hearts",
+  "size":[1920,1080],"fps":60,"audio":"audio/film.wav","trimToTimeline":true,
+  "entries":[{"id":"sideA","scene":"needle_drop/film","start":0,"end":12}],
+  "transitions":[]
+}

@@ -1,0 +1,7 @@
+{
+  "project":"deathbed", "title":"One More Morning",
+  "size":[1920,1080], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"deathbed/film","id":"morning","start":0,"end":133.33333333333334}],
+  "transitions":[]
+}

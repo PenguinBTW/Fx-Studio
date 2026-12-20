@@ -1,0 +1,10 @@
+{
+  "project": "last_dumpling",
+  "title": "The Last Dumpling | Story Reel",
+  "size": [1080, 1920],
+  "fps": 60,
+  "audio": "audio/counter.wav",
+  "trimToTimeline": true,
+  "entries": [{"scene": "last_dumpling/counter", "id": "counter", "start": 0, "end": 18}],
+  "transitions": []
+}

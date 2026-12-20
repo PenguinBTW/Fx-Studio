@@ -1,0 +1,19 @@
+{
+  "project": "warhook",
+  "title": "In this town, we prepare for war (full Short, 9:16)",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "warhook/film",
+      "id": "film",
+      "start": 0,
+      "end": 49.045
+    }
+  ],
+  "transitions": []
+}

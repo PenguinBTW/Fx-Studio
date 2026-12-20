@@ -1,0 +1,498 @@
+{
+  "title": "Five days. Thirty years.",
+  "duration": 57,
+  "stock": "register",
+  "shots": [
+    {
+      "at": 0,
+      "set": "ledger",
+      "id": "south",
+      "mm": 68,
+      "power": 4,
+      "action": "Land on a South Sudan folio with a turning date leaf.",
+      "anchor": "One new",
+      "index": 0,
+      "cue": "One new nation got into the"
+    },
+    {
+      "at": 1.65,
+      "set": "ledger",
+      "id": "calendar",
+      "mm": 53,
+      "power": 4,
+      "action": "Roll the leaves from 9 to 14 July and close the green admission seal.",
+      "anchor": "United",
+      "index": 6,
+      "cue": "United Nations in five days."
+    },
+    {
+      "at": 4.05,
+      "set": "ledger",
+      "id": "north",
+      "mm": 74,
+      "power": 3,
+      "action": "Change the file to Somaliland. Same hole, missing seal.",
+      "anchor": "Another",
+      "index": 11,
+      "cue": "Another peaceful democracy"
+    },
+    {
+      "at": 6.016666666666667,
+      "set": "ledger",
+      "id": "wait",
+      "mm": 48,
+      "power": 4,
+      "action": "The top stack accumulates years under a brass clasp.",
+      "anchor": "right across",
+      "index": 14,
+      "cue": "right across the same continent has been locked outside for"
+    },
+    {
+      "at": 9.7,
+      "set": "ledger",
+      "id": "decades",
+      "mm": 84,
+      "power": 5,
+      "action": "Push to the unfilled membership line.",
+      "anchor": "over thirty",
+      "index": 24,
+      "cue": "over thirty years."
+    },
+    {
+      "at": 11.35,
+      "set": "ledger",
+      "id": "july",
+      "mm": 59,
+      "power": 3,
+      "action": "Return to the July page; underline the independence date.",
+      "anchor": "In twenty",
+      "index": 27,
+      "cue": "In twenty eleven, South Sudan"
+    },
+    {
+      "at": 13.4,
+      "set": "ledger",
+      "id": "admitted",
+      "mm": 74,
+      "power": 3,
+      "action": "Drive the green seal down. The page reads admitted.",
+      "anchor": "became",
+      "index": 32,
+      "cue": "became an official country almost overnight,"
+    },
+    {
+      "at": 16.333333333333332,
+      "set": "ledger",
+      "id": "war",
+      "mm": 53,
+      "power": 4,
+      "action": "A hairline seam runs across the page but leaves the seal intact.",
+      "anchor": "despite",
+      "index": 38,
+      "cue": "despite decades of brutal civil war and instability."
+    },
+    {
+      "at": 20.2,
+      "set": "street",
+      "id": "town",
+      "mm": 54,
+      "power": 4,
+      "action": "Match the seal to a flag and blue awning. Tilt down into the market.",
+      "anchor": "Meanwhile",
+      "index": 46,
+      "cue": "Meanwhile, Somaliland has run its own"
+    },
+    {
+      "at": 22.75,
+      "set": "civic",
+      "id": "vote",
+      "mm": 55,
+      "power": 4,
+      "action": "Follow one marked paper into a ballot slot.",
+      "anchor": "elections",
+      "index": 52,
+      "cue": "elections,"
+    },
+    {
+      "at": 23.65,
+      "set": "civic",
+      "id": "notes",
+      "mm": 71,
+      "power": 4,
+      "action": "A fan of shillings opens over the table.",
+      "anchor": "currency",
+      "index": 53,
+      "cue": "currency,"
+    },
+    {
+      "at": 24.533333333333335,
+      "set": "civic",
+      "id": "cover",
+      "mm": 58,
+      "power": 3,
+      "action": "The green travel document closes onto the notes.",
+      "anchor": "passports",
+      "index": 54,
+      "cue": "passports, and relative"
+    },
+    {
+      "at": 25.833333333333332,
+      "set": "street",
+      "id": "flag",
+      "mm": 69,
+      "power": 3,
+      "action": "Rise from an occupied street to the flag.",
+      "anchor": "peace",
+      "index": 57,
+      "cue": "peace since the nineties..."
+    },
+    {
+      "at": 27.916666666666668,
+      "set": "atlas",
+      "id": "erase",
+      "mm": 49,
+      "power": 4,
+      "action": "Lift the small paper name away; the coastline remains.",
+      "anchor": "and almost",
+      "index": 61,
+      "cue": "and almost every map on Earth pretends it isn't there."
+    },
+    {
+      "at": 31.05,
+      "set": "ledger",
+      "id": "blank",
+      "mm": 73,
+      "power": 2,
+      "action": "Rack to the still-empty signature line.",
+      "anchor": "Why",
+      "index": 71,
+      "cue": "Why? Not because Somaliland failed some test."
+    },
+    {
+      "at": 34.016666666666666,
+      "set": "ledger",
+      "id": "nib",
+      "mm": 83,
+      "power": 5,
+      "action": "Bring a fountain pen nib to the paper and wait.",
+      "anchor": "One single",
+      "index": 78,
+      "cue": "One single signature."
+    },
+    {
+      "at": 35.8,
+      "set": "ledger",
+      "id": "sign",
+      "mm": 62,
+      "power": 3,
+      "action": "Trace wet ink under the parent state. Show the signed deal.",
+      "anchor": "Sudan's",
+      "index": 81,
+      "cue": "Sudan's government signed a deal letting South Sudan go."
+    },
+    {
+      "at": 39.78333333333333,
+      "set": "ledger",
+      "id": "unsigned",
+      "mm": 75,
+      "power": 3,
+      "action": "A matching pen stops above the other form and lifts. Leave the blank intact.",
+      "anchor": "Somalia",
+      "index": 90,
+      "cue": "Somalia never signed off on Somaliland."
+    },
+    {
+      "at": 42.86666666666667,
+      "set": "council",
+      "id": "atlas",
+      "mm": 45,
+      "power": 3,
+      "action": "Pull out from Africa on the council atlas.",
+      "anchor": "And because",
+      "index": 96,
+      "cue": "And because almost every country on Earth"
+    },
+    {
+      "at": 45.36666666666667,
+      "set": "valley",
+      "id": "sides",
+      "mm": 63,
+      "power": 4,
+      "action": "Tilt into a small village split between two inks.",
+      "anchor": "has its",
+      "index": 103,
+      "cue": "has its own breakaway regions it never wants to lose,"
+    },
+    {
+      "at": 49.0,
+      "set": "ledger",
+      "id": "close",
+      "mm": 49,
+      "power": 4,
+      "action": "Close the bound register under the shackle.",
+      "anchor": "the whole",
+      "index": 113,
+      "cue": "the whole club backs the lock."
+    },
+    {
+      "at": 50.96666666666667,
+      "set": "ledger",
+      "id": "outside",
+      "mm": 76,
+      "power": 2,
+      "action": "Keep the waiting Somaliland file in focus beyond the seal.",
+      "anchor": "The place",
+      "index": 119,
+      "cue": "The place that works isn't allowed in."
+    },
+    {
+      "at": 53.516666666666666,
+      "set": "ledger",
+      "id": "inside",
+      "mm": 58,
+      "power": 2,
+      "action": "Return to a filed Somalia entry. Match the corner of the leaf to July.",
+      "anchor": "The place",
+      "index": 126,
+      "cue": "The place that doesn't... never left."
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "hit": 0.0407,
+      "end": 1.5407,
+      "text": "FIVE DAYS",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 1.6224,
+      "hit": 1.6974,
+      "end": 3.1974,
+      "text": "UNITED NATIONS",
+      "hits": [
+        1.6974,
+        2.1974
+      ]
+    },
+    {
+      "start": 4.0148,
+      "hit": 4.0898,
+      "end": 5.5898,
+      "text": "ANOTHER NATION",
+      "hits": [
+        4.0898,
+        null
+      ]
+    },
+    {
+      "start": 5.989,
+      "hit": 6.064,
+      "end": 7.564,
+      "text": "LOCKED OUT",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 9.664000000000001,
+      "hit": 9.739,
+      "end": 11.239,
+      "text": "OVER 30 YEARS",
+      "hits": [
+        9.739,
+        null,
+        10.514
+      ]
+    },
+    {
+      "start": 11.3156,
+      "hit": 11.3906,
+      "end": 12.8906,
+      "text": "2011",
+      "hits": [
+        null
+      ]
+    },
+    {
+      "start": 13.3734,
+      "hit": 13.4484,
+      "end": 14.9484,
+      "text": "SOUTH SUDAN",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 16.2984,
+      "hit": 16.3734,
+      "end": 17.8734,
+      "text": "CIVIL WAR",
+      "hits": [
+        18.0484,
+        18.3734
+      ]
+    },
+    {
+      "start": 20.1734,
+      "hit": 20.2484,
+      "end": 21.7484,
+      "text": "SOMALILAND",
+      "hits": [
+        21.1984
+      ]
+    },
+    {
+      "start": 22.7234,
+      "hit": 22.7984,
+      "end": 23.6234,
+      "text": "ELECTIONS",
+      "hits": [
+        22.7984
+      ]
+    },
+    {
+      "start": 23.6234,
+      "hit": 23.6984,
+      "end": 24.4984,
+      "text": "CURRENCY",
+      "hits": [
+        23.6984
+      ]
+    },
+    {
+      "start": 24.4984,
+      "hit": 24.5734,
+      "end": 25.8104,
+      "text": "PASSPORTS",
+      "hits": [
+        24.5734
+      ]
+    },
+    {
+      "start": 25.8104,
+      "hit": 25.8854,
+      "end": 27.3854,
+      "text": "SINCE THE 90s",
+      "hits": [
+        26.2104,
+        26.4354,
+        null
+      ]
+    },
+    {
+      "start": 27.895400000000002,
+      "hit": 27.9704,
+      "end": 29.4704,
+      "text": "ON THE MAP?",
+      "hits": [
+        29.0704,
+        null,
+        28.8204
+      ]
+    },
+    {
+      "start": 31.0166,
+      "hit": 31.0916,
+      "end": 32.5916,
+      "text": "WHY?",
+      "hits": [
+        31.0916
+      ]
+    },
+    {
+      "start": 33.995099999999994,
+      "hit": 34.0701,
+      "end": 35.5701,
+      "text": "ONE SIGNATURE",
+      "hits": [
+        34.0701,
+        34.8384
+      ]
+    },
+    {
+      "start": 35.7773,
+      "hit": 35.8523,
+      "end": 37.3523,
+      "text": "SUDAN",
+      "hits": [
+        null
+      ]
+    },
+    {
+      "start": 39.7513,
+      "hit": 39.8263,
+      "end": 40.5513,
+      "text": "SOMALIA",
+      "hits": [
+        39.8263
+      ]
+    },
+    {
+      "start": 40.5513,
+      "hit": 40.6263,
+      "end": 42.1263,
+      "text": "NO SIGN-OFF",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 42.8307,
+      "hit": 42.9057,
+      "end": 44.4057,
+      "text": "THE WHOLE CLUB",
+      "hits": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "start": 45.3441,
+      "hit": 45.4191,
+      "end": 46.9191,
+      "text": "BREAKAWAY REGIONS",
+      "hits": [
+        46.1691,
+        46.7691
+      ]
+    },
+    {
+      "start": 48.9691,
+      "hit": 49.0441,
+      "end": 50.5441,
+      "text": "BACKS THE LOCK",
+      "hits": [
+        49.8691,
+        49.0441,
+        50.3191
+      ]
+    },
+    {
+      "start": 50.9329,
+      "hit": 51.0079,
+      "end": 52.5079,
+      "text": "OUTSIDE",
+      "hits": [
+        null
+      ]
+    },
+    {
+      "start": 53.482499999999995,
+      "hit": 53.5575,
+      "end": 55.0575,
+      "text": "NEVER LEFT",
+      "hits": [
+        54.846,
+        55.121
+      ]
+    }
+  ]
+}

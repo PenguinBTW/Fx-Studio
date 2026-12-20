@@ -1,0 +1,11 @@
+{
+  "project": "losertower",
+  "title": "Loser - The Tower (engine voxel stress test, 57.33-87.69)",
+  "size": [1920, 1080],
+  "fps": 60,
+  "audio": "audio/song.mp3",
+  "audioOffset": 0,
+  "trimToTimeline": true,
+  "entries": [{ "scene": "losertower/tower", "id": "tower", "start": 57.33, "end": 87.69 }],
+  "transitions": []
+}

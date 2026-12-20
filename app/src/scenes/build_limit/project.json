@@ -1,0 +1,14 @@
+{
+  "project":"build_limit","title":"BUILD LIMIT | Can't Hold Us",
+  "size":[1920,1080],"fps":60,"audio":"audio/film.wav","trimToTimeline":true,
+  "entries":[
+    {"id":"kick","scene":"build_limit/film","start":0,"end":6.72},
+    {"id":"pulse","scene":"build_limit/film","start":6.09,"end":11.18},
+    {"id":"teeth","scene":"build_limit/film","start":10.31,"end":25.94},
+    {"id":"hand","scene":"build_limit/film","start":24.57,"end":39.52},
+    {"id":"flight","scene":"build_limit/film","start":38.53,"end":51.84},
+    {"id":"orbit","scene":"build_limit/film","start":50.76,"end":65.4},
+    {"id":"limit","scene":"build_limit/film","start":64.56,"end":79}
+  ],
+  "transitions":[]
+}

@@ -1,12 +1,13 @@
+// Don't forget to ground yourself when its time USE THE SKILL and REREAD IT ALL
 import { parseOnionArgs } from './visual/onion';
 import { parseGodViewArgs } from './visual/godview';
 import { parseStitchArgs } from './visual/stitch';
 import { parseCompareArgs } from './visual/compare';
-import { computeSobelEdges, computePhaseCorrelationFlow } from './motion/pixel-metrics';
+import { computeSobelEdges, computePhaseCorrelationFlow, downscaleFrame } from './motion/pixel-metrics';
 import { evaluateFlags } from './motion/flags';
 import { generateFramesCsv } from './motion/report';
 import { CONFIG, type FrameMetrics, type CalibrationData } from './motion/config';
-import type { TextAnalysisResult } from './motion/text-analyzer';
+import { analyzeTextProbes, type TextAnalysisResult } from './motion/text-analyzer';
 
 console.log('=== RUNNING VISUAL INSTRUMENTS & CALIBRATED TELEMETRY TEST SUITE ===\n');
 
@@ -160,6 +161,24 @@ for (let y = 0; y < h; y++) {
 }
 const texturedFlow = computePhaseCorrelationFlow(texturedLuma2, texturedLuma1, 60, w, h);
 assert(texturedFlow.invalid !== true, 'Textured frame returns valid flow without invalid flag');
+
+const portrait = new Uint8Array(5 * 9 * 4);
+portrait[4 * 5 * 8] = 255;
+portrait[4 * 4 + 1] = 240;
+const scaled = downscaleFrame(portrait, 5, 9, 3, 5);
+assert(scaled[0] === 255 && scaled[4 * 14 + 1] === 60, 'Non-integral portrait downscale includes both extreme corners and flips Y');
+
+const repeat = Array.from({ length: 24 }, (_, i) => ({
+  frameIdx: i, t: 2 + i / 60, text: 'go', layerId: i < 12 ? 'first' : 'second',
+  fontFamily: 'bold', fontPx: 96, globalAlpha: 1, fillStyle: '#fff',
+  bbox: [600, 150, 800, 250] as [number, number, number, number],
+  w: 200, h: 100, cx: 700, cy: 200, hPct: 9.26,
+}));
+const refrain = analyzeTextProbes(repeat, { lines: [{ text: 'go go go', words: [
+  { w: 'go', start: 1.8, end: 2.2 }, { w: 'go', start: 2.2, end: 2.4 }, { w: 'go', start: 2.4, end: 2.6 },
+] }] }, 2, 2.4, 60);
+assert(refrain.words.length === 2 && refrain.words[1]!.first_visible === 2.2, 'Repeated words keep distinct onsets; the next chunk is excluded');
+assert(refrain.words.every(word => word.visible_during_sung_pct === 100), 'A fully-covered clipped window scores 100 percent');
 
 // -------------------------------------------------------------
 // 5. Flag Evaluation Engine (F01–F16)

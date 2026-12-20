@@ -1,0 +1,1349 @@
+{
+  "source": "03_could-we-create-the-perfect-prince-rupert-drop.md",
+  "duration": 60,
+  "lines": [
+    {
+      "text": "You have almost certainly seen this exact clip before.",
+      "start": 0.6626,
+      "end": 3.3207
+    },
+    {
+      "text": "Bullet hits glass. Bullet pancakes into lead dust.",
+      "start": 3.5828,
+      "end": 6.7682
+    },
+    {
+      "text": "Guy grabs the skinny little tail with a pair of pliers, gives it a gentle pinch, and the entire thing vaporises at four thousand miles an hour.",
+      "start": 7.0487,
+      "end": 14.8594
+    },
+    {
+      "text": "And if you're already hovering over the back button thinking, \"Great, another Prince Rupert's drop explainer,\" give me ten seconds.",
+      "start": 15.2848,
+      "end": 22.0212
+    },
+    {
+      "text": "Because every single one of those videos stops at the exact same punchline.",
+      "start": 22.2878,
+      "end": 26.3272
+    },
+    {
+      "text": "They treat that fragile tail like it's just... the price of admission.",
+      "start": 26.6545,
+      "end": 30.3877
+    },
+    {
+      "text": "Like the universe handed us bulletproof glass and said, \"Sure, you can have it, as long as there's an embarrassing self-destruct button hanging off the back.\"",
+      "start": 30.6559,
+      "end": 38.9918
+    },
+    {
+      "text": "Except it doesn't have to be there.",
+      "start": 39.5397,
+      "end": 41.1409
+    },
+    {
+      "text": "That tail isn't a law of glass.",
+      "start": 41.5623,
+      "end": 43.2805
+    },
+    {
+      "text": "It's a side effect of gravity, and a bucket of tap water.",
+      "start": 43.5082,
+      "end": 46.9586
+    },
+    {
+      "text": "So using real lab tech that already exists today, let's get rid of the gravity, get rid of the water, and get rid of the tail...",
+      "start": 47.3877,
+      "end": 54.256
+    },
+    {
+      "text": "and find out what happens if you actually try to build the perfect Prince Rupert's drop.",
+      "start": 54.4747,
+      "end": 59.0992
+    }
+  ],
+  "words": [
+    {
+      "word": "You",
+      "start": 0.6626,
+      "end": 0.7489,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "have",
+      "start": 0.7489,
+      "end": 0.8475,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "almost",
+      "start": 0.8475,
+      "end": 1.2174,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "certainly",
+      "start": 1.2174,
+      "end": 1.6613,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "seen",
+      "start": 1.6613,
+      "end": 1.9326,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "this",
+      "start": 1.9326,
+      "end": 2.1175,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "exact",
+      "start": 2.1175,
+      "end": 2.5614,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "clip",
+      "start": 2.5614,
+      "end": 2.8327,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "before.",
+      "start": 2.8327,
+      "end": 3.3207,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "Bullet",
+      "start": 3.5828,
+      "end": 3.9034,
+      "phrase": 2,
+      "line": 1
+    },
+    {
+      "word": "hits",
+      "start": 3.9034,
+      "end": 4.1746,
+      "phrase": 2,
+      "line": 1
+    },
+    {
+      "word": "glass.",
+      "start": 4.1746,
+      "end": 4.7911,
+      "phrase": 2,
+      "line": 1
+    },
+    {
+      "word": "Bullet",
+      "start": 4.9638,
+      "end": 5.2597,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "pancakes",
+      "start": 5.2597,
+      "end": 5.8392,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "into",
+      "start": 5.8392,
+      "end": 6.0735,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "lead",
+      "start": 6.0735,
+      "end": 6.3571,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "dust.",
+      "start": 6.3571,
+      "end": 6.7682,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "Guy",
+      "start": 7.0487,
+      "end": 7.3199,
+      "phrase": 4,
+      "line": 2
+    },
+    {
+      "word": "grabs",
+      "start": 7.3199,
+      "end": 7.7021,
+      "phrase": 4,
+      "line": 2
+    },
+    {
+      "word": "the",
+      "start": 7.7021,
+      "end": 7.8008,
+      "phrase": 4,
+      "line": 2
+    },
+    {
+      "word": "skinny",
+      "start": 7.8008,
+      "end": 8.1337,
+      "phrase": 4,
+      "line": 2
+    },
+    {
+      "word": "little",
+      "start": 8.1337,
+      "end": 8.3556,
+      "phrase": 4,
+      "line": 2
+    },
+    {
+      "word": "tail",
+      "start": 8.3556,
+      "end": 8.6885,
+      "phrase": 4,
+      "line": 2
+    },
+    {
+      "word": "with",
+      "start": 8.6885,
+      "end": 8.7872,
+      "phrase": 5,
+      "line": 2
+    },
+    {
+      "word": "a",
+      "start": 8.7872,
+      "end": 8.8488,
+      "phrase": 5,
+      "line": 2
+    },
+    {
+      "word": "pair",
+      "start": 8.8488,
+      "end": 9.0584,
+      "phrase": 5,
+      "line": 2
+    },
+    {
+      "word": "of",
+      "start": 9.0584,
+      "end": 9.1448,
+      "phrase": 5,
+      "line": 2
+    },
+    {
+      "word": "pliers,",
+      "start": 9.1448,
+      "end": 9.8599,
+      "phrase": 5,
+      "line": 2
+    },
+    {
+      "word": "gives",
+      "start": 9.9832,
+      "end": 10.1928,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "it",
+      "start": 10.1928,
+      "end": 10.2791,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "a",
+      "start": 10.2791,
+      "end": 10.3901,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "gentle",
+      "start": 10.3901,
+      "end": 10.834,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "pinch,",
+      "start": 10.834,
+      "end": 11.4628,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "and",
+      "start": 11.5861,
+      "end": 11.6724,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "the",
+      "start": 11.6724,
+      "end": 11.7587,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "entire",
+      "start": 11.7587,
+      "end": 12.2642,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "thing",
+      "start": 12.2642,
+      "end": 12.4985,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "vaporises",
+      "start": 12.4985,
+      "end": 13.189,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "at",
+      "start": 13.189,
+      "end": 13.3616,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "four",
+      "start": 13.3616,
+      "end": 13.6575,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "thousand",
+      "start": 13.6575,
+      "end": 14.0521,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "miles",
+      "start": 14.0521,
+      "end": 14.4343,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "an",
+      "start": 14.4343,
+      "end": 14.5206,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "hour.",
+      "start": 14.5206,
+      "end": 14.8594,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "And",
+      "start": 15.2848,
+      "end": 15.3711,
+      "phrase": 9,
+      "line": 3
+    },
+    {
+      "word": "if",
+      "start": 15.3711,
+      "end": 15.4821,
+      "phrase": 9,
+      "line": 3
+    },
+    {
+      "word": "you're",
+      "start": 15.4821,
+      "end": 15.667,
+      "phrase": 9,
+      "line": 3
+    },
+    {
+      "word": "already",
+      "start": 15.667,
+      "end": 16.0493,
+      "phrase": 9,
+      "line": 3
+    },
+    {
+      "word": "hovering",
+      "start": 16.0493,
+      "end": 16.4068,
+      "phrase": 9,
+      "line": 3
+    },
+    {
+      "word": "over",
+      "start": 16.4068,
+      "end": 16.6041,
+      "phrase": 10,
+      "line": 3
+    },
+    {
+      "word": "the",
+      "start": 16.6041,
+      "end": 16.6904,
+      "phrase": 10,
+      "line": 3
+    },
+    {
+      "word": "back",
+      "start": 16.6904,
+      "end": 16.9617,
+      "phrase": 10,
+      "line": 3
+    },
+    {
+      "word": "button",
+      "start": 16.9617,
+      "end": 17.2453,
+      "phrase": 10,
+      "line": 3
+    },
+    {
+      "word": "thinking,",
+      "start": 17.2453,
+      "end": 17.8988,
+      "phrase": 10,
+      "line": 3
+    },
+    {
+      "word": "\"Great,",
+      "start": 18.0714,
+      "end": 18.5646,
+      "phrase": 11,
+      "line": 3
+    },
+    {
+      "word": "another",
+      "start": 18.6879,
+      "end": 19.0085,
+      "phrase": 11,
+      "line": 3
+    },
+    {
+      "word": "Prince",
+      "start": 19.0085,
+      "end": 19.2797,
+      "phrase": 11,
+      "line": 3
+    },
+    {
+      "word": "Rupert's",
+      "start": 19.2797,
+      "end": 19.699,
+      "phrase": 11,
+      "line": 3
+    },
+    {
+      "word": "drop",
+      "start": 19.699,
+      "end": 20.0442,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "explainer,\"",
+      "start": 20.0442,
+      "end": 20.8333,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "give",
+      "start": 21.0059,
+      "end": 21.1416,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "me",
+      "start": 21.1416,
+      "end": 21.2772,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "ten",
+      "start": 21.2772,
+      "end": 21.5361,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "seconds.",
+      "start": 21.5361,
+      "end": 22.0212,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "Because",
+      "start": 22.2878,
+      "end": 22.5714,
+      "phrase": 13,
+      "line": 4
+    },
+    {
+      "word": "every",
+      "start": 22.5714,
+      "end": 22.9043,
+      "phrase": 13,
+      "line": 4
+    },
+    {
+      "word": "single",
+      "start": 22.9043,
+      "end": 23.2989,
+      "phrase": 13,
+      "line": 4
+    },
+    {
+      "word": "one",
+      "start": 23.2989,
+      "end": 23.4592,
+      "phrase": 13,
+      "line": 4
+    },
+    {
+      "word": "of",
+      "start": 23.4592,
+      "end": 23.5455,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "those",
+      "start": 23.5455,
+      "end": 23.8168,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "videos",
+      "start": 23.8168,
+      "end": 24.2976,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "stops",
+      "start": 24.2976,
+      "end": 24.6922,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "at",
+      "start": 24.6922,
+      "end": 24.7662,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "the",
+      "start": 24.7662,
+      "end": 24.8771,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "exact",
+      "start": 24.8771,
+      "end": 25.3827,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "same",
+      "start": 25.3827,
+      "end": 25.7156,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "punchline.",
+      "start": 25.7156,
+      "end": 26.3272,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "They",
+      "start": 26.6545,
+      "end": 26.8394,
+      "phrase": 16,
+      "line": 5
+    },
+    {
+      "word": "treat",
+      "start": 26.8394,
+      "end": 27.123,
+      "phrase": 16,
+      "line": 5
+    },
+    {
+      "word": "that",
+      "start": 27.123,
+      "end": 27.3573,
+      "phrase": 16,
+      "line": 5
+    },
+    {
+      "word": "fragile",
+      "start": 27.3573,
+      "end": 27.8505,
+      "phrase": 16,
+      "line": 5
+    },
+    {
+      "word": "tail",
+      "start": 27.8505,
+      "end": 28.1834,
+      "phrase": 16,
+      "line": 5
+    },
+    {
+      "word": "like",
+      "start": 28.1834,
+      "end": 28.3684,
+      "phrase": 17,
+      "line": 5
+    },
+    {
+      "word": "it's",
+      "start": 28.3684,
+      "end": 28.504,
+      "phrase": 17,
+      "line": 5
+    },
+    {
+      "word": "just...",
+      "start": 28.504,
+      "end": 29.0958,
+      "phrase": 17,
+      "line": 5
+    },
+    {
+      "word": "the",
+      "start": 29.2685,
+      "end": 29.3548,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "price",
+      "start": 29.3548,
+      "end": 29.7493,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "of",
+      "start": 29.7493,
+      "end": 29.8356,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "admission.",
+      "start": 29.8356,
+      "end": 30.3877,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "Like",
+      "start": 30.6559,
+      "end": 30.7915,
+      "phrase": 19,
+      "line": 6
+    },
+    {
+      "word": "the",
+      "start": 30.7915,
+      "end": 30.8778,
+      "phrase": 19,
+      "line": 6
+    },
+    {
+      "word": "universe",
+      "start": 30.8778,
+      "end": 31.3464,
+      "phrase": 19,
+      "line": 6
+    },
+    {
+      "word": "handed",
+      "start": 31.3464,
+      "end": 31.6546,
+      "phrase": 19,
+      "line": 6
+    },
+    {
+      "word": "us",
+      "start": 31.6546,
+      "end": 31.8272,
+      "phrase": 19,
+      "line": 6
+    },
+    {
+      "word": "bulletproof",
+      "start": 31.8272,
+      "end": 32.3821,
+      "phrase": 20,
+      "line": 6
+    },
+    {
+      "word": "glass",
+      "start": 32.3821,
+      "end": 32.7643,
+      "phrase": 20,
+      "line": 6
+    },
+    {
+      "word": "and",
+      "start": 32.7643,
+      "end": 32.8876,
+      "phrase": 20,
+      "line": 6
+    },
+    {
+      "word": "said,",
+      "start": 32.8876,
+      "end": 33.4425,
+      "phrase": 20,
+      "line": 6
+    },
+    {
+      "word": "\"Sure,",
+      "start": 33.6644,
+      "end": 34.1576,
+      "phrase": 21,
+      "line": 6
+    },
+    {
+      "word": "you",
+      "start": 34.2809,
+      "end": 34.3795,
+      "phrase": 21,
+      "line": 6
+    },
+    {
+      "word": "can",
+      "start": 34.3795,
+      "end": 34.5522,
+      "phrase": 21,
+      "line": 6
+    },
+    {
+      "word": "have",
+      "start": 34.5522,
+      "end": 34.8481,
+      "phrase": 21,
+      "line": 6
+    },
+    {
+      "word": "it,",
+      "start": 34.8481,
+      "end": 35.2426,
+      "phrase": 21,
+      "line": 6
+    },
+    {
+      "word": "as",
+      "start": 35.3906,
+      "end": 35.5139,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "long",
+      "start": 35.5139,
+      "end": 35.7358,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "as",
+      "start": 35.7358,
+      "end": 35.8838,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "there's",
+      "start": 35.8838,
+      "end": 36.1304,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "an",
+      "start": 36.1304,
+      "end": 36.266,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "embarrassing",
+      "start": 36.266,
+      "end": 36.9935,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "self-destruct",
+      "start": 36.9935,
+      "end": 37.7949,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "button",
+      "start": 37.7949,
+      "end": 38.1032,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "hanging",
+      "start": 38.1032,
+      "end": 38.3991,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "off",
+      "start": 38.3991,
+      "end": 38.5841,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "the",
+      "start": 38.5841,
+      "end": 38.6704,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "back.\"",
+      "start": 38.6704,
+      "end": 38.9918,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "Except",
+      "start": 39.5397,
+      "end": 39.9343,
+      "phrase": 25,
+      "line": 7
+    },
+    {
+      "word": "it",
+      "start": 39.9343,
+      "end": 40.0329,
+      "phrase": 25,
+      "line": 7
+    },
+    {
+      "word": "doesn't",
+      "start": 40.0329,
+      "end": 40.3288,
+      "phrase": 25,
+      "line": 7
+    },
+    {
+      "word": "have",
+      "start": 40.3288,
+      "end": 40.5508,
+      "phrase": 26,
+      "line": 7
+    },
+    {
+      "word": "to",
+      "start": 40.5508,
+      "end": 40.6741,
+      "phrase": 26,
+      "line": 7
+    },
+    {
+      "word": "be",
+      "start": 40.6741,
+      "end": 40.8467,
+      "phrase": 26,
+      "line": 7
+    },
+    {
+      "word": "there.",
+      "start": 40.8467,
+      "end": 41.1409,
+      "phrase": 26,
+      "line": 7
+    },
+    {
+      "word": "That",
+      "start": 41.5623,
+      "end": 41.7596,
+      "phrase": 27,
+      "line": 8
+    },
+    {
+      "word": "tail",
+      "start": 41.7596,
+      "end": 42.1048,
+      "phrase": 27,
+      "line": 8
+    },
+    {
+      "word": "isn't",
+      "start": 42.1048,
+      "end": 42.3391,
+      "phrase": 27,
+      "line": 8
+    },
+    {
+      "word": "a",
+      "start": 42.3391,
+      "end": 42.4377,
+      "phrase": 28,
+      "line": 8
+    },
+    {
+      "word": "law",
+      "start": 42.4377,
+      "end": 42.6843,
+      "phrase": 28,
+      "line": 8
+    },
+    {
+      "word": "of",
+      "start": 42.6843,
+      "end": 42.7953,
+      "phrase": 28,
+      "line": 8
+    },
+    {
+      "word": "glass.",
+      "start": 42.7953,
+      "end": 43.2805,
+      "phrase": 28,
+      "line": 8
+    },
+    {
+      "word": "It's",
+      "start": 43.5082,
+      "end": 43.6438,
+      "phrase": 29,
+      "line": 9
+    },
+    {
+      "word": "a",
+      "start": 43.6438,
+      "end": 43.7548,
+      "phrase": 29,
+      "line": 9
+    },
+    {
+      "word": "side",
+      "start": 43.7548,
+      "end": 44.137,
+      "phrase": 29,
+      "line": 9
+    },
+    {
+      "word": "effect",
+      "start": 44.137,
+      "end": 44.4576,
+      "phrase": 29,
+      "line": 9
+    },
+    {
+      "word": "of",
+      "start": 44.4576,
+      "end": 44.5686,
+      "phrase": 30,
+      "line": 9
+    },
+    {
+      "word": "gravity,",
+      "start": 44.5686,
+      "end": 45.333,
+      "phrase": 30,
+      "line": 9
+    },
+    {
+      "word": "and",
+      "start": 45.481,
+      "end": 45.5673,
+      "phrase": 30,
+      "line": 9
+    },
+    {
+      "word": "a",
+      "start": 45.5673,
+      "end": 45.666,
+      "phrase": 30,
+      "line": 9
+    },
+    {
+      "word": "bucket",
+      "start": 45.666,
+      "end": 46.0728,
+      "phrase": 30,
+      "line": 9
+    },
+    {
+      "word": "of",
+      "start": 46.0728,
+      "end": 46.2331,
+      "phrase": 31,
+      "line": 9
+    },
+    {
+      "word": "tap",
+      "start": 46.2331,
+      "end": 46.566,
+      "phrase": 31,
+      "line": 9
+    },
+    {
+      "word": "water.",
+      "start": 46.566,
+      "end": 46.9586,
+      "phrase": 31,
+      "line": 9
+    },
+    {
+      "word": "So",
+      "start": 47.3877,
+      "end": 47.511,
+      "phrase": 32,
+      "line": 10
+    },
+    {
+      "word": "using",
+      "start": 47.511,
+      "end": 47.8685,
+      "phrase": 32,
+      "line": 10
+    },
+    {
+      "word": "real",
+      "start": 47.8685,
+      "end": 48.2261,
+      "phrase": 32,
+      "line": 10
+    },
+    {
+      "word": "lab",
+      "start": 48.2261,
+      "end": 48.522,
+      "phrase": 32,
+      "line": 10
+    },
+    {
+      "word": "tech",
+      "start": 48.522,
+      "end": 48.7686,
+      "phrase": 32,
+      "line": 10
+    },
+    {
+      "word": "that",
+      "start": 48.7686,
+      "end": 48.9289,
+      "phrase": 33,
+      "line": 10
+    },
+    {
+      "word": "already",
+      "start": 48.9289,
+      "end": 49.3111,
+      "phrase": 33,
+      "line": 10
+    },
+    {
+      "word": "exists",
+      "start": 49.3111,
+      "end": 49.7797,
+      "phrase": 33,
+      "line": 10
+    },
+    {
+      "word": "today,",
+      "start": 49.7797,
+      "end": 50.4208,
+      "phrase": 33,
+      "line": 10
+    },
+    {
+      "word": "let's",
+      "start": 50.5441,
+      "end": 50.7907,
+      "phrase": 34,
+      "line": 10
+    },
+    {
+      "word": "get",
+      "start": 50.7907,
+      "end": 50.988,
+      "phrase": 34,
+      "line": 10
+    },
+    {
+      "word": "rid",
+      "start": 50.988,
+      "end": 51.1483,
+      "phrase": 34,
+      "line": 10
+    },
+    {
+      "word": "of",
+      "start": 51.1483,
+      "end": 51.2346,
+      "phrase": 35,
+      "line": 10
+    },
+    {
+      "word": "the",
+      "start": 51.2346,
+      "end": 51.3086,
+      "phrase": 35,
+      "line": 10
+    },
+    {
+      "word": "gravity,",
+      "start": 51.3086,
+      "end": 52.0237,
+      "phrase": 35,
+      "line": 10
+    },
+    {
+      "word": "get",
+      "start": 52.147,
+      "end": 52.332,
+      "phrase": 36,
+      "line": 10
+    },
+    {
+      "word": "rid",
+      "start": 52.332,
+      "end": 52.5293,
+      "phrase": 36,
+      "line": 10
+    },
+    {
+      "word": "of",
+      "start": 52.5293,
+      "end": 52.6402,
+      "phrase": 36,
+      "line": 10
+    },
+    {
+      "word": "the",
+      "start": 52.6402,
+      "end": 52.7389,
+      "phrase": 36,
+      "line": 10
+    },
+    {
+      "word": "water,",
+      "start": 52.7389,
+      "end": 53.2074,
+      "phrase": 36,
+      "line": 10
+    },
+    {
+      "word": "and",
+      "start": 53.2074,
+      "end": 53.3554,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "get",
+      "start": 53.3554,
+      "end": 53.5527,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "rid",
+      "start": 53.5527,
+      "end": 53.7376,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "of",
+      "start": 53.7376,
+      "end": 53.8239,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "the",
+      "start": 53.8239,
+      "end": 53.8979,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "tail...",
+      "start": 53.8979,
+      "end": 54.256,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "and",
+      "start": 54.4747,
+      "end": 54.5733,
+      "phrase": 38,
+      "line": 11
+    },
+    {
+      "word": "find",
+      "start": 54.5733,
+      "end": 54.8569,
+      "phrase": 38,
+      "line": 11
+    },
+    {
+      "word": "out",
+      "start": 54.8569,
+      "end": 55.0419,
+      "phrase": 38,
+      "line": 11
+    },
+    {
+      "word": "what",
+      "start": 55.0419,
+      "end": 55.2145,
+      "phrase": 38,
+      "line": 11
+    },
+    {
+      "word": "happens",
+      "start": 55.2145,
+      "end": 55.9419,
+      "phrase": 38,
+      "line": 11
+    },
+    {
+      "word": "if",
+      "start": 55.9419,
+      "end": 56.1022,
+      "phrase": 39,
+      "line": 11
+    },
+    {
+      "word": "you",
+      "start": 56.1022,
+      "end": 56.2625,
+      "phrase": 39,
+      "line": 11
+    },
+    {
+      "word": "actually",
+      "start": 56.2625,
+      "end": 56.7434,
+      "phrase": 39,
+      "line": 11
+    },
+    {
+      "word": "try",
+      "start": 56.7434,
+      "end": 57.0023,
+      "phrase": 39,
+      "line": 11
+    },
+    {
+      "word": "to",
+      "start": 57.0023,
+      "end": 57.1133,
+      "phrase": 39,
+      "line": 11
+    },
+    {
+      "word": "build",
+      "start": 57.1133,
+      "end": 57.3722,
+      "phrase": 39,
+      "line": 11
+    },
+    {
+      "word": "the",
+      "start": 57.3722,
+      "end": 57.4955,
+      "phrase": 40,
+      "line": 11
+    },
+    {
+      "word": "perfect",
+      "start": 57.4955,
+      "end": 57.9764,
+      "phrase": 40,
+      "line": 11
+    },
+    {
+      "word": "Prince",
+      "start": 57.9764,
+      "end": 58.2477,
+      "phrase": 40,
+      "line": 11
+    },
+    {
+      "word": "Rupert's",
+      "start": 58.2477,
+      "end": 58.6792,
+      "phrase": 40,
+      "line": 11
+    },
+    {
+      "word": "drop.",
+      "start": 58.6792,
+      "end": 59.0992,
+      "phrase": 40,
+      "line": 11
+    }
+  ]
+}

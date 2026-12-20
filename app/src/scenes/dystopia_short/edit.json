@@ -1,0 +1,578 @@
+{
+  "title": "A bomb in every cell",
+  "duration": 58,
+  "stock": "industrial",
+  "shots": [
+    {
+      "at": 0,
+      "set": "intake",
+      "id": "fuse",
+      "mm": 75,
+      "power": 5,
+      "action": "Start close enough to see the red button reflected in the helmet, then retreat.",
+      "anchor": "There",
+      "index": 0,
+      "cue": "There is a bomb wired inside you right now."
+    },
+    {
+      "at": 2.85,
+      "set": "ranks",
+      "id": "defy",
+      "mm": 54,
+      "power": 5,
+      "action": "Follow one orange suit sidestepping a white line. Lift as both neighbours turn.",
+      "anchor": "Step",
+      "index": 9,
+      "cue": "Step out of line, and your own neighbours pull the trigger."
+    },
+    {
+      "at": 5.75,
+      "set": "ranks",
+      "id": "hall",
+      "mm": 34,
+      "power": 4,
+      "action": "Drop to marching height and run the numbered worker back down the row.",
+      "anchor": "Welcome",
+      "index": 20,
+      "cue": "Welcome to the darkest empire you've never heard of."
+    },
+    {
+      "at": 8.5,
+      "set": "intake",
+      "id": "doors",
+      "mm": 53,
+      "power": 3,
+      "action": "Slide apart the two numbered doors. The subject is already connected.",
+      "anchor": "From birth",
+      "index": 29,
+      "cue": "From birth, you're pumped full of"
+    },
+    {
+      "at": 10.0,
+      "set": "intake",
+      "id": "dose",
+      "mm": 78,
+      "power": 4,
+      "action": "Ride the amber fluid from an intake hose to the neck.",
+      "anchor": "drugs",
+      "index": 35,
+      "cue": "drugs that rewrite what you want and force you to obey."
+    },
+    {
+      "at": 13.066666666666666,
+      "set": "field",
+      "id": "harvest",
+      "mm": 48,
+      "power": 3,
+      "action": "Pedestal up with the trough of wheat. Hold the orange shoulders above it.",
+      "anchor": "If your",
+      "index": 46,
+      "cue": "If your job is farming,"
+    },
+    {
+      "at": 14.366666666666667,
+      "set": "field",
+      "id": "shell",
+      "mm": 73,
+      "power": 4,
+      "action": "Arc over the vents to see the armour fitted to the limbs.",
+      "anchor": "every part",
+      "index": 51,
+      "cue": "every part of your body you don't need for farming is"
+    },
+    {
+      "at": 16.7,
+      "set": "field",
+      "id": "remove",
+      "mm": 47,
+      "power": 5,
+      "action": "Pull to the side as the plates travel to their sockets.",
+      "anchor": "stripped",
+      "index": 62,
+      "cue": "stripped off, until you can't survive alone."
+    },
+    {
+      "at": 19.366666666666667,
+      "set": "vault",
+      "id": "close",
+      "mm": 41,
+      "power": 4,
+      "action": "Track shutters closing in perspective. Settle on the one warm aperture.",
+      "anchor": "Almost",
+      "index": 69,
+      "cue": "Almost everyone is permanently sterilised,"
+    },
+    {
+      "at": 21.916666666666668,
+      "set": "vault",
+      "id": "seed",
+      "mm": 88,
+      "power": 2,
+      "action": "Push past the locking dogs to the gold cell turning behind the glass.",
+      "anchor": "only one",
+      "index": 74,
+      "cue": "only one hidden royal caste is allowed to have children."
+    },
+    {
+      "at": 25.066666666666666,
+      "set": "intake",
+      "id": "red",
+      "mm": 59,
+      "power": 5,
+      "action": "Return to the same helmet, pushing from the dark hoses to the alarm.",
+      "anchor": "And if",
+      "index": 84,
+      "cue": "And if you ever stop obeying? That bomb goes off."
+    },
+    {
+      "at": 28.183333333333334,
+      "set": "ranks",
+      "id": "empty",
+      "mm": 38,
+      "power": 2,
+      "action": "Rise into a field of heads as the red light spreads. Keep the orange spot fixed.",
+      "anchor": "Sounds",
+      "index": 94,
+      "cue": "Sounds like the bleakest sci fi movie ever made, right?"
+    },
+    {
+      "at": 31.566666666666666,
+      "set": "intake",
+      "id": "match",
+      "mm": 87,
+      "power": 2,
+      "action": "Take the iris of the button full frame; let the pause hang.",
+      "anchor": "Except",
+      "index": 104,
+      "cue": "Except I didn't make it up. I just described"
+    },
+    {
+      "at": 34.016666666666666,
+      "set": "tissue",
+      "id": "reveal",
+      "mm": 67,
+      "power": 5,
+      "action": "Match the button to a nucleus. Pull out to the packed cells.",
+      "anchor": "your own body",
+      "index": 113,
+      "cue": "your own body."
+    },
+    {
+      "at": 35.21666666666667,
+      "set": "tissue",
+      "id": "steer",
+      "mm": 51,
+      "power": 3,
+      "action": "Bank along the cell surfaces in the direction of the warm response.",
+      "anchor": "Chemical",
+      "index": 116,
+      "cue": "Chemical signals steer every cell you have."
+    },
+    {
+      "at": 37.81666666666667,
+      "set": "blood",
+      "id": "stream",
+      "mm": 44,
+      "power": 4,
+      "action": "Descend into a crimson channel. Discs run toward us in two depth planes.",
+      "anchor": "Your red",
+      "index": 123,
+      "cue": "Your red blood cells literally"
+    },
+    {
+      "at": 39.233333333333334,
+      "set": "blood",
+      "id": "dna",
+      "mm": 86,
+      "power": 4,
+      "action": "Turn with one disc as it sheds its dark central inclusion.",
+      "anchor": "throw",
+      "index": 128,
+      "cue": "throw away their own DNA just to"
+    },
+    {
+      "at": 41.28333333333333,
+      "set": "blood",
+      "id": "load",
+      "mm": 58,
+      "power": 3,
+      "action": "Follow the biconcave profile, rim catching a rising string of pale pearls.",
+      "anchor": "pack",
+      "index": 135,
+      "cue": "pack in more oxygen."
+    },
+    {
+      "at": 42.88333333333333,
+      "set": "tissue",
+      "id": "fold",
+      "mm": 62,
+      "power": 3,
+      "action": "Move overhead as one pale cell contracts.",
+      "anchor": "Almost every",
+      "index": 139,
+      "cue": "Almost every cell dies sterilised"
+    },
+    {
+      "at": 45.03333333333333,
+      "set": "vault",
+      "id": "inherit",
+      "mm": 82,
+      "power": 2,
+      "action": "Match cut to the protected seed inside a living helix.",
+      "anchor": "so your",
+      "index": 144,
+      "cue": "so your reproductive cells live on."
+    },
+    {
+      "at": 47.333333333333336,
+      "set": "blood",
+      "id": "link",
+      "mm": 66,
+      "power": 4,
+      "action": "Reveal a single membrane wired to the collar mechanism.",
+      "anchor": "And every",
+      "index": 150,
+      "cue": "And every single one carries a built in suicide switch."
+    },
+    {
+      "at": 50.7,
+      "set": "blood",
+      "id": "cancer",
+      "mm": 79,
+      "power": 2,
+      "action": "Stay on the intact loop long enough to identify both sides.",
+      "anchor": "And cancer",
+      "index": 160,
+      "cue": "And cancer?"
+    },
+    {
+      "at": 51.916666666666664,
+      "set": "blood",
+      "id": "sever",
+      "mm": 90,
+      "power": 5,
+      "action": "A tiny red lead snaps and curls back, leaving clear air between the ends.",
+      "anchor": "That's",
+      "index": 162,
+      "cue": "That's just one cell cutting the wire on its bomb..."
+    },
+    {
+      "at": 55.21666666666667,
+      "set": "blood",
+      "id": "free",
+      "mm": 52,
+      "power": 2,
+      "action": "The cell detaches, rising out of formation. Push through its centre back to the button.",
+      "anchor": "and remembering",
+      "index": 172,
+      "cue": "and remembering it used to be free."
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "hit": 0.0699,
+      "end": 1.2449000000000001,
+      "text": "A BOMB",
+      "hits": [
+        0.3199,
+        0.4449
+      ]
+    },
+    {
+      "start": 1.2449000000000001,
+      "hit": 1.3199,
+      "end": 2.8198999999999996,
+      "text": "INSIDE YOU",
+      "hits": [
+        1.3199,
+        1.7699
+      ]
+    },
+    {
+      "start": 2.8198999999999996,
+      "hit": 2.8949,
+      "end": 4.3949,
+      "text": "STEP OUT",
+      "hits": [
+        2.8949,
+        3.1449
+      ]
+    },
+    {
+      "start": 4.7699,
+      "hit": 4.8449,
+      "end": 5.720899999999999,
+      "text": "THE TRIGGER",
+      "hits": [
+        5.0699,
+        5.1699
+      ]
+    },
+    {
+      "start": 5.720899999999999,
+      "hit": 5.7959,
+      "end": 7.2959,
+      "text": "DARKEST EMPIRE",
+      "hits": [
+        6.3459,
+        6.7959
+      ]
+    },
+    {
+      "start": 8.4709,
+      "hit": 8.5459,
+      "end": 9.9709,
+      "text": "FROM BIRTH",
+      "hits": [
+        8.5459,
+        8.7209
+      ]
+    },
+    {
+      "start": 9.9709,
+      "hit": 10.0459,
+      "end": 11.5459,
+      "text": "DRUGS",
+      "hits": [
+        10.0459
+      ]
+    },
+    {
+      "start": 12.0959,
+      "hit": 12.1709,
+      "end": 13.045900000000001,
+      "text": "OBEY",
+      "hits": [
+        12.1709
+      ]
+    },
+    {
+      "start": 13.045900000000001,
+      "hit": 13.1209,
+      "end": 14.6209,
+      "text": "FARMING",
+      "hits": [
+        13.8709
+      ]
+    },
+    {
+      "start": 16.6709,
+      "hit": 16.7459,
+      "end": 18.0959,
+      "text": "STRIPPED OFF",
+      "hits": [
+        16.7459,
+        17.0709
+      ]
+    },
+    {
+      "start": 18.0959,
+      "hit": 18.1709,
+      "end": 19.3459,
+      "text": "ALONE",
+      "hits": [
+        18.5709
+      ]
+    },
+    {
+      "start": 19.3459,
+      "hit": 19.4209,
+      "end": 20.9209,
+      "text": "STERILISED",
+      "hits": [
+        20.9709
+      ]
+    },
+    {
+      "start": 21.8959,
+      "hit": 21.9709,
+      "end": 23.4709,
+      "text": "ONE CASTE",
+      "hits": [
+        22.3459,
+        23.2709
+      ]
+    },
+    {
+      "start": 24.2709,
+      "hit": 24.3459,
+      "end": 25.0459,
+      "text": "CHILDREN",
+      "hits": [
+        24.3459
+      ]
+    },
+    {
+      "start": 25.0459,
+      "hit": 25.1209,
+      "end": 26.6209,
+      "text": "STOP OBEYING?",
+      "hits": [
+        25.7209,
+        26.0459
+      ]
+    },
+    {
+      "start": 26.7709,
+      "hit": 26.8459,
+      "end": 28.1552,
+      "text": "GOES OFF",
+      "hits": [
+        27.3459,
+        27.5959
+      ]
+    },
+    {
+      "start": 28.1552,
+      "hit": 28.2302,
+      "end": 29.7302,
+      "text": "SCI-FI?",
+      "hits": [
+        null
+      ]
+    },
+    {
+      "start": 31.5383,
+      "hit": 31.6133,
+      "end": 33.113299999999995,
+      "text": "NOT FICTION",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 33.988299999999995,
+      "hit": 34.0633,
+      "end": 35.187099999999994,
+      "text": "YOUR BODY",
+      "hits": [
+        34.0633,
+        34.4383
+      ]
+    },
+    {
+      "start": 35.187099999999994,
+      "hit": 35.2621,
+      "end": 36.7621,
+      "text": "CHEMICAL SIGNALS",
+      "hits": [
+        35.2621,
+        35.7371
+      ]
+    },
+    {
+      "start": 37.787099999999995,
+      "hit": 37.8621,
+      "end": 39.2121,
+      "text": "RED BLOOD CELLS",
+      "hits": [
+        38.0371,
+        38.2621,
+        38.5621
+      ]
+    },
+    {
+      "start": 39.2121,
+      "hit": 39.2871,
+      "end": 40.7871,
+      "text": "LOSE THE DNA",
+      "hits": [
+        null,
+        null,
+        40.3371
+      ]
+    },
+    {
+      "start": 41.2621,
+      "hit": 41.3371,
+      "end": 42.8371,
+      "text": "MORE OXYGEN",
+      "hits": [
+        41.7121,
+        41.9621
+      ]
+    },
+    {
+      "start": 42.8621,
+      "hit": 42.9371,
+      "end": 44.4371,
+      "text": "ALMOST EVERY CELL",
+      "hits": [
+        42.9371,
+        43.3871,
+        43.7121
+      ]
+    },
+    {
+      "start": 45.0121,
+      "hit": 45.0871,
+      "end": 46.5871,
+      "text": "LIVES ON",
+      "hits": [
+        null,
+        46.7371
+      ]
+    },
+    {
+      "start": 47.312099999999994,
+      "hit": 47.3871,
+      "end": 48.8871,
+      "text": "BUILT IN",
+      "hits": [
+        48.8371,
+        null
+      ]
+    },
+    {
+      "start": 49.2371,
+      "hit": 49.3121,
+      "end": 50.6669,
+      "text": "THE SWITCH",
+      "hits": [
+        null,
+        49.9621
+      ]
+    },
+    {
+      "start": 50.6669,
+      "hit": 50.7419,
+      "end": 51.8923,
+      "text": "CANCER?",
+      "hits": [
+        50.9169
+      ]
+    },
+    {
+      "start": 51.8923,
+      "hit": 51.9673,
+      "end": 53.1423,
+      "text": "ONE CELL",
+      "hits": [
+        52.5173,
+        52.8673
+      ]
+    },
+    {
+      "start": 53.1423,
+      "hit": 53.2173,
+      "end": 54.7173,
+      "text": "CUTS THE WIRE",
+      "hits": [
+        null,
+        53.5423,
+        53.6923
+      ]
+    },
+    {
+      "start": 55.192299999999996,
+      "hit": 55.2673,
+      "end": 56.7673,
+      "text": "FREE",
+      "hits": [
+        56.6673
+      ]
+    }
+  ]
+}

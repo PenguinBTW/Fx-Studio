@@ -1,0 +1,17 @@
+{
+  "project": "glass_short",
+  "size": [
+    1080,
+    1920
+  ],
+  "audio": "assets/mix.wav",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "id": "glass",
+      "scene": "glass_short/short",
+      "start": 0,
+      "end": 59
+    }
+  ]
+}

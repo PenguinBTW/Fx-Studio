@@ -1,0 +1,67 @@
+{
+  "project": "accidentally_short",
+  "audit_timestamp": "2026-12-12T19:32:05.689420+00:00",
+  "master": {
+    "name": "Accidentally_One_Scoop_for_Two_1080p60.mp4",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration": 44,
+    "bytes": 477945669,
+    "exact_timestamps": 2640,
+    "sync_windows": 25,
+    "max_drift_samples": 0,
+    "min_corr": 0.99933,
+    "lufs": -14.0,
+    "true_peak": -6.4,
+    "decoded": 2640,
+    "distinct": 2640,
+    "consecutive_duplicates": 0,
+    "luma_range": [
+      47.16,
+      190.24
+    ],
+    "largest_join_delta": 7.51,
+    "lowest_delta": 1.2541,
+    "sha256": "a015e7c5c5bcf399b1619b2d009eed06504b0d4620086a93107d0888c612e5c6"
+  },
+  "typography": {
+    "name": "short",
+    "count": 44,
+    "wordFrames": 2650,
+    "unsafe": 0,
+    "timing": 0,
+    "clipped": 0,
+    "collisions": 0,
+    "wipeOcclusions": 0,
+    "shortReads": 0
+  },
+  "captures": [
+    "motion_short/000-016_M",
+    "motion_short/016-030_N",
+    "motion_short/030-044_N"
+  ],
+  "blocking": 0,
+  "advisories": {
+    "F13": 171,
+    "F12": 3,
+    "F09": 5,
+    "F15": 5
+  },
+  "performance": "F13 is not waived. Some GPU-synchronised preview reads exceeded 25 ms under concurrent offline renders. See the frame CSVs; the MP4 has one distinct decoded image per 1/60 s.",
+  "waivers": {
+    "F12-0-1598-001": "0.00-15.98s: The rotating painted houses move through sunset and into the cool sugar glaze.",
+    "F09-180-195-001": "1.80-1.95s: Let the dancer turn carry the accent without shifting the stacked type.",
+    "F15-345-345-001": "3.45-3.45s: The performers counterturn to the rotating wedges and the row of roofs behind them.",
+    "F09-813-828-002": "8.13-8.28s: Hold the pair at centre while the choir takes the beat on the outer ring.",
+    "F15-1040-1040-002": "10.40-10.40s: Keep the radial pattern and the crowd spinning behind the centred dancers.",
+    "F09-1444-1459-003": "14.44-14.59s: Keep the overhead arc smooth while the sugar heart assembles.",
+    "F12-1600-2998-001": "16.00-29.98s: Blue snow shadows change to warm blossoms during the rolling shot.",
+    "F15-1898-1900-001": "18.98-19.00s: The fir trees rush past the rolling snowball as the speech card retracts.",
+    "F09-1945-1960-001": "19.45-19.60s: The footfalls answer the rolling snowball without another camera bump.",
+    "F12-3000-4398-001": "30.00-43.98s: Daylight on pink ice and checked cloth changes to the amber counter lamps.",
+    "F15-3758-3762-001": "37.58-37.62s: The moving cherry silhouette links the giant sundae to the final spoon shot.",
+    "F15-3768-3777-002": "37.68-37.77s: The moving cherry silhouette links the giant sundae to the final spoon shot.",
+    "F09-3787-3802-001": "37.87-38.02s: Let the cherry clear the faces and settle at the counter before the first spoon lifts."
+  }
+}

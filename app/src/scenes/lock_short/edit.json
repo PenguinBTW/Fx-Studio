@@ -1,0 +1,517 @@
+{
+  "title": "The 1945 lock",
+  "duration": 59,
+  "stock": "register",
+  "shots": [
+    {
+      "at": 0,
+      "set": "council",
+      "id": "date",
+      "mm": 63,
+      "power": 5,
+      "action": "Start on a tilted 1945 press falling onto a printed globe.",
+      "anchor": "You",
+      "index": 0,
+      "cue": "You are basically not allowed to start a new country anymore."
+    },
+    {
+      "at": 3.3833333333333333,
+      "set": "ledger",
+      "id": "latch",
+      "mm": 62,
+      "power": 4,
+      "action": "A brass latch hangs above a closed book. Follow the shackle down.",
+      "anchor": "Not because",
+      "index": 11,
+      "cue": "Not because there's no land left..."
+    },
+    {
+      "at": 5.566666666666666,
+      "set": "council",
+      "id": "seal",
+      "mm": 75,
+      "power": 5,
+      "action": "The date lands flush. Two brass rails hold the atlas still.",
+      "anchor": "because in",
+      "index": 17,
+      "cue": "because in nineteen forty five, the winners locked the door behind them."
+    },
+    {
+      "at": 9.433333333333334,
+      "set": "valley",
+      "id": "valley",
+      "mm": 48,
+      "power": 3,
+      "action": "Sweep out of the fixed mountains to the divided village.",
+      "anchor": "For five",
+      "index": 29,
+      "cue": "For five thousand years, borders shifted every generation."
+    },
+    {
+      "at": 12.816666666666666,
+      "set": "valley",
+      "id": "contest",
+      "mm": 55,
+      "power": 4,
+      "action": "Topple the defenders. Move the two inks over the same houses.",
+      "anchor": "Hold",
+      "index": 37,
+      "cue": "Hold the land, fight off your neighbours, congratulations, you exist."
+    },
+    {
+      "at": 17.116666666666667,
+      "set": "ledger",
+      "id": "rupture",
+      "mm": 67,
+      "power": 4,
+      "action": "A fissure opens down the map engraved in the register.",
+      "anchor": "Then World",
+      "index": 47,
+      "cue": "Then World War Two nearly burned the planet down,"
+    },
+    {
+      "at": 19.866666666666667,
+      "set": "council",
+      "id": "table",
+      "mm": 42,
+      "power": 3,
+      "action": "Glide between vacant seats and into the lit atlas.",
+      "anchor": "so the countries",
+      "index": 56,
+      "cue": "so the countries left standing"
+    },
+    {
+      "at": 21.216666666666665,
+      "set": "ledger",
+      "id": "club",
+      "mm": 65,
+      "power": 4,
+      "action": "A bound register closes onto its printed member seal.",
+      "anchor": "built",
+      "index": 61,
+      "cue": "built the U N and quietly changed the rule from"
+    },
+    {
+      "at": 23.666666666666668,
+      "set": "valley",
+      "id": "line",
+      "mm": 54,
+      "power": 3,
+      "action": "Return to the fixed border sign between the armies.",
+      "anchor": "controlling",
+      "index": 71,
+      "cue": "controlling land to"
+    },
+    {
+      "at": 24.966666666666665,
+      "set": "ledger",
+      "id": "signing",
+      "mm": 79,
+      "power": 4,
+      "action": "Match the red line to the blank on an admission form.",
+      "anchor": "getting",
+      "index": 74,
+      "cue": "getting permission from the club."
+    },
+    {
+      "at": 26.55,
+      "set": "ledger",
+      "id": "apply",
+      "mm": 50,
+      "power": 3,
+      "action": "Approach the turned-back corner and reveal an unfilled space.",
+      "anchor": "Watch",
+      "index": 79,
+      "cue": "Watch what happens the second a peaceful breakaway region tries to join today."
+    },
+    {
+      "at": 31.25,
+      "set": "ledger",
+      "id": "spain",
+      "mm": 67,
+      "power": 4,
+      "action": "Spain on rough atlas paper. Ink the name Catalonia under the coastline.",
+      "anchor": "Spain",
+      "index": 92,
+      "cue": "Spain immediately thinks of Catalonia."
+    },
+    {
+      "at": 33.55,
+      "set": "ledger",
+      "id": "china",
+      "mm": 57,
+      "power": 4,
+      "action": "Turn a leaf and replace the outline and caption with the next pair.",
+      "anchor": "China",
+      "index": 97,
+      "cue": "China thinks of Taiwan."
+    },
+    {
+      "at": 35.21666666666667,
+      "set": "ledger",
+      "id": "uk",
+      "mm": 74,
+      "power": 4,
+      "action": "Use a taller die to print the British Isles and the name Scotland.",
+      "anchor": "The U",
+      "index": 101,
+      "cue": "The U K remembers Scotland."
+    },
+    {
+      "at": 37.016666666666666,
+      "set": "ledger",
+      "id": "africa",
+      "mm": 51,
+      "power": 4,
+      "action": "Several coastlines now share the same page.",
+      "anchor": "Half of",
+      "index": 106,
+      "cue": "Half of Africa stares at its own borders."
+    },
+    {
+      "at": 39.5,
+      "set": "ledger",
+      "id": "recognise",
+      "mm": 73,
+      "power": 5,
+      "action": "The date seal hits the paper a second time.",
+      "anchor": "Press",
+      "index": 114,
+      "cue": "Press recognise on one breakaway territory, and"
+    },
+    {
+      "at": 42.3,
+      "set": "ledger",
+      "id": "cracks",
+      "mm": 49,
+      "power": 5,
+      "action": "Cracks radiate across the visible maps. Pull away from their common centre.",
+      "anchor": "hairline",
+      "index": 121,
+      "cue": "hairline cracks ripple across half the maps in the room."
+    },
+    {
+      "at": 45.35,
+      "set": "council",
+      "id": "seats",
+      "mm": 38,
+      "power": 2,
+      "action": "Empty chairs return, still no faces and no conspirators.",
+      "anchor": "Nobody",
+      "index": 131,
+      "cue": "Nobody had to conspire."
+    },
+    {
+      "at": 47.333333333333336,
+      "set": "ledger",
+      "id": "refused",
+      "mm": 69,
+      "power": 3,
+      "action": "Pan down the unsigned parent consent line into the brass clasp.",
+      "anchor": "Every member",
+      "index": 135,
+      "cue": "Every member simply keeps the door shut unless your old parent country signs the permission slip."
+    },
+    {
+      "at": 52.81666666666667,
+      "set": "ledger",
+      "id": "bind",
+      "mm": 55,
+      "power": 2,
+      "action": "Pull out from the clasp to the thick bound ledger.",
+      "anchor": "A cartel",
+      "index": 151,
+      "cue": "A cartel doesn't start evil."
+    },
+    {
+      "at": 54.75,
+      "set": "ledger",
+      "id": "final",
+      "mm": 86,
+      "power": 3,
+      "action": "A final slow press closes the shackle and hides the entry.",
+      "anchor": "It's just",
+      "index": 156,
+      "cue": "It's just what happens when everyone inside has too much to lose."
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "hit": 0.091,
+      "end": 1.591,
+      "text": "NEW COUNTRY?",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 1.766,
+      "hit": 1.841,
+      "end": 3.341,
+      "text": "NOT ALLOWED?",
+      "hits": [
+        3.4345,
+        null
+      ]
+    },
+    {
+      "start": 3.3594999999999997,
+      "hit": 3.4345,
+      "end": 4.9345,
+      "text": "NO LAND?",
+      "hits": [
+        4.2595,
+        4.4845
+      ]
+    },
+    {
+      "start": 5.5344999999999995,
+      "hit": 5.6095,
+      "end": 7.1095,
+      "text": "1945",
+      "hits": [
+        null
+      ]
+    },
+    {
+      "start": 7.7095,
+      "hit": 7.7845,
+      "end": 9.284500000000001,
+      "text": "LOCKED OUT",
+      "hits": [
+        7.7845,
+        null
+      ]
+    },
+    {
+      "start": 9.413,
+      "hit": 9.488,
+      "end": 10.988,
+      "text": "5,000 YEARS",
+      "hits": [
+        null,
+        10.338
+      ]
+    },
+    {
+      "start": 12.788,
+      "hit": 12.863,
+      "end": 14.363,
+      "text": "HOLD THE LAND",
+      "hits": [
+        12.863,
+        13.088,
+        13.188
+      ]
+    },
+    {
+      "start": 14.963000000000001,
+      "hit": 15.038,
+      "end": 16.538,
+      "text": "YOU EXIST",
+      "hits": [
+        16.113,
+        16.238
+      ]
+    },
+    {
+      "start": 17.088,
+      "hit": 17.163,
+      "end": 18.663,
+      "text": "WORLD WAR TWO",
+      "hits": [
+        17.338,
+        17.613,
+        17.888
+      ]
+    },
+    {
+      "start": 19.838,
+      "hit": 19.913,
+      "end": 21.188000000000002,
+      "text": "THE SURVIVORS",
+      "hits": [
+        20.038,
+        null
+      ]
+    },
+    {
+      "start": 21.188000000000002,
+      "hit": 21.263,
+      "end": 22.763,
+      "text": "THE U.N.",
+      "hits": [
+        21.538,
+        null
+      ]
+    },
+    {
+      "start": 23.638,
+      "hit": 23.713,
+      "end": 24.938000000000002,
+      "text": "CONTROL LAND",
+      "hits": [
+        null,
+        24.288
+      ]
+    },
+    {
+      "start": 24.938000000000002,
+      "hit": 25.013,
+      "end": 26.513,
+      "text": "GET PERMISSION",
+      "hits": [
+        null,
+        25.263
+      ]
+    },
+    {
+      "start": 26.5267,
+      "hit": 26.6017,
+      "end": 28.1017,
+      "text": "A NEW MEMBER",
+      "hits": [
+        28.3767,
+        null,
+        null
+      ]
+    },
+    {
+      "start": 28.4267,
+      "hit": 28.5017,
+      "end": 30.0017,
+      "text": "BREAKAWAY",
+      "hits": [
+        28.9517
+      ]
+    },
+    {
+      "start": 31.213900000000002,
+      "hit": 31.2889,
+      "end": 32.7889,
+      "text": "SPAIN",
+      "hits": [
+        31.2889
+      ]
+    },
+    {
+      "start": 33.5139,
+      "hit": 33.5889,
+      "end": 35.0889,
+      "text": "CHINA",
+      "hits": [
+        33.5889
+      ]
+    },
+    {
+      "start": 35.1889,
+      "hit": 35.2639,
+      "end": 36.7639,
+      "text": "THE UK",
+      "hits": [
+        35.2639,
+        null
+      ]
+    },
+    {
+      "start": 36.988899999999994,
+      "hit": 37.0639,
+      "end": 38.5639,
+      "text": "AFRICA",
+      "hits": [
+        37.3639
+      ]
+    },
+    {
+      "start": 39.463899999999995,
+      "hit": 39.5389,
+      "end": 41.0389,
+      "text": "RECOGNISE?",
+      "hits": [
+        39.8639
+      ]
+    },
+    {
+      "start": 42.2639,
+      "hit": 42.3389,
+      "end": 43.8389,
+      "text": "CRACKS SPREAD",
+      "hits": [
+        42.8139,
+        null
+      ]
+    },
+    {
+      "start": 45.323899999999995,
+      "hit": 45.3989,
+      "end": 46.8989,
+      "text": "NO CONSPIRACY",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 47.298899999999996,
+      "hit": 47.3739,
+      "end": 48.8739,
+      "text": "DOOR SHUT",
+      "hits": [
+        48.7739,
+        49.1239
+      ]
+    },
+    {
+      "start": 50.048899999999996,
+      "hit": 50.1239,
+      "end": 51.6239,
+      "text": "PARENT COUNTRY",
+      "hits": [
+        50.4239,
+        50.7489
+      ]
+    },
+    {
+      "start": 51.673899999999996,
+      "hit": 51.7489,
+      "end": 52.7846,
+      "text": "PERMISSION SLIP",
+      "hits": [
+        51.7489,
+        52.1739
+      ]
+    },
+    {
+      "start": 52.7846,
+      "hit": 52.8596,
+      "end": 54.3596,
+      "text": "A CARTEL",
+      "hits": [
+        52.8596,
+        52.9596
+      ]
+    },
+    {
+      "start": 54.7224,
+      "hit": 54.7974,
+      "end": 56.2974,
+      "text": "EVERYONE INSIDE",
+      "hits": [
+        56.0974,
+        56.5724
+      ]
+    },
+    {
+      "start": 57.322399999999995,
+      "hit": 57.3974,
+      "end": 58.83,
+      "text": "TOO MUCH",
+      "hits": [
+        57.3974,
+        57.5724
+      ]
+    }
+  ]
+}

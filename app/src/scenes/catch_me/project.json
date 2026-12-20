@@ -1,0 +1,7 @@
+{
+  "project":"catch_me", "title":"Catch Me | One More Morning",
+  "size":[1080,1920], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"catch_me/film","id":"snapshot","start":0,"end":13.333333333333334}],
+  "transitions":[]
+}

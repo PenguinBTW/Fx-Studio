@@ -1,0 +1,100 @@
+[
+  {
+    "at": 0.0,
+    "set": "council",
+    "power": 3,
+    "action": "39 mm dolly through vacant seats into the lit atlas on the long table. The room is already deciding something.",
+    "sound": "Valley"
+  },
+  {
+    "at": 3.5,
+    "set": "relief",
+    "power": 3,
+    "action": "58 mm glide down snow-covered peaks into a valley with a river, bridge and village.",
+    "sound": "Valley"
+  },
+  {
+    "at": 7.616666666666666,
+    "set": "relief",
+    "power": 3,
+    "action": "53 mm overhead. Show one labelled border and two countries in contrasting inks.",
+    "sound": "Valley"
+  },
+  {
+    "at": 11.133333333333333,
+    "set": "relief",
+    "power": 5,
+    "action": "64 mm along the losing rank. Pull back as brass advances and one town changes country without moving.",
+    "sound": "Valley"
+  },
+  {
+    "at": 17.366666666666667,
+    "set": "council",
+    "power": 5,
+    "action": "73 mm close-up on a date. A desk press strikes 1945, pinning the rule to the same atlas.",
+    "sound": "The rule"
+  },
+  {
+    "at": 21.4,
+    "set": "council",
+    "power": 3,
+    "action": "35 mm pull out from the rigid new line, find the empty leather chairs again, tilt up to the pendant lamp.",
+    "sound": "The rule"
+  },
+  {
+    "at": 25.266666666666666,
+    "set": "street",
+    "power": 4,
+    "action": "33 mm the lamp iris becomes the sun. Tilt down across the skyline to the painted street; a bus draws us into town.",
+    "sound": "The rule"
+  },
+  {
+    "at": 30.933333333333334,
+    "set": "street",
+    "power": 3,
+    "action": "54 mm track to the Hargeisa facade, the light moving across the letters. A near awning frames the name on Somaliland.",
+    "sound": "Street in daylight"
+  },
+  {
+    "at": 35.78333333333333,
+    "set": "street",
+    "power": 4,
+    "action": "30 mm lower and travel with the market, people and traffic. Bank facade motivates the paper insert.",
+    "sound": "Street in daylight"
+  },
+  {
+    "at": 38.96666666666667,
+    "set": "civic",
+    "power": 3,
+    "action": "64 mm sweep over a spreading fan of engraved notes. The dark passport slides over them, catching the gold tooling.",
+    "sound": "Street in daylight"
+  },
+  {
+    "at": 42.733333333333334,
+    "set": "street",
+    "power": 4,
+    "action": "55 mm vehicle-height pass along a police vehicle and up to the tricolour in front of the street.",
+    "sound": "Street in daylight"
+  },
+  {
+    "at": 46.55,
+    "set": "civic",
+    "power": 3,
+    "action": "46 mm track a marked ballot down a slot. Pull back to see successive election years printed on the paper record.",
+    "sound": "The missing name"
+  },
+  {
+    "at": 53.86666666666667,
+    "set": "atlas",
+    "power": 4,
+    "action": "55 mm pass over that paper into a numbered folio of the Horn. Keep the label aligned to the coast on Look for Somaliland.",
+    "sound": "The missing name"
+  },
+  {
+    "at": 58.03333333333333,
+    "set": "atlas",
+    "power": 1,
+    "action": "85 mm the separate name lifts away leaving Somalia on the membership plate. No movement of land, no end card.",
+    "sound": "The missing name"
+  }
+]

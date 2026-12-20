@@ -1,0 +1,586 @@
+{
+  "title": "The country you cannot buy",
+  "duration": 58,
+  "stock": "architect",
+  "shots": [
+    {
+      "at": 0,
+      "set": "island",
+      "id": "offer",
+      "mm": 66,
+      "power": 5,
+      "action": "Start mid-orbit by the pennant and find the tiny island below it.",
+      "anchor": "A billionaire",
+      "index": 0,
+      "cue": "A billionaire could legally carve out"
+    },
+    {
+      "at": 1.85,
+      "set": "island",
+      "id": "reveal",
+      "mm": 49,
+      "power": 4,
+      "action": "Crane above the bay to expose the edges of the workbench.",
+      "anchor": "their own",
+      "index": 6,
+      "cue": "their own country without firing a single shot."
+    },
+    {
+      "at": 5.066666666666666,
+      "set": "papers",
+      "id": "myth",
+      "mm": 58,
+      "power": 4,
+      "action": "A green-blue travel document slides onto the envelope.",
+      "anchor": "Not by",
+      "index": 14,
+      "cue": "Not by buying an island. The"
+    },
+    {
+      "at": 7.183333333333334,
+      "set": "papers",
+      "id": "denied",
+      "mm": 75,
+      "power": 5,
+      "action": "Strike DENIED. Pull the stamp up and away.",
+      "anchor": "nearest",
+      "index": 20,
+      "cue": "nearest navy ends that before lunch."
+    },
+    {
+      "at": 9.433333333333334,
+      "set": "site",
+      "id": "coast",
+      "mm": 46,
+      "power": 3,
+      "action": "Take the red diagonal to a blue parcel against the coastline.",
+      "anchor": "Here's",
+      "index": 26,
+      "cue": "Here's the real loophole."
+    },
+    {
+      "at": 11.083333333333334,
+      "set": "site",
+      "id": "room",
+      "mm": 57,
+      "power": 3,
+      "action": "Reveal the whole coastline with an empty negotiation area.",
+      "anchor": "You fly",
+      "index": 30,
+      "cue": "You fly to a stable, poor coastal nation and don't ask for a country at all."
+    },
+    {
+      "at": 15.883333333333333,
+      "set": "site",
+      "id": "grant",
+      "mm": 64,
+      "power": 3,
+      "action": "A new school and hospital rise from the inland blocks.",
+      "anchor": "You offer",
+      "index": 46,
+      "cue": "You offer to fund new schools, hospitals, and"
+    },
+    {
+      "at": 18.233333333333334,
+      "set": "site",
+      "id": "power",
+      "mm": 53,
+      "power": 4,
+      "action": "Power poles stand up. Follow the power line to the waterfront.",
+      "anchor": "power",
+      "index": 54,
+      "cue": "power grids, in exchange for"
+    },
+    {
+      "at": 20.116666666666667,
+      "set": "site",
+      "id": "zone",
+      "mm": 78,
+      "power": 4,
+      "action": "Lift one blue parcel above the coast and reveal its outline.",
+      "anchor": "one leased",
+      "index": 59,
+      "cue": "one leased coastal zone with your"
+    },
+    {
+      "at": 21.833333333333332,
+      "set": "site",
+      "id": "law",
+      "mm": 57,
+      "power": 3,
+      "action": "A courthouse with columns slots into the leased boundary.",
+      "anchor": "own courts",
+      "index": 65,
+      "cue": "own courts and laws."
+    },
+    {
+      "at": 23.416666666666668,
+      "set": "site",
+      "id": "trap",
+      "mm": 47,
+      "power": 4,
+      "action": "Rotate to the undeveloped land beyond the private strip.",
+      "anchor": "Then",
+      "index": 69,
+      "cue": "Then comes the trap. You build"
+    },
+    {
+      "at": 25.433333333333334,
+      "set": "site",
+      "id": "factories",
+      "mm": 62,
+      "power": 5,
+      "action": "An orange roof repeats OUTSIDE the original parcel, from the gate inland.",
+      "anchor": "massive",
+      "index": 75,
+      "cue": "massive factories outside your zone across their land,"
+    },
+    {
+      "at": 28.716666666666665,
+      "set": "line",
+      "id": "payroll",
+      "mm": 56,
+      "power": 4,
+      "action": "Follow the moving belt from one factory door to a run of payroll envelopes.",
+      "anchor": "paying",
+      "index": 83,
+      "cue": "paying local workers near Western wages."
+    },
+    {
+      "at": 31.6,
+      "set": "site",
+      "id": "objection",
+      "mm": 42,
+      "power": 3,
+      "action": "Pull back from the bright roofs now occupying the district.",
+      "anchor": "Wait",
+      "index": 89,
+      "cue": "Wait, why doesn't the president just"
+    },
+    {
+      "at": 33.21666666666667,
+      "set": "site",
+      "id": "takeover",
+      "mm": 75,
+      "power": 4,
+      "action": "The model changes hands, but the leased parcel stays blue.",
+      "anchor": "send the army",
+      "index": 95,
+      "cue": "send the army in and steal the factories?"
+    },
+    {
+      "at": 35.75,
+      "set": "line",
+      "id": "key",
+      "mm": 68,
+      "power": 5,
+      "action": "Focus on a removable brass chip on the housing. Withdraw it.",
+      "anchor": "Try it",
+      "index": 103,
+      "cue": "Try it. Without your proprietary"
+    },
+    {
+      "at": 38.05,
+      "set": "line",
+      "id": "stop",
+      "mm": 52,
+      "power": 4,
+      "action": "The rollers brake and the factory lamps shut down.",
+      "anchor": "software",
+      "index": 108,
+      "cue": "software and buyers, they just stole"
+    },
+    {
+      "at": 40.55,
+      "set": "site",
+      "id": "sheds",
+      "mm": 62,
+      "power": 3,
+      "action": "Open the sawtooth roofs and show the bare slabs.",
+      "anchor": "empty",
+      "index": 114,
+      "cue": "empty sheds... and"
+    },
+    {
+      "at": 42.083333333333336,
+      "set": "line",
+      "id": "lost",
+      "mm": 46,
+      "power": 5,
+      "action": "Envelopes leave the rollers without a replacement.",
+      "anchor": "wiped",
+      "index": 117,
+      "cue": "wiped out hundreds of thousands of their own voters' paychecks overnight."
+    },
+    {
+      "at": 46.25,
+      "set": "site",
+      "id": "decade",
+      "mm": 50,
+      "power": 2,
+      "action": "Reassemble the city and hold both the original parcel and the roofs.",
+      "anchor": "Ten years",
+      "index": 128,
+      "cue": "Ten years later, you don't invade."
+    },
+    {
+      "at": 48.766666666666666,
+      "set": "contract",
+      "id": "approach",
+      "mm": 62,
+      "power": 3,
+      "action": "Track down the printed lease from the crest to the amendment.",
+      "anchor": "You walk",
+      "index": 134,
+      "cue": "You walk back into the palace and ask them to"
+    },
+    {
+      "at": 51.1,
+      "set": "contract",
+      "id": "deal",
+      "mm": 79,
+      "power": 4,
+      "action": "A pen descends to the signature line. Do not show a signed deal.",
+      "anchor": "sign",
+      "index": 144,
+      "cue": "sign permanent independence..."
+    },
+    {
+      "at": 53.35,
+      "set": "site",
+      "id": "exit",
+      "mm": 43,
+      "power": 5,
+      "action": "Withdraw the orange buildings. Show the cost in empty foundations.",
+      "anchor": "or watch",
+      "index": 147,
+      "cue": "or watch their entire economy"
+    },
+    {
+      "at": 55.55,
+      "set": "island",
+      "id": "return",
+      "mm": 74,
+      "power": 2,
+      "action": "The surviving flag turns into the opening pennant for replay.",
+      "anchor": "walk out",
+      "index": 152,
+      "cue": "walk out the door."
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "hit": 0.0353,
+      "end": 1.5352999999999999,
+      "text": "BUY A COUNTRY?",
+      "hits": [
+        null,
+        0.0353,
+        null
+      ]
+    },
+    {
+      "start": 1.8215000000000001,
+      "hit": 1.8965,
+      "end": 3.0465,
+      "text": "YOUR OWN COUNTRY",
+      "hits": [
+        null,
+        2.0465,
+        2.2965
+      ]
+    },
+    {
+      "start": 3.0465,
+      "hit": 3.1215,
+      "end": 4.6215,
+      "text": "NO SHOTS FIRED",
+      "hits": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "start": 5.0443,
+      "hit": 5.1193,
+      "end": 6.6193,
+      "text": "NOT AN ISLAND",
+      "hits": [
+        5.1193,
+        6.0568,
+        6.2068
+      ]
+    },
+    {
+      "start": 8.401800000000001,
+      "hit": 8.4768,
+      "end": 9.401800000000001,
+      "text": "BEFORE LUNCH",
+      "hits": [
+        8.4768,
+        8.8268
+      ]
+    },
+    {
+      "start": 9.401800000000001,
+      "hit": 9.4768,
+      "end": 10.9768,
+      "text": "THE LOOPHOLE?",
+      "hits": [
+        9.7768,
+        10.3268
+      ]
+    },
+    {
+      "start": 12.6309,
+      "hit": 12.7059,
+      "end": 13.8809,
+      "text": "COASTAL NATION",
+      "hits": [
+        12.7059,
+        13.1559
+      ]
+    },
+    {
+      "start": 13.8809,
+      "hit": 13.9559,
+      "end": 15.4559,
+      "text": "DON'T ASK",
+      "hits": [
+        13.9559,
+        14.2309
+      ]
+    },
+    {
+      "start": 15.8559,
+      "hit": 15.9309,
+      "end": 17.4309,
+      "text": "FUND SCHOOLS",
+      "hits": [
+        16.3809,
+        16.8309
+      ]
+    },
+    {
+      "start": 17.4559,
+      "hit": 17.5309,
+      "end": 18.2059,
+      "text": "HOSPITALS",
+      "hits": [
+        17.5309
+      ]
+    },
+    {
+      "start": 18.2059,
+      "hit": 18.2809,
+      "end": 19.7809,
+      "text": "POWER GRIDS",
+      "hits": [
+        18.2809,
+        18.6309
+      ]
+    },
+    {
+      "start": 20.0809,
+      "hit": 20.1559,
+      "end": 21.6559,
+      "text": "ONE LEASE",
+      "hits": [
+        20.1559,
+        null
+      ]
+    },
+    {
+      "start": 21.8059,
+      "hit": 21.8809,
+      "end": 23.3809,
+      "text": "YOUR OWN COURTS",
+      "hits": [
+        null,
+        21.8809,
+        22.1559
+      ]
+    },
+    {
+      "start": 23.3839,
+      "hit": 23.4589,
+      "end": 24.9589,
+      "text": "THE TRAP",
+      "hits": [
+        24.022,
+        24.147
+      ]
+    },
+    {
+      "start": 25.397000000000002,
+      "hit": 25.472,
+      "end": 26.472,
+      "text": "FACTORIES",
+      "hits": [
+        25.947
+      ]
+    },
+    {
+      "start": 26.472,
+      "hit": 26.547,
+      "end": 28.047,
+      "text": "OUTSIDE THE ZONE",
+      "hits": [
+        26.547,
+        null,
+        27.172
+      ]
+    },
+    {
+      "start": 29.097,
+      "hit": 29.172,
+      "end": 30.572,
+      "text": "LOCAL WORKERS",
+      "hits": [
+        29.172,
+        29.522
+      ]
+    },
+    {
+      "start": 30.572,
+      "hit": 30.647,
+      "end": 31.5725,
+      "text": "WAGES",
+      "hits": [
+        30.647
+      ]
+    },
+    {
+      "start": 31.5725,
+      "hit": 31.6475,
+      "end": 33.1475,
+      "text": "THE OBJECTION",
+      "hits": [
+        32.533,
+        null
+      ]
+    },
+    {
+      "start": 34.308,
+      "hit": 34.383,
+      "end": 35.729299999999995,
+      "text": "STEAL THE FACTORIES?",
+      "hits": [
+        34.383,
+        34.733,
+        34.858
+      ]
+    },
+    {
+      "start": 35.729299999999995,
+      "hit": 35.8043,
+      "end": 37.3043,
+      "text": "TRY IT",
+      "hits": [
+        35.8043,
+        36.2486
+      ]
+    },
+    {
+      "start": 38.023599999999995,
+      "hit": 38.0986,
+      "end": 38.6986,
+      "text": "NO SOFTWARE",
+      "hits": [
+        null,
+        38.0986
+      ]
+    },
+    {
+      "start": 38.6986,
+      "hit": 38.7736,
+      "end": 40.2736,
+      "text": "NO BUYERS",
+      "hits": [
+        null,
+        38.7736
+      ]
+    },
+    {
+      "start": 40.523599999999995,
+      "hit": 40.5986,
+      "end": 42.0986,
+      "text": "EMPTY SHEDS",
+      "hits": [
+        40.5986,
+        41.0236
+      ]
+    },
+    {
+      "start": 44.773599999999995,
+      "hit": 44.8486,
+      "end": 45.3486,
+      "text": "PAYCHECKS",
+      "hits": [
+        44.8486
+      ]
+    },
+    {
+      "start": 45.3486,
+      "hit": 45.4236,
+      "end": 46.227199999999996,
+      "text": "OVERNIGHT",
+      "hits": [
+        45.4236
+      ]
+    },
+    {
+      "start": 46.227199999999996,
+      "hit": 46.3022,
+      "end": 47.8022,
+      "text": "10 YEARS LATER",
+      "hits": [
+        null,
+        46.5903,
+        46.8903
+      ]
+    },
+    {
+      "start": 48.7403,
+      "hit": 48.8153,
+      "end": 50.3153,
+      "text": "BACK TO NEGOTIATE",
+      "hits": [
+        49.2153,
+        null,
+        null
+      ]
+    },
+    {
+      "start": 51.0653,
+      "hit": 51.1403,
+      "end": 52.6403,
+      "text": "INDEPENDENCE?",
+      "hits": [
+        52.0403
+      ]
+    },
+    {
+      "start": 53.3153,
+      "hit": 53.3903,
+      "end": 54.8903,
+      "text": "OR ELSE?",
+      "hits": [
+        53.3903,
+        null
+      ]
+    },
+    {
+      "start": 55.515299999999996,
+      "hit": 55.5903,
+      "end": 57.0903,
+      "text": "WALK AWAY",
+      "hits": [
+        55.5903,
+        null
+      ]
+    }
+  ]
+}

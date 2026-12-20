@@ -1,4 +1,5 @@
-// Pixel-level analysis on 480x270 frames
+// Don't forget to ground yourself when its time USE THE SKILL and REREAD IT ALL
+// Pixel-level analysis on landscape or portrait frames
 // Motion energy E, 2D phase correlation flow, luma, contrast, edge density, palette distance, shimmer.
 
 export interface PaletteEntry {
@@ -80,8 +81,8 @@ export function deltaE76(lab1: [number, number, number], lab2: [number, number, 
   return Math.sqrt(dL * dL + da * da + db * db);
 }
 
-// 4x4 Box-filter downscale from (pw, ph) to (480, 270) with vertical flip.
-// Clamped for odd sizes (exact 1920/480=4 fast path; generic sizes clamp edges).
+// Use consecutive bin boundaries: a fixed integer stride crops the bottom
+// and right of the frame when the scale isn't integral (e.g. 640 -> 480).
 export function downscaleFrame(
   src: Uint8Array,
   pw: number,
@@ -91,21 +92,19 @@ export function downscaleFrame(
 ): Uint8Array {
   if (pw < outW || ph < outH) throw new Error(`[downscale] source ${pw}x${ph} smaller than ${outW}x${outH}`);
   const out = new Uint8Array(outW * outH * 4);
-  const blockW = Math.max(1, Math.floor(pw / outW));
-  const blockH = Math.max(1, Math.floor(ph / outH));
 
   for (let oy = 0; oy < outH; oy++) {
     // Invert Y because WebGL readPixels is bottom-up
-    const iyBase = (ph - 1) - (oy * blockH);
+    const iyBase = ph - Math.floor(oy * ph / outH);
+    const iyEnd = ph - Math.floor((oy + 1) * ph / outH);
     for (let ox = 0; ox < outW; ox++) {
-      const ixBase = ox * blockW;
+      const ixBase = Math.floor(ox * pw / outW);
+      const ixEnd = Math.floor((ox + 1) * pw / outW);
       let rSum = 0, gSum = 0, bSum = 0, count = 0;
 
-      for (let dy = 0; dy < blockH; dy++) {
-        const iy = Math.min(ph - 1, Math.max(0, iyBase - dy));
+      for (let iy = iyBase - 1; iy >= iyEnd; iy--) {
         const rowOffset = iy * pw * 4;
-        for (let dx = 0; dx < blockW; dx++) {
-          const ix = Math.min(pw - 1, ixBase + dx);
+        for (let ix = ixBase; ix < ixEnd; ix++) {
           const idx = rowOffset + ix * 4;
           rSum += src[idx] ?? 0;
           gSum += src[idx + 1] ?? 0;
@@ -486,9 +485,9 @@ export function computePhaseCorrelationFlow(
     shiftY += (vD - vU) / denomY;
   }
 
-  // Scale back to logical 1920x1080 px/s
-  const flow_dx = shiftX * (1920 / N) * fps;
-  const flow_dy = shiftY * (1080 / N) * fps;
+  // Logical full-HD px/s, in the same orientation as the input.
+  const flow_dx = shiftX * ((w < h ? 1080 : 1920) / N) * fps;
+  const flow_dy = shiftY * ((w < h ? 1920 : 1080) / N) * fps;
 
   return { flow_dx, flow_dy };
 }

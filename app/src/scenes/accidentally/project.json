@@ -1,0 +1,7 @@
+{
+  "project":"accidentally", "title":"Accidentally | Double Scoop",
+  "size":[1920,1080], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"accidentally/film","id":"scoop","start":0,"end":189}],
+  "transitions":[]
+}

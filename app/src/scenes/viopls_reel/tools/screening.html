@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viopls / Opening minutes</title>
+<style>
+:root{color-scheme:dark;--paper:#f4efe3;--muted:#acaea9;--line:#ffffff24;--hot:#ffbd69}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 9%,#25302f77,transparent 58%),#101313;color:var(--paper);font:16px/1.4 "Trebuchet MS",sans-serif;min-height:100vh}
+main{margin:auto;width:min(94vw,1550px)}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{height:76px;border-bottom:1px solid var(--line);margin-bottom:24px}
+header b{font:bold italic 33px Georgia,serif;letter-spacing:-.06em}
+small,.meta,time{font:700 11px/1.35 "Consolas",monospace;text-transform:uppercase;letter-spacing:.125em;color:var(--muted)}
+.meta{color:var(--hot)}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;text-align:left;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+header button{background:var(--paper);color:#121817;font-size:14px;border-radius:3px;padding:10px 19px;font-weight:bold}
+header button:hover{background:var(--hot)}
+.programme{display:grid;grid-template-columns:minmax(0,1fr) clamp(287px,24vw,365px);gap:clamp(20px,2.6vw,54px)}
+.screen{min-width:0}
+video{width:100%;max-height:69vh;aspect-ratio:16/9;display:block;background:#090b0c;object-fit:contain;box-shadow:0 13px 46px #0003}
+nav button{width:100%;display:grid;align-items:center;grid-template-columns:38% 1fr;gap:15px;border-bottom:1px solid var(--line);padding:15px 0}
+nav button:first-of-type{margin-top:7px;border-top:1px solid var(--line)}
+nav img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;opacity:.7}
+nav strong{display:block;margin:4px 0 1px;line-height:1.14;font-size:clamp(17px,1.3vw,21px)}
+nav em{font:14px/1.16 Georgia,serif;font-style:italic;color:var(--muted)}
+nav button:hover img,nav button[aria-current=true] img{opacity:1}
+nav button[aria-current=true] img{outline:2px solid var(--hot);outline-offset:-2px}
+nav button[aria-current=true] :is(strong,small){color:var(--hot)}
+.info{margin-top:24px}
+h1{font:normal clamp(27px,2.66vw,45px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:8px 0}
+p{color:#c7cac1;font-size:16px;max-width:78ch;margin:12px 0 18px}
+label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:18px 0}
+input{width:16px;height:16px;accent-color:var(--hot);margin:0}
+summary{cursor:pointer;padding:17px 0;font-weight:bold;border-top:1px solid var(--line)}
+details{margin:12px 0 0}details p{max-width:90ch;font-size:15px}
+#shots{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:0 34px}
+#shots button{display:grid;grid-template-columns:minmax(90px,26%) 1fr;gap:17px;padding:15px 0;align-items:center;border-top:1px solid var(--line)}
+#shots i{background-repeat:no-repeat;display:block;aspect-ratio:16/9}
+#shots time,#shots button:hover{color:var(--hot)}
+#shots span{font:15px/1.34 Georgia,serif}
+#shots b{display:block;color:var(--muted);font:13px/1.35 "Trebuchet MS",sans-serif;margin-top:5px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+footer span{margin-right:auto}
+footer a:hover{color:var(--hot)}
+@media(max-width:900px){
+ .programme{display:block}main{width:94vw}header{height:65px;margin-bottom:14px}header .meta{display:none}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+ nav button,nav button:first-of-type{padding:7px 0 13px;margin:0;display:block;border-top:0}
+ nav img{margin-bottom:6px}nav strong{font-size:16px}nav em{font-size:13px}
+ .info{margin-top:16px}#shots{display:block}aside{margin-top:20px}p{font-size:15px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="row"><b>Viopls</b><span class="meta"> / Opening minutes</span></div>
+<a href="shorts.html">Six Shorts &#8599;</a>
+<button id="all">Play all &nbsp; &#9654; &nbsp; 04:00</button></header>
+<div class="programme">
+  <section class="screen">
+    <video id="video" playsinline controls preload="metadata" aria-label="Opening minute"></video>
+    <div class="info" aria-live="polite"><div class="meta" id="section"></div>
+    <h1></h1><p id="lead"></p></div>
+  </section>
+  <aside><div class="row"><small>Screening order</small><small>04 films</small></div>
+  <nav aria-label="Film selection"></nav>
+  <label><input id="next" type="checkbox" checked> Continue to the next film</label></aside>
+</div>
+<details><summary id="summary">Shot plan</summary>
+<p id="art"></p><p id="edit"></p>
+<div id="shots"></div></details>
+<footer><span>1920 &times; 1080 &nbsp; / &nbsp; 60 fps &nbsp; / &nbsp; Kokoro scratch VO + upright piano</span><!--REEL--><a id="source">Open MP4 &#8599;</a></footer>
+</main>
+<script>
+const films=/*SLATE*/;
+const $=q=>document.querySelector(q),video=$('video'),nav=$('nav');
+const two=x=>String(x).padStart(2,'0');
+let active=0;
+for(const [i,f] of films.entries()){
+  const b=document.createElement('button');
+  b.innerHTML=`<img src="${f.id}.jpg" alt=""><span><small>${two(i+2)} &nbsp; / &nbsp; 01:00</small><strong>${f.label}</strong><em>${f.treatment}</em></span>`;
+  b.onclick=()=>{load(i,true);if(matchMedia('(max-width:900px)').matches)video.scrollIntoView({block:'center'})};
+  nav.append(b);
+}
+function load(i,play=false){
+  const f=films[i];active=i;
+  video.pause();video.poster=f.id+'.jpg';video.src=f.file;
+  video.setAttribute('aria-label',f.title);
+  $('#source').href=f.file;
+  $('#section').textContent=`0${i+2} / ${f.treatment}`;
+  $('h1').textContent=f.title;
+  $('#lead').textContent=f.lead;
+  $('#art').textContent=f.art;
+  $('#edit').textContent=f.edit;
+  $('#summary').textContent=`Shot plan & edit notes  /  ${f.shots.length} shots`;
+  Array.from(nav.children).forEach((n,j)=>n.setAttribute('aria-current',i===j));
+  const board=$('#shots');board.replaceChildren();
+  for(const [j,q] of f.shots.entries()){
+    const b=document.createElement('button'),n=f.shots.length;
+    b.innerHTML=`<i style="background-image:url(${f.id}-shots.jpg);background-size:${n*100}% auto;background-position:${100*j/(n-1)}% center"></i><span><time>00:${q.at.toFixed(2).padStart(5,'0')} / ${q.set}</time><br>${q.action}<b></b></span>`;
+    b.querySelector('b').textContent=q.cue;
+    b.onclick=()=>{video.currentTime=q.at;video.scrollIntoView({block:'center'});video.play().catch(()=>{})};
+    board.append(b);
+  }
+  if(play)video.play().catch(()=>{});
+}
+$('#all').onclick=()=>{$('#next').checked=true;load(0,true)};
+video.onended=()=>{if($('#next').checked&&active+1<films.length)load(active+1,true)};
+load(Math.max(0,films.findIndex(f=>location.hash==='#'+f.id)));
+</script>
+</body>
+</html>

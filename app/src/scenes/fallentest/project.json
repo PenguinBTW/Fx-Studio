@@ -1,0 +1,19 @@
+{
+  "project": "fallentest",
+  "title": "Fallen Survival server-grid intro draft",
+  "size": [1920, 1080],
+  "fps": 60,
+  "audio": "audio/murder_in_my_mind.mp3",
+  "audioOffset": 6.5,
+  "audioFadeOut": 0.35,
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "fallentest/intro",
+      "id": "intro",
+      "start": 0,
+      "end": 15
+    }
+  ],
+  "transitions": []
+}

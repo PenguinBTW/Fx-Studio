@@ -47,6 +47,11 @@ export interface ProjectManifest {
   size?: [number, number];
   /** Seconds into the soundtrack that project time 0 plays (for cut-downs that start mid-song). */
   audioOffset?: number;
+  /** Existing video edited into a plate under the graphics by scripts/footage.ts (docs/cli/footage-compositing.md).
+   *  Its presence also makes timeline gaps transparent instead of black. */
+  footage?: { clips: { src: string; in?: number; out?: number; at?: number; speed?: number; volume?: number; fit?: 'cover' | 'contain' | 'stretch' }[]; fit?: 'cover' | 'contain' | 'stretch'; background?: string; fps?: number; audio?: 'keep' | 'mute'; gain?: number; duck?: boolean; duckRatio?: number };
+  /** Render timeline gaps (no active entry) as transparent instead of black, for alpha overlay exports. Implied by `footage`. */
+  transparent?: boolean;
 }
 
 /** Selection priority: explicit (?project= / --project) > pointer file > fallback. */

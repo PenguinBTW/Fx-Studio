@@ -1,0 +1,51 @@
+{
+ "project": "losermc",
+ "title": "Loser \u00e2\u20ac\u201d ICE-style voxel MV intro test (Tame Impala)",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 60,
+ "audio": "audio/song.mp3",
+ "audioOffset": 0,
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "scene": "losermc/losermc",
+   "id": "intro",
+   "start": 0,
+   "end": 18.29
+  },
+  {
+   "scene": "losermc/s_flight",
+   "id": "flight",
+   "start": 18.29,
+   "end": 35.64
+  },
+  {
+   "scene": "losermc/s_library",
+   "id": "library",
+   "start": 35.64,
+   "end": 47.21
+  },
+  {
+   "scene": "losermc/s_street",
+   "id": "street",
+   "start": 47.21,
+   "end": 87.69
+  },
+  {
+   "scene": "losermc/s_dream",
+   "id": "dream",
+   "start": 87.69,
+   "end": 122.39
+  },
+  {
+   "scene": "losermc/s_finale",
+   "id": "finale",
+   "start": 122.39,
+   "end": 145.54
+  }
+ ],
+ "transitions": []
+}

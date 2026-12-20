@@ -1,0 +1,61 @@
+{
+  "project": "child_lock_mediums3",
+  "title": "Child Lock: new mediums (round 11+)",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_parts/new_mediums7",
+      "id": "q00_sand",
+      "start": 0,
+      "end": 8,
+      "params": {
+        "style": "sand",
+        "label": "B2 \u00b7 DRAWN IN SAND: YOU, AND THE LOCKED DOOR",
+        "styleName": "sand animation (lightbox)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums7",
+      "id": "q01_vector",
+      "start": 8,
+      "end": 16,
+      "params": {
+        "style": "vector",
+        "label": "B4 \u2192 B7 \u00b7 HEARTBEAT \u2192 LOCK \u2192 QUESTION",
+        "styleName": "oscilloscope vector display"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums7",
+      "id": "q02_weather",
+      "start": 16,
+      "end": 24,
+      "params": {
+        "style": "weather",
+        "label": "B3 \u00b7 TOXIN FRONT MOVING IN; RESPONSE LATER",
+        "styleName": "TV weather map"
+      }
+    },
+    {
+      "scene": "child_lock_parts/snow_globe",
+      "id": "q03_snowglobe",
+      "start": 24,
+      "end": 32,
+      "params": {
+        "label": "B3 \u00b7 YOU CAN SEE EVERYTHING. CHANGE NOTHING.",
+        "styleName": "snow globe (3D)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/nesting_dolls",
+      "id": "q04_dolls",
+      "start": 32,
+      "end": 40,
+      "params": {
+        "label": "B3 \u00b7 LAYERS AROUND YOU. YOU'RE THE SMALLEST.",
+        "styleName": "nesting dolls (3D, lacquer)"
+      }
+    }
+  ],
+  "transitions": []
+}

@@ -1,0 +1,7 @@
+{
+  "project":"morning_after", "title":"One More Morning | Director's Cut",
+  "size":[1920,1080], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"morning_after/film","id":"lamplight","start":0,"end":146.66666666666666}],
+  "transitions":[]
+}

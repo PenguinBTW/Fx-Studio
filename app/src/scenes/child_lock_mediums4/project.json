@@ -1,0 +1,40 @@
+{
+  "project": "child_lock_mediums4",
+  "title": "Child Lock: new mediums (round 12+)",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_parts/chain_reaction",
+      "id": "r00_chain",
+      "start": 0,
+      "end": 9,
+      "params": {
+        "label": "B3 \u00b7 NOTHING MOVES UNTIL IT PHYSICALLY ARRIVES",
+        "styleName": "tabletop chain reaction (3D)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums8",
+      "id": "r01_safety",
+      "start": 9,
+      "end": 18,
+      "params": {
+        "style": "safety",
+        "label": "OBJECTION/B3 \u00b7 IN THE EVENT OF POISONING...",
+        "styleName": "airline safety card"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums8",
+      "id": "r02_manual",
+      "start": 18,
+      "end": 27,
+      "params": {
+        "style": "manual",
+        "label": "B6 \u00b7 OVERRIDE KIT: STEP 4 NOT SUPPORTED",
+        "styleName": "flat-pack assembly manual"
+      }
+    }
+  ],
+  "transitions": []
+}

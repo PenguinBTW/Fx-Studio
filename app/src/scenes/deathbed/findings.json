@@ -1,0 +1,212 @@
+{
+  "project": "deathbed",
+  "audit_timestamp": "2026-12-12T21:08:14.527322+00:00",
+  "master": {
+    "master": "One_More_Morning_Final_1080p60.mp4",
+    "bytes": 1331035819,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "frames": 8000,
+    "distinct": 8000,
+    "cfr": true,
+    "sync_windows": 88,
+    "max_lag_samples": 0,
+    "min_similarity": 0.999776,
+    "lufs": -14.0,
+    "dBTP": -2.0,
+    "sha256": "fbcf08d2052c4a0b8438a7e01775f1afa7d7b9db2b98b128e340427b5963f7fc",
+    "min_luma": 48.4,
+    "max_luma": 188.4,
+    "max_step": 22.77,
+    "min_step": 0.4,
+    "chunk_steps": [
+      [
+        10.0,
+        13.57
+      ],
+      [
+        20.0,
+        3.93
+      ],
+      [
+        30.0,
+        2.83
+      ],
+      [
+        40.0,
+        4.15
+      ],
+      [
+        50.0,
+        2.66
+      ],
+      [
+        60.0,
+        9.46
+      ],
+      [
+        70.0,
+        4.05
+      ],
+      [
+        80.0,
+        9.74
+      ],
+      [
+        90.0,
+        4.76
+      ],
+      [
+        100.0,
+        9.37
+      ],
+      [
+        110.0,
+        2.56
+      ],
+      [
+        120.0,
+        4.09
+      ],
+      [
+        130.0,
+        6.63
+      ]
+    ]
+  },
+  "checked_frames": 8000,
+  "blocking": 0,
+  "lyric_onset_misses": 0,
+  "margin_exceptions": 0,
+  "performance_note": "Offline export; measured preview frames above 25 ms are advisory. Check the decoded master frame cadence independently.",
+  "preview_overruns": [
+    {
+      "id": "F13-0-0-001",
+      "evidence": "frame time 140.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-485-485-002",
+      "evidence": "frame time 82.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3258-3258-001",
+      "evidence": "frame time 47.9ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3902-3902-002",
+      "evidence": "frame time 28.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-4500-4500-001",
+      "evidence": "frame time 33.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-4588-4588-002",
+      "evidence": "frame time 95.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-4772-4772-003",
+      "evidence": "frame time 25.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5288-5288-004",
+      "evidence": "frame time 73.0ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5987-5987-005",
+      "evidence": "frame time 69.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-6382-6382-001",
+      "evidence": "frame time 40.1ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-7000-7000-002",
+      "evidence": "frame time 56.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-7500-7500-001",
+      "evidence": "frame time 35.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-7957-7957-002",
+      "evidence": "frame time 79.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-8695-8695-003",
+      "evidence": "frame time 29.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-9000-9000-001",
+      "evidence": "frame time 30.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-9282-9282-002",
+      "evidence": "frame time 52.0ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-9388-9388-003",
+      "evidence": "frame time 29.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-10160-10160-004",
+      "evidence": "frame time 30.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-10500-10500-001",
+      "evidence": "frame time 30.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-10627-10627-002",
+      "evidence": "frame time 77.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-12000-12000-001",
+      "evidence": "frame time 25.1ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-12622-12622-002",
+      "evidence": "frame time 56.3ms exceeded 25.0ms budget"
+    }
+  ],
+  "waivers": {
+    "F12-0-1498-001": "0.00-14.98s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F01-963-987-001": "9.63-9.87s: word \"up\" (9.63\u00e2\u20ac\u201c9.87s) visible for 86.7% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F12-1500-2998-001": "15.00-29.98s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F09-2898-2913-001": "28.98-29.13s: Keep the lever action and the second crouch readable.",
+    "F01-1749-1787-001": "17.49-17.87s: word \"future\" (17.49\u00e2\u20ac\u201c17.87s) visible for 87.0% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F12-3000-4498-001": "30.00-44.98s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F02-3483-3497-001": "34.83-34.97s: word \"so\" peaked at 4.2% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F02-3519-3545-002": "35.19-35.45s: word \"we\" peaked at 4.2% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F12-4500-5998-001": "45.00-59.98s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F01-4733-4780-001": "47.33-47.80s: word \"short\" (47.33\u00e2\u20ac\u201c47.80s) visible for 89.3% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F12-6000-7498-001": "60.00-74.98s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F01-6296-6320-001": "62.96-63.20s: word \"up\" (62.96\u00e2\u20ac\u201c63.20s) visible for 86.7% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F02-7273-7290-001": "72.73-72.90s: word \"a\" peaked at 3.7% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F12-7500-8998-001": "75.00-89.98s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F15-7947-7947-001": "79.47-79.47s: Motion of two nested print borders in opposite directions. Four temporal samples on the master.",
+    "F15-7955-7955-002": "79.55-79.55s: Motion of two nested print borders in opposite directions. Four temporal samples on the master.",
+    "F15-7977-7992-003": "79.77-79.92s: Motion of two nested print borders in opposite directions. Four temporal samples on the master.",
+    "F01-7630-7654-001": "76.30-76.54s: word \"up\" (76.30\u00e2\u20ac\u201c76.54s) visible for 86.7% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F02-8332-8354-001": "83.32-83.54s: word \"me\" peaked at 4.6% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F12-9000-10498-001": "90.00-104.98s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F15-10310-10310-001": "103.10-103.10s: The train and lit film frame turn into the empty half of the pillow. Four temporal samples on the master.",
+    "F12-10500-11998-001": "105.00-119.98s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F09-10708-10723-001": "107.08-107.23s: Leave the other side still after the photo turns.",
+    "F09-11570-11585-002": "115.70-115.85s: Hold the foot while the pressure plate turns on. The splash follows the rising plank.",
+    "F09-11586-11601-003": "115.86-116.01s: Hold the foot while the pressure plate turns on. The splash follows the rising plank.",
+    "F02-11213-11253-001": "112.13-112.53s: word \"I'll\" peaked at 4.1% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F02-11253-11273-002": "112.53-112.73s: word \"make\" peaked at 4.0% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F02-11273-11290-003": "112.73-112.90s: word \"a\" peaked at 3.0% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F02-11290-11310-004": "112.90-113.10s: word \"cup\" peaked at 4.0% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F02-11310-11331-005": "113.10-113.31s: word \"of\" peaked at 4.1% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F02-11331-11389-006": "113.31-113.89s: word \"coffee\" peaked at 4.2% of frame height; keep the whole line inside the shot rather than enlarging this word alone.",
+    "F01-11630-11654-001": "116.30-116.54s: word \"up\" (116.30\u00e2\u20ac\u201c116.54s) visible for 86.7% of sung window. The exit contracts the last word before the next phrase; onset checked against the edit.",
+    "F12-12000-13332-001": "120.00-133.32s: A limited flat swatch test cannot represent lit, textured blocks, skin, paper grain and reflection colours. Check the graded frames for this interval.",
+    "F15-12965-13008-001": "129.65-130.08s: The pencil and dark hatching move over a high-contrast paper surface. Four temporal samples on the master.",
+    "F02-12606-12623-001": "126.06-126.23s: word \"a\" peaked at 3.9% of frame height; keep the whole line inside the shot rather than enlarging this word alone."
+  }
+}

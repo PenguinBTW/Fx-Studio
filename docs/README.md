@@ -48,6 +48,7 @@ docs/
 ├── cli/                              # Offline rendering, testing & command-line tooling
 │   ├── render-cli-reference.md       # Master CLI reference for bun scripts/render.ts (all modes)
 │   ├── video-export-pipeline.md      # Headless export, WebSocket frame streaming, GPU acceleration
+│   ├── footage-compositing.md        # Edit existing video into a plate + composite f(x) graphics over it (scripts/footage.ts)
 │   └── testing-and-verification.md   # Automated milestone regression suites & CI testing protocol
 │
 ├── feedback/                         # Human review & agent feedback
@@ -129,6 +130,7 @@ docs/
 ### F. Command-Line Interface & Video Export
 * [**Render CLI Reference (`bun scripts/render.ts`)**](cli/render-cli-reference.md): Complete reference for all subcommands (`stills`, `sheet`, `video`, `perf`, `motion`, `onion`, `godview`, `stitch`, `compare`), global parameters, and defaults.
 * [**Headless Video Export Pipeline & Acceleration**](cli/video-export-pipeline.md): Playwright frame evaluation, streaming rawvideo pipe to `Bun.spawn` FFmpeg, GPU hardware encoding (AMD AMF, NVIDIA NVENC), transparent alpha formats (ProRes 4444, WebM VP9), and sub-frame adaptive supersampling.
+* [**Footage Compositing (`bun scripts/footage.ts`)**](cli/footage-compositing.md): edit existing video files into a plate (trims, placement, speed, fit, audio), render transparent graphics (ProRes 4444, premultiplied alpha) and composite them over it; composite stills for review, footage + project audio mixing with ducking, NLE interpretation notes.
 * [**Long-Timeline Rendering (`docs/cli/long-timeline.md`)**](cli/long-timeline.md): declaring 10+ scenes / 9 transitions, memory smoke test (`smoke_memory.ts`), per-act chunked render + join (`render_chunks.ts`), `--scale 2` (4K) status, measured ms/frame.
 * [**Automated Engine Verification & Test Suites**](cli/testing-and-verification.md): Milestone regression suites (`test_milestone1.ts` through `test_milestone4.ts`), transition sweeps, transition seam checker (`check_seams.ts` / P9), visual tool tests, and continuous integration testing protocols.
 

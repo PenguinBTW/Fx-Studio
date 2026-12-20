@@ -1,0 +1,1396 @@
+{
+  "source": "02_we-might-be-a-parasite-to-our-own-body.md",
+  "duration": 60,
+  "lines": [
+    {
+      "text": "I'm about to describe the darkest empire you have ever heard of.",
+      "start": 0.1473,
+      "end": 3.4946
+    },
+    {
+      "text": "And I'm telling you right up front, this isn't a metaphor, and it isn't a sci-fi pitch.",
+      "start": 3.7872,
+      "end": 7.9823
+    },
+    {
+      "text": "Every single rule in it is physically happening right now, inches from your face.",
+      "start": 8.2015,
+      "end": 12.3755
+    },
+    {
+      "text": "Picture being born into this place.",
+      "start": 12.9048,
+      "end": 14.731
+    },
+    {
+      "text": "From your very first day, you are pumped full of chemical signals that rewrite what you want and force you to obey.",
+      "start": 15.0734,
+      "end": 20.7524
+    },
+    {
+      "text": "You get assigned one job for life. Say you're a farmer.",
+      "start": 21.1302,
+      "end": 24.0298
+    },
+    {
+      "text": "Every part of your body that isn't strictly necessary for farming is physically stripped away, until it is mathematically impossible for you to survive on your own outside the system.",
+      "start": 24.2879,
+      "end": 33.5676
+    },
+    {
+      "text": "You are permanently sterilised.",
+      "start": 34.0414,
+      "end": 35.6553
+    },
+    {
+      "text": "Ninety-nine point nine nine percent of the population is banned from ever having children.",
+      "start": 35.9841,
+      "end": 40.9931
+    },
+    {
+      "text": "Only one tiny, hidden, heavily guarded caste is allowed to pass anything on to the future.",
+      "start": 41.2363,
+      "end": 46.2953
+    },
+    {
+      "text": "And just in case you ever stop listening? Just in case you ever decide to walk off the job?",
+      "start": 46.7648,
+      "end": 51.8413
+    },
+    {
+      "text": "An explosive charge is wired into you from the day you are born.",
+      "start": 52.2039,
+      "end": 55.5001
+    },
+    {
+      "text": "Step out of line, and your own neighbours pull the trigger.",
+      "start": 55.8536,
+      "end": 58.3982
+    }
+  ],
+  "words": [
+    {
+      "word": "I'm",
+      "start": 0.1473,
+      "end": 0.2839,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "about",
+      "start": 0.2839,
+      "end": 0.5197,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "to",
+      "start": 0.5197,
+      "end": 0.6065,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "describe",
+      "start": 0.6065,
+      "end": 1.1899,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "the",
+      "start": 1.1899,
+      "end": 1.3264,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "darkest",
+      "start": 1.3264,
+      "end": 1.8228,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "empire",
+      "start": 1.8228,
+      "end": 2.4931,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "you",
+      "start": 2.4931,
+      "end": 2.642,
+      "phrase": 2,
+      "line": 0
+    },
+    {
+      "word": "have",
+      "start": 2.642,
+      "end": 2.7785,
+      "phrase": 2,
+      "line": 0
+    },
+    {
+      "word": "ever",
+      "start": 2.7785,
+      "end": 3.0267,
+      "phrase": 2,
+      "line": 0
+    },
+    {
+      "word": "heard",
+      "start": 3.0267,
+      "end": 3.3122,
+      "phrase": 2,
+      "line": 0
+    },
+    {
+      "word": "of.",
+      "start": 3.3122,
+      "end": 3.4946,
+      "phrase": 2,
+      "line": 0
+    },
+    {
+      "word": "And",
+      "start": 3.7872,
+      "end": 3.8741,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "I'm",
+      "start": 3.8741,
+      "end": 4.0355,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "telling",
+      "start": 4.0355,
+      "end": 4.3581,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "you",
+      "start": 4.3581,
+      "end": 4.5071,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "right",
+      "start": 4.5071,
+      "end": 4.7181,
+      "phrase": 4,
+      "line": 1
+    },
+    {
+      "word": "up",
+      "start": 4.7181,
+      "end": 4.8794,
+      "phrase": 4,
+      "line": 1
+    },
+    {
+      "word": "front,",
+      "start": 4.8794,
+      "end": 5.4007,
+      "phrase": 4,
+      "line": 1
+    },
+    {
+      "word": "this",
+      "start": 5.4007,
+      "end": 5.6117,
+      "phrase": 5,
+      "line": 1
+    },
+    {
+      "word": "isn't",
+      "start": 5.6117,
+      "end": 5.8351,
+      "phrase": 5,
+      "line": 1
+    },
+    {
+      "word": "a",
+      "start": 5.8351,
+      "end": 5.8971,
+      "phrase": 5,
+      "line": 1
+    },
+    {
+      "word": "metaphor,",
+      "start": 5.8971,
+      "end": 6.6046,
+      "phrase": 5,
+      "line": 1
+    },
+    {
+      "word": "and",
+      "start": 6.6046,
+      "end": 6.7287,
+      "phrase": 6,
+      "line": 1
+    },
+    {
+      "word": "it",
+      "start": 6.7287,
+      "end": 6.8032,
+      "phrase": 6,
+      "line": 1
+    },
+    {
+      "word": "isn't",
+      "start": 6.8032,
+      "end": 7.0266,
+      "phrase": 6,
+      "line": 1
+    },
+    {
+      "word": "a",
+      "start": 7.0266,
+      "end": 7.1383,
+      "phrase": 6,
+      "line": 1
+    },
+    {
+      "word": "sci-fi",
+      "start": 7.1383,
+      "end": 7.6347,
+      "phrase": 6,
+      "line": 1
+    },
+    {
+      "word": "pitch.",
+      "start": 7.6347,
+      "end": 7.9823,
+      "phrase": 6,
+      "line": 1
+    },
+    {
+      "word": "Every",
+      "start": 8.2015,
+      "end": 8.4994,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "single",
+      "start": 8.4994,
+      "end": 8.8965,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "rule",
+      "start": 8.8965,
+      "end": 9.182,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "in",
+      "start": 9.182,
+      "end": 9.2689,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "it",
+      "start": 9.2689,
+      "end": 9.3682,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "is",
+      "start": 9.3682,
+      "end": 9.5295,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "physically",
+      "start": 9.5295,
+      "end": 9.9391,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "happening",
+      "start": 9.9391,
+      "end": 10.3611,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "right",
+      "start": 10.3611,
+      "end": 10.6341,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "now,",
+      "start": 10.6341,
+      "end": 11.1802,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "inches",
+      "start": 11.3291,
+      "end": 11.6767,
+      "phrase": 9,
+      "line": 2
+    },
+    {
+      "word": "from",
+      "start": 11.6767,
+      "end": 11.8132,
+      "phrase": 9,
+      "line": 2
+    },
+    {
+      "word": "your",
+      "start": 11.8132,
+      "end": 11.9621,
+      "phrase": 9,
+      "line": 2
+    },
+    {
+      "word": "face.",
+      "start": 11.9621,
+      "end": 12.3755,
+      "phrase": 9,
+      "line": 2
+    },
+    {
+      "word": "Picture",
+      "start": 12.9048,
+      "end": 13.3267,
+      "phrase": 10,
+      "line": 3
+    },
+    {
+      "word": "being",
+      "start": 13.3267,
+      "end": 13.6122,
+      "phrase": 10,
+      "line": 3
+    },
+    {
+      "word": "born",
+      "start": 13.6122,
+      "end": 13.9597,
+      "phrase": 10,
+      "line": 3
+    },
+    {
+      "word": "into",
+      "start": 13.9597,
+      "end": 14.1335,
+      "phrase": 11,
+      "line": 3
+    },
+    {
+      "word": "this",
+      "start": 14.1335,
+      "end": 14.3196,
+      "phrase": 11,
+      "line": 3
+    },
+    {
+      "word": "place.",
+      "start": 14.3196,
+      "end": 14.731,
+      "phrase": 11,
+      "line": 3
+    },
+    {
+      "word": "From",
+      "start": 15.0734,
+      "end": 15.1851,
+      "phrase": 12,
+      "line": 4
+    },
+    {
+      "word": "your",
+      "start": 15.1851,
+      "end": 15.2968,
+      "phrase": 12,
+      "line": 4
+    },
+    {
+      "word": "very",
+      "start": 15.2968,
+      "end": 15.5823,
+      "phrase": 12,
+      "line": 4
+    },
+    {
+      "word": "first",
+      "start": 15.5823,
+      "end": 15.8926,
+      "phrase": 12,
+      "line": 4
+    },
+    {
+      "word": "day,",
+      "start": 15.8926,
+      "end": 16.3642,
+      "phrase": 12,
+      "line": 4
+    },
+    {
+      "word": "you",
+      "start": 16.4883,
+      "end": 16.5752,
+      "phrase": 13,
+      "line": 4
+    },
+    {
+      "word": "are",
+      "start": 16.5752,
+      "end": 16.6869,
+      "phrase": 13,
+      "line": 4
+    },
+    {
+      "word": "pumped",
+      "start": 16.6869,
+      "end": 17.0468,
+      "phrase": 13,
+      "line": 4
+    },
+    {
+      "word": "full",
+      "start": 17.0468,
+      "end": 17.3074,
+      "phrase": 13,
+      "line": 4
+    },
+    {
+      "word": "of",
+      "start": 17.3074,
+      "end": 17.4316,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "chemical",
+      "start": 17.4316,
+      "end": 17.8908,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "signals",
+      "start": 17.8908,
+      "end": 18.35,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "that",
+      "start": 18.35,
+      "end": 18.5237,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "rewrite",
+      "start": 18.5237,
+      "end": 18.9457,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "what",
+      "start": 18.9457,
+      "end": 19.0947,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "you",
+      "start": 19.0947,
+      "end": 19.2436,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "want",
+      "start": 19.2436,
+      "end": 19.6159,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "and",
+      "start": 19.6159,
+      "end": 19.7525,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "force",
+      "start": 19.7525,
+      "end": 20.0379,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "you",
+      "start": 20.0379,
+      "end": 20.162,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "to",
+      "start": 20.162,
+      "end": 20.311,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "obey.",
+      "start": 20.311,
+      "end": 20.7524,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "You",
+      "start": 21.1302,
+      "end": 21.2295,
+      "phrase": 17,
+      "line": 5
+    },
+    {
+      "word": "get",
+      "start": 21.2295,
+      "end": 21.366,
+      "phrase": 17,
+      "line": 5
+    },
+    {
+      "word": "assigned",
+      "start": 21.366,
+      "end": 21.7756,
+      "phrase": 17,
+      "line": 5
+    },
+    {
+      "word": "one",
+      "start": 21.7756,
+      "end": 21.999,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "job",
+      "start": 21.999,
+      "end": 22.3217,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "for",
+      "start": 22.3217,
+      "end": 22.4706,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "life.",
+      "start": 22.4706,
+      "end": 22.9919,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "Say",
+      "start": 23.1408,
+      "end": 23.3642,
+      "phrase": 19,
+      "line": 5
+    },
+    {
+      "word": "you're",
+      "start": 23.3642,
+      "end": 23.5007,
+      "phrase": 19,
+      "line": 5
+    },
+    {
+      "word": "a",
+      "start": 23.5007,
+      "end": 23.5752,
+      "phrase": 19,
+      "line": 5
+    },
+    {
+      "word": "farmer.",
+      "start": 23.5752,
+      "end": 24.0298,
+      "phrase": 19,
+      "line": 5
+    },
+    {
+      "word": "Every",
+      "start": 24.2879,
+      "end": 24.561,
+      "phrase": 20,
+      "line": 6
+    },
+    {
+      "word": "part",
+      "start": 24.561,
+      "end": 24.7968,
+      "phrase": 20,
+      "line": 6
+    },
+    {
+      "word": "of",
+      "start": 24.7968,
+      "end": 24.8713,
+      "phrase": 20,
+      "line": 6
+    },
+    {
+      "word": "your",
+      "start": 24.8713,
+      "end": 24.983,
+      "phrase": 20,
+      "line": 6
+    },
+    {
+      "word": "body",
+      "start": 24.983,
+      "end": 25.3553,
+      "phrase": 20,
+      "line": 6
+    },
+    {
+      "word": "that",
+      "start": 25.3553,
+      "end": 25.467,
+      "phrase": 21,
+      "line": 6
+    },
+    {
+      "word": "isn't",
+      "start": 25.467,
+      "end": 25.7028,
+      "phrase": 21,
+      "line": 6
+    },
+    {
+      "word": "strictly",
+      "start": 25.7028,
+      "end": 26.1248,
+      "phrase": 21,
+      "line": 6
+    },
+    {
+      "word": "necessary",
+      "start": 26.1248,
+      "end": 26.6709,
+      "phrase": 21,
+      "line": 6
+    },
+    {
+      "word": "for",
+      "start": 26.6709,
+      "end": 26.8322,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "farming",
+      "start": 26.8322,
+      "end": 27.5024,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "is",
+      "start": 27.5024,
+      "end": 27.701,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "physically",
+      "start": 27.701,
+      "end": 28.1106,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "stripped",
+      "start": 28.1106,
+      "end": 28.4209,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "away,",
+      "start": 28.4209,
+      "end": 29.0787,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "until",
+      "start": 29.2028,
+      "end": 29.4634,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "it",
+      "start": 29.4634,
+      "end": 29.5503,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "is",
+      "start": 29.5503,
+      "end": 29.7737,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "mathematically",
+      "start": 29.7737,
+      "end": 30.568,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "impossible",
+      "start": 30.568,
+      "end": 31.2134,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "for",
+      "start": 31.2134,
+      "end": 31.3623,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "you",
+      "start": 31.3623,
+      "end": 31.474,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "to",
+      "start": 31.474,
+      "end": 31.5857,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "survive",
+      "start": 31.5857,
+      "end": 32.045,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "on",
+      "start": 32.045,
+      "end": 32.1691,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "your",
+      "start": 32.1691,
+      "end": 32.3304,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "own",
+      "start": 32.3304,
+      "end": 32.7152,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "outside",
+      "start": 32.7152,
+      "end": 33.162,
+      "phrase": 26,
+      "line": 6
+    },
+    {
+      "word": "the",
+      "start": 33.162,
+      "end": 33.2488,
+      "phrase": 26,
+      "line": 6
+    },
+    {
+      "word": "system.",
+      "start": 33.2488,
+      "end": 33.5676,
+      "phrase": 26,
+      "line": 6
+    },
+    {
+      "word": "You",
+      "start": 34.0414,
+      "end": 34.1655,
+      "phrase": 27,
+      "line": 7
+    },
+    {
+      "word": "are",
+      "start": 34.1655,
+      "end": 34.3269,
+      "phrase": 27,
+      "line": 7
+    },
+    {
+      "word": "permanently",
+      "start": 34.3269,
+      "end": 34.873,
+      "phrase": 27,
+      "line": 7
+    },
+    {
+      "word": "sterilised.",
+      "start": 34.873,
+      "end": 35.6553,
+      "phrase": 27,
+      "line": 7
+    },
+    {
+      "word": "Ninety-nine",
+      "start": 35.9841,
+      "end": 36.6791,
+      "phrase": 28,
+      "line": 8
+    },
+    {
+      "word": "point",
+      "start": 36.6791,
+      "end": 36.977,
+      "phrase": 28,
+      "line": 8
+    },
+    {
+      "word": "nine",
+      "start": 36.977,
+      "end": 37.2997,
+      "phrase": 28,
+      "line": 8
+    },
+    {
+      "word": "nine",
+      "start": 37.2997,
+      "end": 37.9326,
+      "phrase": 28,
+      "line": 8
+    },
+    {
+      "word": "percent",
+      "start": 37.9326,
+      "end": 38.305,
+      "phrase": 28,
+      "line": 8
+    },
+    {
+      "word": "of",
+      "start": 38.305,
+      "end": 38.3919,
+      "phrase": 29,
+      "line": 8
+    },
+    {
+      "word": "the",
+      "start": 38.3919,
+      "end": 38.4663,
+      "phrase": 29,
+      "line": 8
+    },
+    {
+      "word": "population",
+      "start": 38.4663,
+      "end": 39.2606,
+      "phrase": 29,
+      "line": 8
+    },
+    {
+      "word": "is",
+      "start": 39.2606,
+      "end": 39.422,
+      "phrase": 29,
+      "line": 8
+    },
+    {
+      "word": "banned",
+      "start": 39.422,
+      "end": 39.8067,
+      "phrase": 29,
+      "line": 8
+    },
+    {
+      "word": "from",
+      "start": 39.8067,
+      "end": 39.9929,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "ever",
+      "start": 39.9929,
+      "end": 40.2535,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "having",
+      "start": 40.2535,
+      "end": 40.5762,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "children.",
+      "start": 40.5762,
+      "end": 40.9931,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "Only",
+      "start": 41.2363,
+      "end": 41.5341,
+      "phrase": 31,
+      "line": 9
+    },
+    {
+      "word": "one",
+      "start": 41.5341,
+      "end": 41.7948,
+      "phrase": 31,
+      "line": 9
+    },
+    {
+      "word": "tiny,",
+      "start": 41.7948,
+      "end": 42.4277,
+      "phrase": 31,
+      "line": 9
+    },
+    {
+      "word": "hidden,",
+      "start": 42.4277,
+      "end": 42.949,
+      "phrase": 31,
+      "line": 9
+    },
+    {
+      "word": "heavily",
+      "start": 42.949,
+      "end": 43.3462,
+      "phrase": 32,
+      "line": 9
+    },
+    {
+      "word": "guarded",
+      "start": 43.3462,
+      "end": 43.6937,
+      "phrase": 32,
+      "line": 9
+    },
+    {
+      "word": "caste",
+      "start": 43.6937,
+      "end": 44.3018,
+      "phrase": 32,
+      "line": 9
+    },
+    {
+      "word": "is",
+      "start": 44.3018,
+      "end": 44.4384,
+      "phrase": 33,
+      "line": 9
+    },
+    {
+      "word": "allowed",
+      "start": 44.4384,
+      "end": 44.7486,
+      "phrase": 33,
+      "line": 9
+    },
+    {
+      "word": "to",
+      "start": 44.7486,
+      "end": 44.8355,
+      "phrase": 33,
+      "line": 9
+    },
+    {
+      "word": "pass",
+      "start": 44.8355,
+      "end": 45.1086,
+      "phrase": 33,
+      "line": 9
+    },
+    {
+      "word": "anything",
+      "start": 45.1086,
+      "end": 45.4561,
+      "phrase": 33,
+      "line": 9
+    },
+    {
+      "word": "on",
+      "start": 45.4561,
+      "end": 45.7043,
+      "phrase": 34,
+      "line": 9
+    },
+    {
+      "word": "to",
+      "start": 45.7043,
+      "end": 45.7912,
+      "phrase": 34,
+      "line": 9
+    },
+    {
+      "word": "the",
+      "start": 45.7912,
+      "end": 45.8781,
+      "phrase": 34,
+      "line": 9
+    },
+    {
+      "word": "future.",
+      "start": 45.8781,
+      "end": 46.2953,
+      "phrase": 34,
+      "line": 9
+    },
+    {
+      "word": "And",
+      "start": 46.7648,
+      "end": 46.8641,
+      "phrase": 35,
+      "line": 10
+    },
+    {
+      "word": "just",
+      "start": 46.8641,
+      "end": 47.1248,
+      "phrase": 35,
+      "line": 10
+    },
+    {
+      "word": "in",
+      "start": 47.1248,
+      "end": 47.2613,
+      "phrase": 35,
+      "line": 10
+    },
+    {
+      "word": "case",
+      "start": 47.2613,
+      "end": 47.6585,
+      "phrase": 35,
+      "line": 10
+    },
+    {
+      "word": "you",
+      "start": 47.6585,
+      "end": 47.8074,
+      "phrase": 36,
+      "line": 10
+    },
+    {
+      "word": "ever",
+      "start": 47.8074,
+      "end": 48.0556,
+      "phrase": 36,
+      "line": 10
+    },
+    {
+      "word": "stop",
+      "start": 48.0556,
+      "end": 48.4031,
+      "phrase": 36,
+      "line": 10
+    },
+    {
+      "word": "listening?",
+      "start": 48.4031,
+      "end": 49.0733,
+      "phrase": 36,
+      "line": 10
+    },
+    {
+      "word": "Just",
+      "start": 49.2471,
+      "end": 49.5077,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "in",
+      "start": 49.5077,
+      "end": 49.6443,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "case",
+      "start": 49.6443,
+      "end": 50.0414,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "you",
+      "start": 50.0414,
+      "end": 50.1903,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "ever",
+      "start": 50.1903,
+      "end": 50.4386,
+      "phrase": 37,
+      "line": 10
+    },
+    {
+      "word": "decide",
+      "start": 50.4386,
+      "end": 50.7985,
+      "phrase": 38,
+      "line": 10
+    },
+    {
+      "word": "to",
+      "start": 50.7985,
+      "end": 50.9102,
+      "phrase": 38,
+      "line": 10
+    },
+    {
+      "word": "walk",
+      "start": 50.9102,
+      "end": 51.1212,
+      "phrase": 38,
+      "line": 10
+    },
+    {
+      "word": "off",
+      "start": 51.1212,
+      "end": 51.2949,
+      "phrase": 38,
+      "line": 10
+    },
+    {
+      "word": "the",
+      "start": 51.2949,
+      "end": 51.3818,
+      "phrase": 38,
+      "line": 10
+    },
+    {
+      "word": "job?",
+      "start": 51.3818,
+      "end": 51.8413,
+      "phrase": 38,
+      "line": 10
+    },
+    {
+      "word": "An",
+      "start": 52.2039,
+      "end": 52.3032,
+      "phrase": 39,
+      "line": 11
+    },
+    {
+      "word": "explosive",
+      "start": 52.3032,
+      "end": 52.899,
+      "phrase": 39,
+      "line": 11
+    },
+    {
+      "word": "charge",
+      "start": 52.899,
+      "end": 53.3954,
+      "phrase": 39,
+      "line": 11
+    },
+    {
+      "word": "is",
+      "start": 53.3954,
+      "end": 53.5568,
+      "phrase": 40,
+      "line": 11
+    },
+    {
+      "word": "wired",
+      "start": 53.5568,
+      "end": 53.9539,
+      "phrase": 40,
+      "line": 11
+    },
+    {
+      "word": "into",
+      "start": 53.9539,
+      "end": 54.1401,
+      "phrase": 40,
+      "line": 11
+    },
+    {
+      "word": "you",
+      "start": 54.1401,
+      "end": 54.2642,
+      "phrase": 40,
+      "line": 11
+    },
+    {
+      "word": "from",
+      "start": 54.2642,
+      "end": 54.438,
+      "phrase": 41,
+      "line": 11
+    },
+    {
+      "word": "the",
+      "start": 54.438,
+      "end": 54.5372,
+      "phrase": 41,
+      "line": 11
+    },
+    {
+      "word": "day",
+      "start": 54.5372,
+      "end": 54.8599,
+      "phrase": 41,
+      "line": 11
+    },
+    {
+      "word": "you",
+      "start": 54.8599,
+      "end": 54.9716,
+      "phrase": 41,
+      "line": 11
+    },
+    {
+      "word": "are",
+      "start": 54.9716,
+      "end": 55.1206,
+      "phrase": 41,
+      "line": 11
+    },
+    {
+      "word": "born.",
+      "start": 55.1206,
+      "end": 55.5001,
+      "phrase": 41,
+      "line": 11
+    },
+    {
+      "word": "Step",
+      "start": 55.8536,
+      "end": 56.0646,
+      "phrase": 42,
+      "line": 12
+    },
+    {
+      "word": "out",
+      "start": 56.0646,
+      "end": 56.1763,
+      "phrase": 42,
+      "line": 12
+    },
+    {
+      "word": "of",
+      "start": 56.1763,
+      "end": 56.2756,
+      "phrase": 42,
+      "line": 12
+    },
+    {
+      "word": "line,",
+      "start": 56.2756,
+      "end": 56.7969,
+      "phrase": 42,
+      "line": 12
+    },
+    {
+      "word": "and",
+      "start": 56.7969,
+      "end": 56.9334,
+      "phrase": 43,
+      "line": 12
+    },
+    {
+      "word": "your",
+      "start": 56.9334,
+      "end": 57.0451,
+      "phrase": 43,
+      "line": 12
+    },
+    {
+      "word": "own",
+      "start": 57.0451,
+      "end": 57.2685,
+      "phrase": 43,
+      "line": 12
+    },
+    {
+      "word": "neighbours",
+      "start": 57.2685,
+      "end": 57.7153,
+      "phrase": 43,
+      "line": 12
+    },
+    {
+      "word": "pull",
+      "start": 57.7153,
+      "end": 57.9511,
+      "phrase": 44,
+      "line": 12
+    },
+    {
+      "word": "the",
+      "start": 57.9511,
+      "end": 58.038,
+      "phrase": 44,
+      "line": 12
+    },
+    {
+      "word": "trigger.",
+      "start": 58.038,
+      "end": 58.3982,
+      "phrase": 44,
+      "line": 12
+    }
+  ]
+}

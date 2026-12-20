@@ -54,6 +54,10 @@ Staggers, Hershey Fonts
 | **Kinetic typography, word staggers & Hershey fonts** | **`fx-kinetic-typography`** | Stagger reveals, numeric rollers, variable font axes, Hershey vector single-stroke plotter fonts (`stroke.ts`), and knockout understroke halos (`text.ts`). |
 | **Remediating telemetry flags & auto-healing** | **`fx-telemetry-remediation`** | Actionable remediation patterns for `F01–F16` flags, resolving CI export blockers, and registering machine-actionable repair directives via `heal.ts`. |
 | **Timeline assembly, audio muxing & final export** | **`video-assembly-and-finishing`** | Multi-scene `project.json` assembly, FFmpeg audio multiplexing (VO + music + foley), master optical post-processing, and multi-format delivery (16:9 & 9:16). |
+| **Graphics over existing video / editing footage** | **`video-assembly-and-finishing`** (Preset 4) + `docs/cli/footage-compositing.md` | `project.json` `footage` block edited into a plate by `scripts/footage.ts`; overlay scenes render with alpha (`transparent: true`) and are composited over it, with footage + VO audio mixing. |
+| **Music-driven edits of existing footage** (anime edits, velocity/fan edits, AMVs, 9:16 shorts) | **`fx-footage-edits`** (`.devin/skills/fx-footage-edits/`) | Accent maps instead of beat grids, action-peak anchoring, compositing transitions that travel between clips (portal dives, panel breaks, screen walls, pop-up book), mattes that hold up, letterbox/watermark crops, continuous-audio shorts. Lists the failure modes of the first Spider-Verse attempts. |
+| **Long-form videos** (animated music videos, narrated essays, behind-the-scenes; 2–15 min) and cutting a 9:16 short out of them | **`fx-long-form`** (`.devin/skills/fx-long-form/`) | Measured section/energy arcs, one-world-per-section camera journeys, diegetic text, VO/music mixing pitfalls, chunked rendering, designing shots for the 9:16 conversion, QA (frozen frames, text overflow, loudness). |
+| **Minecraft-look animated music videos** (ICE style: voxel worlds that build themselves, block-letter lyrics, camera through portals) | **`mc-voxel-animation`** (`.devin/skills/mc-voxel-animation/`) | Voxel library in `scenes/mcmv/lib/` (atlas, AO mesher, GPU build anim, block words, chars, sky/particles, portals), MC-height original characters, measured lyric timing, camera clipping guard, layer-mask edit effects, 9:16 pass. |
 
 ### Upstream Foundation Skills
 f(x) Studio projects adhere to global Viopls production rules:
@@ -194,6 +198,10 @@ bun scripts/render.ts video --project <name> --from 0 --to 30 --fps 60 --gpu --s
 
 # Run 60 fps telemetry and rule verification (F01-F16)
 bun scripts/render.ts motion --project <name> --from 0 --to 30 --out out/telemetry/
+
+# Graphics over existing footage (project.json "footage" block; docs/cli/footage-compositing.md)
+bun scripts/footage.ts stills --project <name> --t 1.5,6,12   # composites over the edited plate
+bun scripts/footage.ts video  --project <name> --samples 2    # final composite with footage + project audio
 ```
 
 ---

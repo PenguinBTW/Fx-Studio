@@ -1,0 +1,32 @@
+{
+ "project": "voxlab",
+ "title": "Voxel engine lab: shapes, light, flights, rubble, looks",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "audio": "../losermc/audio/song.mp3",
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "scene": "voxlab/lab",
+   "id": "lab",
+   "start": 0,
+   "end": 12
+  },
+  {
+   "scene": "voxlab/builds",
+   "id": "builds",
+   "start": 12,
+   "end": 24
+  },
+  {
+   "scene": "voxlab/sheet",
+   "id": "sheet",
+   "start": 24,
+   "end": 30
+  }
+ ],
+ "transitions": []
+}

@@ -1,0 +1,980 @@
+{
+ "project": "child_lock_draft_cyan",
+ "title": "Child Lock draft, cyan look",
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v01_eye",
+   "start": 0,
+   "end": 12.295,
+   "params": {
+    "shot": "eye",
+    "fadeIn": 1.2,
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v02_heart",
+   "start": 12.295,
+   "end": 19.284,
+   "params": {
+    "shot": "heart",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v03_pupil",
+   "start": 19.284,
+   "end": 21.688,
+   "params": {
+    "shot": "pupil",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v04_bellows",
+   "start": 21.688,
+   "end": 28.096,
+   "params": {
+    "shot": "bellows",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v05_strut",
+   "start": 28.096,
+   "end": 36.118,
+   "params": {
+    "shot": "strut",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v06_backstage",
+   "start": 36.118,
+   "end": 40.019,
+   "params": {
+    "shot": "backstage",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/card",
+   "id": "v07_card_title",
+   "start": 40.019,
+   "end": 42.516,
+   "params": {
+    "text": "YOUR BODY HAS A PERMANENT CHILD LOCK."
+   }
+  },
+  {
+   "scene": "child_lock_parts/shadow_upgrade2",
+   "id": "v08_p1_wide",
+   "start": 42.516,
+   "end": 54.775,
+   "params": {
+    "packets": true,
+    "warp": [
+     [
+      0,
+      0
+     ],
+     [
+      5.17,
+      0.5
+     ],
+     [
+      8.57,
+      1.6
+     ],
+     [
+      12.275,
+      2.0
+     ],
+     [
+      13.975,
+      2.7
+     ],
+     [
+      15.016,
+      3.0
+     ],
+     [
+      17.059,
+      3.6
+     ],
+     [
+      28.704,
+      4.2
+     ],
+     [
+      33.382,
+      4.6
+     ],
+     [
+      36.97,
+      4.9
+     ],
+     [
+      43.413,
+      6.6
+     ],
+     [
+      44.992,
+      6.9
+     ],
+     [
+      47.992,
+      7.8
+     ],
+     [
+      49.439,
+      8.0
+     ],
+     [
+      52.039,
+      8.9
+     ],
+     [
+      59.551,
+      10.3
+     ],
+     [
+      61.150999999999996,
+      10.8
+     ]
+    ],
+    "warpOffset": 0.0,
+    "clockOffset": 42.516,
+    "cam": {
+     "p": [
+      0.0,
+      1.75,
+      4.4
+     ],
+     "t": [
+      -0.1,
+      1.8,
+      0
+     ],
+     "lens": 32,
+     "dp": [
+      0,
+      0,
+      -0.5
+     ]
+    },
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_parts/shadow_upgrade2",
+   "id": "v09_p2_packets",
+   "start": 54.775,
+   "end": 59.559,
+   "params": {
+    "packets": true,
+    "warp": [
+     [
+      0,
+      0
+     ],
+     [
+      5.17,
+      0.5
+     ],
+     [
+      8.57,
+      1.6
+     ],
+     [
+      12.275,
+      2.0
+     ],
+     [
+      13.975,
+      2.7
+     ],
+     [
+      15.016,
+      3.0
+     ],
+     [
+      17.059,
+      3.6
+     ],
+     [
+      28.704,
+      4.2
+     ],
+     [
+      33.382,
+      4.6
+     ],
+     [
+      36.97,
+      4.9
+     ],
+     [
+      43.413,
+      6.6
+     ],
+     [
+      44.992,
+      6.9
+     ],
+     [
+      47.992,
+      7.8
+     ],
+     [
+      49.439,
+      8.0
+     ],
+     [
+      52.039,
+      8.9
+     ],
+     [
+      59.551,
+      10.3
+     ],
+     [
+      61.150999999999996,
+      10.8
+     ]
+    ],
+    "warpOffset": 12.259,
+    "clockOffset": 54.775,
+    "cam": {
+     "p": [
+      -0.72,
+      1.45,
+      1.7
+     ],
+     "t": [
+      -0.74,
+      1.36,
+      0
+     ],
+     "lens": 40,
+     "dp": [
+      0.05,
+      0,
+      -0.15
+     ]
+    },
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_parts/shadow_upgrade2",
+   "id": "v10_p3_fear",
+   "start": 59.559,
+   "end": 71.204,
+   "params": {
+    "packets": true,
+    "warp": [
+     [
+      0,
+      0
+     ],
+     [
+      5.17,
+      0.5
+     ],
+     [
+      8.57,
+      1.6
+     ],
+     [
+      12.275,
+      2.0
+     ],
+     [
+      13.975,
+      2.7
+     ],
+     [
+      15.016,
+      3.0
+     ],
+     [
+      17.059,
+      3.6
+     ],
+     [
+      28.704,
+      4.2
+     ],
+     [
+      33.382,
+      4.6
+     ],
+     [
+      36.97,
+      4.9
+     ],
+     [
+      43.413,
+      6.6
+     ],
+     [
+      44.992,
+      6.9
+     ],
+     [
+      47.992,
+      7.8
+     ],
+     [
+      49.439,
+      8.0
+     ],
+     [
+      52.039,
+      8.9
+     ],
+     [
+      59.551,
+      10.3
+     ],
+     [
+      61.150999999999996,
+      10.8
+     ]
+    ],
+    "warpOffset": 17.043,
+    "clockOffset": 59.559,
+    "cam": {
+     "p": [
+      -0.4,
+      1.8,
+      3.0
+     ],
+     "t": [
+      -0.45,
+      1.78,
+      0
+     ],
+     "lens": 34,
+     "dp": [
+      0,
+      0.05,
+      -0.35
+     ]
+    },
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_parts/shadow_upgrade2",
+   "id": "v11_p4_clock",
+   "start": 71.204,
+   "end": 75.882,
+   "params": {
+    "packets": true,
+    "warp": [
+     [
+      0,
+      0
+     ],
+     [
+      5.17,
+      0.5
+     ],
+     [
+      8.57,
+      1.6
+     ],
+     [
+      12.275,
+      2.0
+     ],
+     [
+      13.975,
+      2.7
+     ],
+     [
+      15.016,
+      3.0
+     ],
+     [
+      17.059,
+      3.6
+     ],
+     [
+      28.704,
+      4.2
+     ],
+     [
+      33.382,
+      4.6
+     ],
+     [
+      36.97,
+      4.9
+     ],
+     [
+      43.413,
+      6.6
+     ],
+     [
+      44.992,
+      6.9
+     ],
+     [
+      47.992,
+      7.8
+     ],
+     [
+      49.439,
+      8.0
+     ],
+     [
+      52.039,
+      8.9
+     ],
+     [
+      59.551,
+      10.3
+     ],
+     [
+      61.150999999999996,
+      10.8
+     ]
+    ],
+    "warpOffset": 28.688,
+    "clockOffset": 71.204,
+    "cam": {
+     "p": [
+      0.02,
+      2.36,
+      1.35
+     ],
+     "t": [
+      0.02,
+      2.38,
+      0
+     ],
+     "lens": 40,
+     "dp": [
+      0,
+      0,
+      -0.1
+     ]
+    },
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_parts/shadow_upgrade2",
+   "id": "v12_p5_walk",
+   "start": 75.882,
+   "end": 85.913,
+   "params": {
+    "packets": true,
+    "warp": [
+     [
+      0,
+      0
+     ],
+     [
+      5.17,
+      0.5
+     ],
+     [
+      8.57,
+      1.6
+     ],
+     [
+      12.275,
+      2.0
+     ],
+     [
+      13.975,
+      2.7
+     ],
+     [
+      15.016,
+      3.0
+     ],
+     [
+      17.059,
+      3.6
+     ],
+     [
+      28.704,
+      4.2
+     ],
+     [
+      33.382,
+      4.6
+     ],
+     [
+      36.97,
+      4.9
+     ],
+     [
+      43.413,
+      6.6
+     ],
+     [
+      44.992,
+      6.9
+     ],
+     [
+      47.992,
+      7.8
+     ],
+     [
+      49.439,
+      8.0
+     ],
+     [
+      52.039,
+      8.9
+     ],
+     [
+      59.551,
+      10.3
+     ],
+     [
+      61.150999999999996,
+      10.8
+     ]
+    ],
+    "warpOffset": 33.366,
+    "clockOffset": 75.882,
+    "cam": {
+     "p": [
+      0.05,
+      1.75,
+      3.3
+     ],
+     "t": [
+      0.1,
+      1.7,
+      0
+     ],
+     "lens": 32,
+     "dp": [
+      0.45,
+      0,
+      0
+     ]
+    },
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_parts/shadow_upgrade2",
+   "id": "v13_p6_door",
+   "start": 85.913,
+   "end": 91.939,
+   "params": {
+    "packets": true,
+    "warp": [
+     [
+      0,
+      0
+     ],
+     [
+      5.17,
+      0.5
+     ],
+     [
+      8.57,
+      1.6
+     ],
+     [
+      12.275,
+      2.0
+     ],
+     [
+      13.975,
+      2.7
+     ],
+     [
+      15.016,
+      3.0
+     ],
+     [
+      17.059,
+      3.6
+     ],
+     [
+      28.704,
+      4.2
+     ],
+     [
+      33.382,
+      4.6
+     ],
+     [
+      36.97,
+      4.9
+     ],
+     [
+      43.413,
+      6.6
+     ],
+     [
+      44.992,
+      6.9
+     ],
+     [
+      47.992,
+      7.8
+     ],
+     [
+      49.439,
+      8.0
+     ],
+     [
+      52.039,
+      8.9
+     ],
+     [
+      59.551,
+      10.3
+     ],
+     [
+      61.150999999999996,
+      10.8
+     ]
+    ],
+    "warpOffset": 43.397,
+    "clockOffset": 85.913,
+    "cam": {
+     "p": [
+      0.95,
+      1.62,
+      2.1
+     ],
+     "t": [
+      1.06,
+      1.55,
+      0
+     ],
+     "lens": 36,
+     "dp": [
+      0,
+      0,
+      -0.2
+     ]
+    },
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_parts/shadow_upgrade2",
+   "id": "v14_p7_hand",
+   "start": 91.939,
+   "end": 103.734,
+   "params": {
+    "packets": true,
+    "warp": [
+     [
+      0,
+      0
+     ],
+     [
+      5.17,
+      0.5
+     ],
+     [
+      8.57,
+      1.6
+     ],
+     [
+      12.275,
+      2.0
+     ],
+     [
+      13.975,
+      2.7
+     ],
+     [
+      15.016,
+      3.0
+     ],
+     [
+      17.059,
+      3.6
+     ],
+     [
+      28.704,
+      4.2
+     ],
+     [
+      33.382,
+      4.6
+     ],
+     [
+      36.97,
+      4.9
+     ],
+     [
+      43.413,
+      6.6
+     ],
+     [
+      44.992,
+      6.9
+     ],
+     [
+      47.992,
+      7.8
+     ],
+     [
+      49.439,
+      8.0
+     ],
+     [
+      52.039,
+      8.9
+     ],
+     [
+      59.551,
+      10.3
+     ],
+     [
+      61.150999999999996,
+      10.8
+     ]
+    ],
+    "warpOffset": 49.423,
+    "clockOffset": 91.939,
+    "cam": {
+     "p": [
+      0.45,
+      1.85,
+      4.1
+     ],
+     "t": [
+      0.5,
+      1.9,
+      0
+     ],
+     "lens": 30,
+     "dp": [
+      0,
+      0,
+      -0.7
+     ]
+    },
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/card",
+   "id": "v15_card_scream",
+   "start": 103.734,
+   "end": 105.972,
+   "params": {
+    "text": "SCREAMING IN AN EMPTY ROOM."
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v16_car",
+   "start": 105.972,
+   "end": 114.172,
+   "params": {
+    "shot": "car",
+    "fadeIn": 0.6,
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v17_keys",
+   "start": 114.172,
+   "end": 121.37,
+   "params": {
+    "shot": "keys",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v18_chat",
+   "start": 121.37,
+   "end": 126.316,
+   "params": {
+    "shot": "chat",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v19_night",
+   "start": 126.316,
+   "end": 133.213,
+   "params": {
+    "shot": "night",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v20_sleep",
+   "start": 133.213,
+   "end": 139.482,
+   "params": {
+    "shot": "sleep",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v21_lockgood",
+   "start": 139.482,
+   "end": 147.145,
+   "params": {
+    "shot": "lockgood",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v22_bellows",
+   "start": 147.145,
+   "end": 156.317,
+   "params": {
+    "shot": "bellows",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v23_takeover",
+   "start": 156.317,
+   "end": 165.249,
+   "params": {
+    "shot": "takeover",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v24_snap",
+   "start": 165.249,
+   "end": 167.962,
+   "params": {
+    "shot": "snap",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v25_springdoor",
+   "start": 167.962,
+   "end": 171.98,
+   "params": {
+    "shot": "springdoor",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v26a_door_works",
+   "start": 171.98,
+   "end": 177.541,
+   "params": {
+    "shot": "springdoor",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v26b_machine",
+   "start": 177.541,
+   "end": 185.181,
+   "params": {
+    "shot": "machine",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v27_ancestor",
+   "start": 185.181,
+   "end": 188.327,
+   "params": {
+    "shot": "ancestor",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/vo_shots",
+   "id": "v28_stairs",
+   "start": 188.327,
+   "end": 193.492,
+   "params": {
+    "shot": "stairs",
+    "look": "cyan"
+   }
+  },
+  {
+   "scene": "child_lock_draft/card",
+   "id": "v29_card_fork",
+   "start": 193.492,
+   "end": 195.777,
+   "params": {
+    "text": "WISDOM, OR ONE STEP SHORT?"
+   }
+  },
+  {
+   "scene": "child_lock_parts/shadow_upgrade2",
+   "id": "v30_close",
+   "start": 195.777,
+   "end": 206.72,
+   "params": {
+    "packets": true,
+    "warp": [
+     [
+      0,
+      10.0
+     ],
+     [
+      10.943000000000012,
+      10.8
+     ]
+    ],
+    "dim": [
+     7.743000000000012,
+     10.643000000000011
+    ],
+    "cam": {
+     "p": [
+      0.3,
+      1.8,
+      3.0
+     ],
+     "t": [
+      0.35,
+      1.85,
+      0
+     ],
+     "lens": 32,
+     "dp": [
+      0,
+      0.12,
+      2.4
+     ]
+    },
+    "clockOffset": 195.777,
+    "look": "cyan"
+   }
+  }
+ ],
+ "transitions": []
+}

@@ -1,0 +1,21 @@
+{
+ "project": "spiderverse_short",
+ "title": "Spider-Verse SHORT 9:16",
+ "size": [
+  1080,
+  1920
+ ],
+ "audio": "audio/short_mix.wav",
+ "audioOffset": 0,
+ "audioFadeOut": 0.1,
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "scene": "spiderverse/sv4_short",
+   "id": "short",
+   "start": 0,
+   "end": 22.549
+  }
+ ],
+ "transitions": []
+}

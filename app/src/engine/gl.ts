@@ -246,7 +246,12 @@ export class Layer2D {
     if (color) { c.fillStyle = color; c.fillRect(0, 0, this.w, this.h); }
     else c.clearRect(0, 0, this.w, this.h);
   }
-  upload() { this.texture.needsUpdate = true; return this.texture; }
+  upload() {
+    // Chrome skips re-uploading a canvas that was only cleared since the last upload (old text stays on the GPU
+    // texture); a fully transparent fill is a no-op too, so one near-invisible pixel forces the upload.
+    const c = this.ctx; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(0,0,0,0.004)'; c.fillRect(0, 0, 1, 1); c.restore();
+    this.texture.needsUpdate = true; return this.texture;
+  }
   dispose() { this.texture.dispose(); }
 }
 

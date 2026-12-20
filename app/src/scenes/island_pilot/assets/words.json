@@ -1,0 +1,1199 @@
+{
+  "source": "05_could-elon-legally-create-his-own-country.md",
+  "duration": 60,
+  "lines": [
+    {
+      "text": "Could Elon Musk legally create his own country?",
+      "start": 0.1086,
+      "end": 2.8243
+    },
+    {
+      "text": "And before we go a second further, forget whether you love him or hate him.",
+      "start": 3.2628,
+      "end": 6.8662
+    },
+    {
+      "text": "The only reason we're using Elon for this thought experiment is simple: he is probably the closest person alive who could theoretically pull something like this off.",
+      "start": 7.1071,
+      "end": 15.7062
+    },
+    {
+      "text": "Orbital rockets, global satellite internet, AI, industrial manufacturing,",
+      "start": 16.1021,
+      "end": 21.0288
+    },
+    {
+      "text": "and the ability to park a massive corporate war chest behind a single crazy goal while keeping voting control.",
+      "start": 21.1873,
+      "end": 27.4785
+    },
+    {
+      "text": "Now, if you ask most people how a billionaire would start a country, they immediately picture the cartoon version.",
+      "start": 27.9162,
+      "end": 33.7337
+    },
+    {
+      "text": "Buy an uninhabited rock in the Pacific, draw a flag in Photoshop, declare independence on social media, and wait for the UN to mail over a passport.",
+      "start": 34.0656,
+      "end": 42.6552
+    },
+    {
+      "text": "That fails before lunch.",
+      "start": 43.2688,
+      "end": 44.6905
+    },
+    {
+      "text": "Under the UN Convention on the Law of the Sea, artificial islands don't even qualify as sovereign territory.",
+      "start": 45.1803,
+      "end": 51.9305
+    },
+    {
+      "text": "Buying private land inside an existing nation just makes you a rich landlord who still pays their taxes.",
+      "start": 52.3186,
+      "end": 58.9497
+    }
+  ],
+  "words": [
+    {
+      "word": "Could",
+      "start": 0.1086,
+      "end": 0.2565,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "Elon",
+      "start": 0.2565,
+      "end": 0.6757,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "Musk",
+      "start": 0.6757,
+      "end": 1.0208,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "legally",
+      "start": 1.1441,
+      "end": 1.5632,
+      "phrase": 0,
+      "line": 0
+    },
+    {
+      "word": "create",
+      "start": 1.5632,
+      "end": 1.9454,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "his",
+      "start": 1.9454,
+      "end": 2.1057,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "own",
+      "start": 2.1057,
+      "end": 2.3522,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "country?",
+      "start": 2.3522,
+      "end": 2.8243,
+      "phrase": 1,
+      "line": 0
+    },
+    {
+      "word": "And",
+      "start": 3.2628,
+      "end": 3.349,
+      "phrase": 2,
+      "line": 1
+    },
+    {
+      "word": "before",
+      "start": 3.349,
+      "end": 3.6326,
+      "phrase": 2,
+      "line": 1
+    },
+    {
+      "word": "we",
+      "start": 3.6326,
+      "end": 3.7559,
+      "phrase": 2,
+      "line": 1
+    },
+    {
+      "word": "go",
+      "start": 3.7559,
+      "end": 3.9654,
+      "phrase": 2,
+      "line": 1
+    },
+    {
+      "word": "a",
+      "start": 3.9654,
+      "end": 4.0394,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "second",
+      "start": 4.0394,
+      "end": 4.3722,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "further,",
+      "start": 4.3722,
+      "end": 4.9146,
+      "phrase": 3,
+      "line": 1
+    },
+    {
+      "word": "forget",
+      "start": 5.0626,
+      "end": 5.4077,
+      "phrase": 4,
+      "line": 1
+    },
+    {
+      "word": "whether",
+      "start": 5.4077,
+      "end": 5.6296,
+      "phrase": 4,
+      "line": 1
+    },
+    {
+      "word": "you",
+      "start": 5.6296,
+      "end": 5.7899,
+      "phrase": 4,
+      "line": 1
+    },
+    {
+      "word": "love",
+      "start": 5.7899,
+      "end": 6.0364,
+      "phrase": 4,
+      "line": 1
+    },
+    {
+      "word": "him",
+      "start": 6.0364,
+      "end": 6.2707,
+      "phrase": 4,
+      "line": 1
+    },
+    {
+      "word": "or",
+      "start": 6.2707,
+      "end": 6.4556,
+      "phrase": 5,
+      "line": 1
+    },
+    {
+      "word": "hate",
+      "start": 6.4556,
+      "end": 6.7021,
+      "phrase": 5,
+      "line": 1
+    },
+    {
+      "word": "him.",
+      "start": 6.7021,
+      "end": 6.8662,
+      "phrase": 5,
+      "line": 1
+    },
+    {
+      "word": "The",
+      "start": 7.1071,
+      "end": 7.2427,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "only",
+      "start": 7.2427,
+      "end": 7.6002,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "reason",
+      "start": 7.6002,
+      "end": 7.97,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "we're",
+      "start": 7.97,
+      "end": 8.0933,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "using",
+      "start": 8.0933,
+      "end": 8.4138,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "Elon",
+      "start": 8.4138,
+      "end": 8.8576,
+      "phrase": 6,
+      "line": 2
+    },
+    {
+      "word": "for",
+      "start": 8.8576,
+      "end": 9.0055,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "this",
+      "start": 9.0055,
+      "end": 9.2274,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "thought",
+      "start": 9.2274,
+      "end": 9.4124,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "experiment",
+      "start": 9.4124,
+      "end": 10.0164,
+      "phrase": 7,
+      "line": 2
+    },
+    {
+      "word": "is",
+      "start": 10.0164,
+      "end": 10.152,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "simple:",
+      "start": 10.152,
+      "end": 10.8793,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "he",
+      "start": 11.0026,
+      "end": 11.1012,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "is",
+      "start": 11.1012,
+      "end": 11.2491,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "probably",
+      "start": 11.2491,
+      "end": 11.7422,
+      "phrase": 8,
+      "line": 2
+    },
+    {
+      "word": "the",
+      "start": 11.7422,
+      "end": 11.8655,
+      "phrase": 9,
+      "line": 2
+    },
+    {
+      "word": "closest",
+      "start": 11.8655,
+      "end": 12.3586,
+      "phrase": 9,
+      "line": 2
+    },
+    {
+      "word": "person",
+      "start": 12.3586,
+      "end": 12.7284,
+      "phrase": 9,
+      "line": 2
+    },
+    {
+      "word": "alive",
+      "start": 12.7284,
+      "end": 13.4681,
+      "phrase": 9,
+      "line": 2
+    },
+    {
+      "word": "who",
+      "start": 13.4681,
+      "end": 13.616,
+      "phrase": 10,
+      "line": 2
+    },
+    {
+      "word": "could",
+      "start": 13.616,
+      "end": 13.8009,
+      "phrase": 10,
+      "line": 2
+    },
+    {
+      "word": "theoretically",
+      "start": 13.8009,
+      "end": 14.4543,
+      "phrase": 10,
+      "line": 2
+    },
+    {
+      "word": "pull",
+      "start": 14.4543,
+      "end": 14.7008,
+      "phrase": 10,
+      "line": 2
+    },
+    {
+      "word": "something",
+      "start": 14.7008,
+      "end": 15.009,
+      "phrase": 11,
+      "line": 2
+    },
+    {
+      "word": "like",
+      "start": 15.009,
+      "end": 15.1939,
+      "phrase": 11,
+      "line": 2
+    },
+    {
+      "word": "this",
+      "start": 15.1939,
+      "end": 15.3912,
+      "phrase": 11,
+      "line": 2
+    },
+    {
+      "word": "off.",
+      "start": 15.3912,
+      "end": 15.7062,
+      "phrase": 11,
+      "line": 2
+    },
+    {
+      "word": "Orbital",
+      "start": 16.1021,
+      "end": 16.4966,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "rockets,",
+      "start": 16.4966,
+      "end": 17.1623,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "global",
+      "start": 17.3102,
+      "end": 17.717,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "satellite",
+      "start": 17.717,
+      "end": 18.2471,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "internet,",
+      "start": 18.2471,
+      "end": 18.7648,
+      "phrase": 12,
+      "line": 3
+    },
+    {
+      "word": "AI,",
+      "start": 18.8881,
+      "end": 19.6031,
+      "phrase": 13,
+      "line": 3
+    },
+    {
+      "word": "industrial",
+      "start": 19.6031,
+      "end": 20.2195,
+      "phrase": 13,
+      "line": 3
+    },
+    {
+      "word": "manufacturing,",
+      "start": 20.2195,
+      "end": 21.0288,
+      "phrase": 13,
+      "line": 3
+    },
+    {
+      "word": "and",
+      "start": 21.1873,
+      "end": 21.2735,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "the",
+      "start": 21.2735,
+      "end": 21.3598,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "ability",
+      "start": 21.3598,
+      "end": 21.8036,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "to",
+      "start": 21.8036,
+      "end": 21.9269,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "park",
+      "start": 21.9269,
+      "end": 22.383,
+      "phrase": 14,
+      "line": 4
+    },
+    {
+      "word": "a",
+      "start": 22.383,
+      "end": 22.5063,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "massive",
+      "start": 22.5063,
+      "end": 22.9624,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "corporate",
+      "start": 22.9624,
+      "end": 23.4062,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "war",
+      "start": 23.4062,
+      "end": 23.6528,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "chest",
+      "start": 23.6528,
+      "end": 24.0719,
+      "phrase": 15,
+      "line": 4
+    },
+    {
+      "word": "behind",
+      "start": 24.0719,
+      "end": 24.4047,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "a",
+      "start": 24.4047,
+      "end": 24.5157,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "single",
+      "start": 24.5157,
+      "end": 24.8855,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "crazy",
+      "start": 24.8855,
+      "end": 25.3046,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "goal",
+      "start": 25.3046,
+      "end": 25.9827,
+      "phrase": 16,
+      "line": 4
+    },
+    {
+      "word": "while",
+      "start": 25.9827,
+      "end": 26.1676,
+      "phrase": 17,
+      "line": 4
+    },
+    {
+      "word": "keeping",
+      "start": 26.1676,
+      "end": 26.5374,
+      "phrase": 17,
+      "line": 4
+    },
+    {
+      "word": "voting",
+      "start": 26.5374,
+      "end": 26.9072,
+      "phrase": 17,
+      "line": 4
+    },
+    {
+      "word": "control.",
+      "start": 26.9072,
+      "end": 27.4785,
+      "phrase": 17,
+      "line": 4
+    },
+    {
+      "word": "Now,",
+      "start": 27.9162,
+      "end": 28.2121,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "if",
+      "start": 28.2121,
+      "end": 28.3354,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "you",
+      "start": 28.3354,
+      "end": 28.4956,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "ask",
+      "start": 28.4956,
+      "end": 28.8038,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "most",
+      "start": 28.8038,
+      "end": 29.0504,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "people",
+      "start": 29.0504,
+      "end": 29.4202,
+      "phrase": 18,
+      "line": 5
+    },
+    {
+      "word": "how",
+      "start": 29.4202,
+      "end": 29.6421,
+      "phrase": 19,
+      "line": 5
+    },
+    {
+      "word": "a",
+      "start": 29.6421,
+      "end": 29.753,
+      "phrase": 19,
+      "line": 5
+    },
+    {
+      "word": "billionaire",
+      "start": 29.753,
+      "end": 30.3324,
+      "phrase": 19,
+      "line": 5
+    },
+    {
+      "word": "would",
+      "start": 30.3324,
+      "end": 30.4804,
+      "phrase": 19,
+      "line": 5
+    },
+    {
+      "word": "start",
+      "start": 30.4804,
+      "end": 30.7392,
+      "phrase": 19,
+      "line": 5
+    },
+    {
+      "word": "a",
+      "start": 30.7392,
+      "end": 30.8009,
+      "phrase": 20,
+      "line": 5
+    },
+    {
+      "word": "country,",
+      "start": 30.8009,
+      "end": 31.4912,
+      "phrase": 20,
+      "line": 5
+    },
+    {
+      "word": "they",
+      "start": 31.6392,
+      "end": 31.7871,
+      "phrase": 20,
+      "line": 5
+    },
+    {
+      "word": "immediately",
+      "start": 31.7871,
+      "end": 32.3911,
+      "phrase": 20,
+      "line": 5
+    },
+    {
+      "word": "picture",
+      "start": 32.3911,
+      "end": 32.7979,
+      "phrase": 20,
+      "line": 5
+    },
+    {
+      "word": "the",
+      "start": 32.7979,
+      "end": 32.8966,
+      "phrase": 21,
+      "line": 5
+    },
+    {
+      "word": "cartoon",
+      "start": 32.8966,
+      "end": 33.3403,
+      "phrase": 21,
+      "line": 5
+    },
+    {
+      "word": "version.",
+      "start": 33.3403,
+      "end": 33.7337,
+      "phrase": 21,
+      "line": 5
+    },
+    {
+      "word": "Buy",
+      "start": 34.0656,
+      "end": 34.2505,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "an",
+      "start": 34.2505,
+      "end": 34.3738,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "uninhabited",
+      "start": 34.3738,
+      "end": 35.0765,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "rock",
+      "start": 35.0765,
+      "end": 35.3847,
+      "phrase": 22,
+      "line": 6
+    },
+    {
+      "word": "in",
+      "start": 35.3847,
+      "end": 35.4709,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "the",
+      "start": 35.4709,
+      "end": 35.5449,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "Pacific,",
+      "start": 35.5449,
+      "end": 36.2599,
+      "phrase": 23,
+      "line": 6
+    },
+    {
+      "word": "draw",
+      "start": 36.3832,
+      "end": 36.5681,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "a",
+      "start": 36.5681,
+      "end": 36.6421,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "flag",
+      "start": 36.6421,
+      "end": 37.0119,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "in",
+      "start": 37.0119,
+      "end": 37.1352,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "Photoshop,",
+      "start": 37.1352,
+      "end": 38.0104,
+      "phrase": 24,
+      "line": 6
+    },
+    {
+      "word": "declare",
+      "start": 38.1337,
+      "end": 38.4789,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "independence",
+      "start": 38.4789,
+      "end": 39.1076,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "on",
+      "start": 39.1076,
+      "end": 39.2678,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "social",
+      "start": 39.2678,
+      "end": 39.613,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "media,",
+      "start": 39.613,
+      "end": 40.2294,
+      "phrase": 25,
+      "line": 6
+    },
+    {
+      "word": "and",
+      "start": 40.3526,
+      "end": 40.4636,
+      "phrase": 26,
+      "line": 6
+    },
+    {
+      "word": "wait",
+      "start": 40.4636,
+      "end": 40.7471,
+      "phrase": 26,
+      "line": 6
+    },
+    {
+      "word": "for",
+      "start": 40.7471,
+      "end": 40.8704,
+      "phrase": 26,
+      "line": 6
+    },
+    {
+      "word": "the",
+      "start": 40.8704,
+      "end": 41.006,
+      "phrase": 26,
+      "line": 6
+    },
+    {
+      "word": "UN",
+      "start": 41.006,
+      "end": 41.4868,
+      "phrase": 26,
+      "line": 6
+    },
+    {
+      "word": "to",
+      "start": 41.4868,
+      "end": 41.61,
+      "phrase": 27,
+      "line": 6
+    },
+    {
+      "word": "mail",
+      "start": 41.61,
+      "end": 41.9182,
+      "phrase": 27,
+      "line": 6
+    },
+    {
+      "word": "over",
+      "start": 41.9182,
+      "end": 42.1155,
+      "phrase": 27,
+      "line": 6
+    },
+    {
+      "word": "a",
+      "start": 42.1155,
+      "end": 42.1771,
+      "phrase": 27,
+      "line": 6
+    },
+    {
+      "word": "passport.",
+      "start": 42.1771,
+      "end": 42.6552,
+      "phrase": 27,
+      "line": 6
+    },
+    {
+      "word": "That",
+      "start": 43.2688,
+      "end": 43.4784,
+      "phrase": 28,
+      "line": 7
+    },
+    {
+      "word": "fails",
+      "start": 43.4784,
+      "end": 43.9098,
+      "phrase": 28,
+      "line": 7
+    },
+    {
+      "word": "before",
+      "start": 43.9098,
+      "end": 44.2797,
+      "phrase": 28,
+      "line": 7
+    },
+    {
+      "word": "lunch.",
+      "start": 44.2797,
+      "end": 44.6905,
+      "phrase": 28,
+      "line": 7
+    },
+    {
+      "word": "Under",
+      "start": 45.1803,
+      "end": 45.4269,
+      "phrase": 29,
+      "line": 8
+    },
+    {
+      "word": "the",
+      "start": 45.4269,
+      "end": 45.5625,
+      "phrase": 29,
+      "line": 8
+    },
+    {
+      "word": "UN",
+      "start": 45.5625,
+      "end": 46.1172,
+      "phrase": 29,
+      "line": 8
+    },
+    {
+      "word": "Convention",
+      "start": 46.1172,
+      "end": 46.7336,
+      "phrase": 29,
+      "line": 8
+    },
+    {
+      "word": "on",
+      "start": 46.7336,
+      "end": 46.8569,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "the",
+      "start": 46.8569,
+      "end": 46.9555,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "Law",
+      "start": 46.9555,
+      "end": 47.2144,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "of",
+      "start": 47.2144,
+      "end": 47.3253,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "the",
+      "start": 47.3253,
+      "end": 47.4486,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "Sea,",
+      "start": 47.4486,
+      "end": 48.0896,
+      "phrase": 30,
+      "line": 8
+    },
+    {
+      "word": "artificial",
+      "start": 48.2622,
+      "end": 48.8909,
+      "phrase": 31,
+      "line": 8
+    },
+    {
+      "word": "islands",
+      "start": 48.8909,
+      "end": 49.3964,
+      "phrase": 31,
+      "line": 8
+    },
+    {
+      "word": "don't",
+      "start": 49.3964,
+      "end": 49.5813,
+      "phrase": 31,
+      "line": 8
+    },
+    {
+      "word": "even",
+      "start": 49.5813,
+      "end": 49.8525,
+      "phrase": 31,
+      "line": 8
+    },
+    {
+      "word": "qualify",
+      "start": 49.8525,
+      "end": 50.5921,
+      "phrase": 31,
+      "line": 8
+    },
+    {
+      "word": "as",
+      "start": 50.5921,
+      "end": 50.777,
+      "phrase": 32,
+      "line": 8
+    },
+    {
+      "word": "sovereign",
+      "start": 50.777,
+      "end": 51.2701,
+      "phrase": 32,
+      "line": 8
+    },
+    {
+      "word": "territory.",
+      "start": 51.2701,
+      "end": 51.9305,
+      "phrase": 32,
+      "line": 8
+    },
+    {
+      "word": "Buying",
+      "start": 52.3186,
+      "end": 52.6884,
+      "phrase": 33,
+      "line": 9
+    },
+    {
+      "word": "private",
+      "start": 52.6884,
+      "end": 53.1076,
+      "phrase": 33,
+      "line": 9
+    },
+    {
+      "word": "land",
+      "start": 53.1076,
+      "end": 53.5637,
+      "phrase": 33,
+      "line": 9
+    },
+    {
+      "word": "inside",
+      "start": 53.5637,
+      "end": 54.0568,
+      "phrase": 34,
+      "line": 9
+    },
+    {
+      "word": "an",
+      "start": 54.0568,
+      "end": 54.1431,
+      "phrase": 34,
+      "line": 9
+    },
+    {
+      "word": "existing",
+      "start": 54.1431,
+      "end": 54.6362,
+      "phrase": 34,
+      "line": 9
+    },
+    {
+      "word": "nation",
+      "start": 54.6362,
+      "end": 55.4251,
+      "phrase": 34,
+      "line": 9
+    },
+    {
+      "word": "just",
+      "start": 55.4251,
+      "end": 55.7457,
+      "phrase": 35,
+      "line": 9
+    },
+    {
+      "word": "makes",
+      "start": 55.7457,
+      "end": 56.0169,
+      "phrase": 35,
+      "line": 9
+    },
+    {
+      "word": "you",
+      "start": 56.0169,
+      "end": 56.4237,
+      "phrase": 35,
+      "line": 9
+    },
+    {
+      "word": "a",
+      "start": 56.4237,
+      "end": 56.5469,
+      "phrase": 35,
+      "line": 9
+    },
+    {
+      "word": "rich",
+      "start": 56.5469,
+      "end": 56.8428,
+      "phrase": 35,
+      "line": 9
+    },
+    {
+      "word": "landlord",
+      "start": 56.8428,
+      "end": 57.4099,
+      "phrase": 35,
+      "line": 9
+    },
+    {
+      "word": "who",
+      "start": 57.4099,
+      "end": 57.5455,
+      "phrase": 36,
+      "line": 9
+    },
+    {
+      "word": "still",
+      "start": 57.5455,
+      "end": 57.829,
+      "phrase": 36,
+      "line": 9
+    },
+    {
+      "word": "pays",
+      "start": 57.829,
+      "end": 58.1865,
+      "phrase": 36,
+      "line": 9
+    },
+    {
+      "word": "their",
+      "start": 58.1865,
+      "end": 58.3591,
+      "phrase": 36,
+      "line": 9
+    },
+    {
+      "word": "taxes.",
+      "start": 58.3591,
+      "end": 58.9497,
+      "phrase": 36,
+      "line": 9
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "project":"morning_after_short", "title":"Below the Bridge | Director's Cut",
+  "size":[1080,1920], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"morning_after_short/river","id":"catch","start":0,"end":26.666666666666668}],
+  "transitions":[]
+}

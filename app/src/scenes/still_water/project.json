@@ -1,0 +1,7 @@
+{
+  "project":"still_water", "title":"One More Morning | Lake Ending",
+  "size":[1920,1080], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"still_water/film","id":"waterline","start":0,"end":146.66666666666666}],
+  "transitions":[]
+}

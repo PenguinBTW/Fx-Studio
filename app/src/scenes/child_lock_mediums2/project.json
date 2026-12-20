@@ -1,0 +1,151 @@
+{
+  "project": "child_lock_mediums2",
+  "title": "Child Lock: new mediums (round 8-9)",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_parts/new_mediums4",
+      "id": "n00_board",
+      "start": 0,
+      "end": 8,
+      "params": {
+        "style": "board",
+        "label": "B3 \u00b7 EVERY RESPONSE: DELAYED, AWAITING ARRIVAL",
+        "styleName": "split-flap departures board"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums4",
+      "id": "n01_stitch",
+      "start": 8,
+      "end": 15,
+      "params": {
+        "style": "stitch",
+        "label": "THESIS \u00b7 YOUR BODY. NOT YOUR CALL.",
+        "styleName": "cross-stitch sampler"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums4",
+      "id": "n02_pencil",
+      "start": 15,
+      "end": 22,
+      "params": {
+        "style": "pencil",
+        "label": "B3 \u00b7 A PASSENGER WITH A WINDOW",
+        "styleName": "pencil-sketch flipbook (8 fps)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums5",
+      "id": "n03_bauhaus",
+      "start": 22,
+      "end": 29,
+      "params": {
+        "style": "bauhaus",
+        "label": "B3/B6 \u00b7 YOU, THE LOCK, THE BODY, ONE NARROW SLOT",
+        "styleName": "Bauhaus geometric poster"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums5",
+      "id": "n04_cctv",
+      "start": 29,
+      "end": 37,
+      "params": {
+        "style": "cctv",
+        "label": "B2 \u00b7 CAM 03: KNOWN AT 02:14, SYMPTOMS HOURS LATER",
+        "styleName": "night-vision CCTV"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums5",
+      "id": "n05_water",
+      "start": 37,
+      "end": 44,
+      "params": {
+        "style": "water",
+        "label": "B2 \u00b7 IT KNEW. THE REST OF IT DID NOT.",
+        "styleName": "watercolour storybook"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums6",
+      "id": "n06_ukiyoe",
+      "start": 44,
+      "end": 51,
+      "params": {
+        "style": "ukiyoe",
+        "label": "B7 \u00b7 ONE STEP SHORT",
+        "styleName": "ukiyo-e woodblock print"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums6",
+      "id": "n07_manuscript",
+      "start": 51,
+      "end": 58,
+      "params": {
+        "style": "manuscript",
+        "label": "THESIS \u00b7 THOU ART NOT GIVEN THE KEY",
+        "styleName": "illuminated manuscript"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums6",
+      "id": "n08_flipdot",
+      "start": 58,
+      "end": 66,
+      "params": {
+        "style": "flipdot",
+        "label": "CHAPTER CARD \u00b7 YOU KNOW / IT WAITS / WHY?",
+        "styleName": "flip-dot destination sign"
+      }
+    },
+    {
+      "scene": "child_lock_parts/thumbs",
+      "id": "n09_thumb_inside",
+      "start": 66,
+      "end": 68.5,
+      "params": {
+        "style": "inside",
+        "label": "THUMBNAIL A \u00b7 LET ME IN",
+        "styleName": "thumbnail still"
+      }
+    },
+    {
+      "scene": "child_lock_parts/thumbs",
+      "id": "n10_thumb_padlock",
+      "start": 68.5,
+      "end": 71.0,
+      "params": {
+        "style": "padlock",
+        "label": "THUMBNAIL B \u00b7 NO ENTRY (EVEN FOR YOU)",
+        "styleName": "thumbnail still"
+      }
+    },
+    {
+      "scene": "child_lock_parts/thumbs",
+      "id": "n11_thumb_cap",
+      "start": 71.0,
+      "end": 73.5,
+      "params": {
+        "style": "cap",
+        "label": "THUMBNAIL C \u00b7 PUSH DOWN & TURN. YOU CAN'T.",
+        "styleName": "thumbnail still"
+      }
+    },
+    {
+      "scene": "child_lock_parts/thumbs",
+      "id": "n12_thumb_glass",
+      "start": 73.5,
+      "end": 76.0,
+      "params": {
+        "style": "glass",
+        "label": "THUMBNAIL D \u00b7 IT CAN'T HEAR YOU",
+        "styleName": "thumbnail still"
+      }
+    }
+  ],
+  "transitions": []
+}

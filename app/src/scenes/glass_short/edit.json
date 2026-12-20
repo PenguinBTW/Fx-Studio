@@ -1,0 +1,572 @@
+{
+  "title": "The perfect drop",
+  "duration": 59,
+  "stock": "optics",
+  "shots": [
+    {
+      "at": 0,
+      "set": "impact",
+      "id": "bullet",
+      "mm": 78,
+      "power": 5,
+      "action": "The copper nose is already moving. Meet the glass just above centre and flatten against it.",
+      "anchor": "A bullet",
+      "index": 0,
+      "cue": "A bullet can't break this glass."
+    },
+    {
+      "at": 1.7666666666666666,
+      "set": "impact",
+      "id": "tip",
+      "mm": 84,
+      "power": 4,
+      "action": "Run along the drawn tip into the gap in the jaws.",
+      "anchor": "Pinch",
+      "index": 6,
+      "cue": "Pinch the skinny tail with two fingers,"
+    },
+    {
+      "at": 4.1,
+      "set": "impact",
+      "id": "shatter",
+      "mm": 45,
+      "power": 5,
+      "action": "Follow the wave down the tilted drop. The head is the last area to turn to dust.",
+      "anchor": "and the whole",
+      "index": 13,
+      "cue": "and the whole thing vaporises at four thousand miles an hour."
+    },
+    {
+      "at": 7.516666666666667,
+      "set": "optical",
+      "id": "beam",
+      "mm": 58,
+      "power": 3,
+      "action": "Follow a band of light from the round head to the curling point.",
+      "anchor": "Everyone",
+      "index": 24,
+      "cue": "Everyone acts like that fragile tail is some"
+    },
+    {
+      "at": 10.016666666666667,
+      "set": "optical",
+      "id": "stress",
+      "mm": 86,
+      "power": 4,
+      "action": "Roll the polariser over the thread, changing its colour, not its shape.",
+      "anchor": "unbreakable",
+      "index": 32,
+      "cue": "unbreakable law of physics."
+    },
+    {
+      "at": 11.766666666666667,
+      "set": "bath",
+      "id": "molten",
+      "mm": 69,
+      "power": 3,
+      "action": "A warm point begins to stretch from a steel nozzle.",
+      "anchor": "It isn't",
+      "index": 36,
+      "cue": "It isn't. It's literally just"
+    },
+    {
+      "at": 13.233333333333333,
+      "set": "bath",
+      "id": "falling",
+      "mm": 50,
+      "power": 4,
+      "action": "Pull down with the lengthening thread and find the bath below it.",
+      "anchor": "gravity",
+      "index": 41,
+      "cue": "gravity stretching molten glass as it drips into a"
+    },
+    {
+      "at": 15.883333333333333,
+      "set": "bath",
+      "id": "splash",
+      "mm": 63,
+      "power": 5,
+      "action": "Preserve bulb-down orientation through the ripples.",
+      "anchor": "bucket",
+      "index": 50,
+      "cue": "bucket of tap water."
+    },
+    {
+      "at": 17.116666666666667,
+      "set": "chamber",
+      "id": "float",
+      "mm": 44,
+      "power": 4,
+      "action": "A new bead rises between opposing ceramic poles.",
+      "anchor": "So delete",
+      "index": 54,
+      "cue": "So delete gravity. Drop a"
+    },
+    {
+      "at": 18.883333333333333,
+      "set": "chamber",
+      "id": "heat",
+      "mm": 64,
+      "power": 3,
+      "action": "Camera and steel ring rotate in opposite directions around the bright centre.",
+      "anchor": "glowing bead",
+      "index": 59,
+      "cue": "glowing bead of molten glass into a NASA"
+    },
+    {
+      "at": 21.15,
+      "set": "chamber",
+      "id": "wide",
+      "mm": 38,
+      "power": 3,
+      "action": "Bring the hardware toward the bead, leaving a gap at each tip.",
+      "anchor": "vacuum",
+      "index": 67,
+      "cue": "vacuum chamber and float it in mid-air with"
+    },
+    {
+      "at": 23.283333333333335,
+      "set": "chamber",
+      "id": "fields",
+      "mm": 72,
+      "power": 4,
+      "action": "The floating bead centres itself. Push in to show the space around it.",
+      "anchor": "electric fields",
+      "index": 75,
+      "cue": "electric fields so it never touches a surface."
+    },
+    {
+      "at": 26.25,
+      "set": "chamber",
+      "id": "lasers",
+      "mm": 61,
+      "power": 4,
+      "action": "Opposite red beams hit the molten core.",
+      "anchor": "Heat",
+      "index": 83,
+      "cue": "Heat it evenly from every side with lasers..."
+    },
+    {
+      "at": 28.95,
+      "set": "test",
+      "id": "cool",
+      "mm": 47,
+      "power": 5,
+      "action": "Gas jets converge. Heat drains from the surface toward the centre.",
+      "anchor": "then blast",
+      "index": 91,
+      "cue": "then blast it from all angles at once with freezing helium gas."
+    },
+    {
+      "at": 32.733333333333334,
+      "set": "test",
+      "id": "clean",
+      "mm": 81,
+      "power": 2,
+      "action": "A smooth sphere turns between the nozzles.",
+      "anchor": "No tail",
+      "index": 103,
+      "cue": "No tail. No mould mark. No weak side."
+    },
+    {
+      "at": 35.21666666666667,
+      "set": "test",
+      "id": "rebound",
+      "mm": 49,
+      "power": 4,
+      "action": "Reframe the steel anvil. Test sphere drops and rebounds.",
+      "anchor": "Drop it",
+      "index": 111,
+      "cue": "Drop it off a roof, it bounces."
+    },
+    {
+      "at": 37.083333333333336,
+      "set": "test",
+      "id": "copper",
+      "mm": 78,
+      "power": 5,
+      "action": "A second copper nose mushrooms against the intact sphere.",
+      "anchor": "Shoot",
+      "index": 118,
+      "cue": "Shoot it, the bullet turns to dust."
+    },
+    {
+      "at": 39.06666666666667,
+      "set": "test",
+      "id": "look",
+      "mm": 63,
+      "power": 2,
+      "action": "Come almost to rest with the specular ring fully closed.",
+      "anchor": "Indestructible",
+      "index": 125,
+      "cue": "Indestructible, right?"
+    },
+    {
+      "at": 40.56666666666667,
+      "set": "test",
+      "id": "stress",
+      "mm": 48,
+      "power": 4,
+      "action": "Stress colours appear as the hemisphere opens along the equator.",
+      "anchor": "No Because",
+      "index": 127,
+      "cue": "No. Because every bit of armour you squeeze onto the"
+    },
+    {
+      "at": 43.03333333333333,
+      "set": "test",
+      "id": "core",
+      "mm": 75,
+      "power": 4,
+      "action": "The rim stays cool around an expanding hot core.",
+      "anchor": "outside",
+      "index": 137,
+      "cue": "outside stretches the inside until it's begging to explode."
+    },
+    {
+      "at": 46.43333333333333,
+      "set": "test",
+      "id": "diamond",
+      "mm": 86,
+      "power": 5,
+      "action": "A faceted point descends to the top of the sphere.",
+      "anchor": "Punch",
+      "index": 146,
+      "cue": "Punch a diamond tip just one millimetre past that outer skin,"
+    },
+    {
+      "at": 49.983333333333334,
+      "set": "test",
+      "id": "fracture",
+      "mm": 54,
+      "power": 5,
+      "action": "Cracks run from the tip; the entire silhouette gives way.",
+      "anchor": "and the whole sphere",
+      "index": 157,
+      "cue": "and the whole sphere detonates into microscopic dust."
+    },
+    {
+      "at": 53.083333333333336,
+      "set": "test",
+      "id": "dust",
+      "mm": 67,
+      "power": 2,
+      "action": "The fragment field hangs for a beat then runs in reverse.",
+      "anchor": "You didn't",
+      "index": 165,
+      "cue": "You didn't build indestructible glass."
+    },
+    {
+      "at": 55.53333333333333,
+      "set": "test",
+      "id": "loop",
+      "mm": 55,
+      "power": 3,
+      "action": "Bring back the flawless specimen in the same light as the opening impact.",
+      "anchor": "You built",
+      "index": 170,
+      "cue": "You built the world's cleanest glass grenade."
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "hit": 0.0371,
+      "end": 1.5371,
+      "text": "BULLET VS GLASS",
+      "hits": [
+        0.1965,
+        null,
+        1.1965
+      ]
+    },
+    {
+      "start": 1.7349,
+      "hit": 1.8099,
+      "end": 3.0161,
+      "text": "PINCH THE TAIL",
+      "hits": [
+        1.8099,
+        2.1411,
+        2.5911
+      ]
+    },
+    {
+      "start": 3.0161,
+      "hit": 3.0911,
+      "end": 4.0661,
+      "text": "TWO FINGERS",
+      "hits": [
+        3.0911,
+        3.3411
+      ]
+    },
+    {
+      "start": 4.0661,
+      "hit": 4.1411,
+      "end": 5.6411,
+      "text": "IT SHATTERS",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 5.6661,
+      "hit": 5.7411,
+      "end": 7.2411,
+      "text": "4,000 MPH",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 7.494,
+      "hit": 7.569,
+      "end": 9.068999999999999,
+      "text": "THE TAIL",
+      "hits": [
+        null,
+        9.1811
+      ]
+    },
+    {
+      "start": 9.981100000000001,
+      "hit": 10.0561,
+      "end": 11.5561,
+      "text": "A PHYSICS LAW?",
+      "hits": [
+        null,
+        11.0061,
+        10.7061
+      ]
+    },
+    {
+      "start": 11.731100000000001,
+      "hit": 11.8061,
+      "end": 13.206100000000001,
+      "text": "IT ISN'T",
+      "hits": [
+        11.8061,
+        11.8811
+      ]
+    },
+    {
+      "start": 13.206100000000001,
+      "hit": 13.2811,
+      "end": 14.7811,
+      "text": "GRAVITY",
+      "hits": [
+        13.2811
+      ]
+    },
+    {
+      "start": 15.856100000000001,
+      "hit": 15.9311,
+      "end": 17.087500000000002,
+      "text": "TAP WATER",
+      "hits": [
+        16.3311,
+        16.6061
+      ]
+    },
+    {
+      "start": 17.087500000000002,
+      "hit": 17.1625,
+      "end": 18.6625,
+      "text": "DELETE GRAVITY?",
+      "hits": [
+        17.385,
+        17.76
+      ]
+    },
+    {
+      "start": 18.8506,
+      "hit": 18.9256,
+      "end": 20.4256,
+      "text": "MOLTEN GLASS",
+      "hits": [
+        19.7006,
+        20.1006
+      ]
+    },
+    {
+      "start": 21.125600000000002,
+      "hit": 21.2006,
+      "end": 22.7006,
+      "text": "VACUUM CHAMBER",
+      "hits": [
+        21.2006,
+        21.5756
+      ]
+    },
+    {
+      "start": 23.250600000000002,
+      "hit": 23.3256,
+      "end": 24.8256,
+      "text": "ELECTRIC FIELDS",
+      "hits": [
+        23.3256,
+        23.8006
+      ]
+    },
+    {
+      "start": 24.9006,
+      "hit": 24.9756,
+      "end": 26.2256,
+      "text": "NO CONTACT",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 26.2256,
+      "hit": 26.3006,
+      "end": 27.8006,
+      "text": "LASERS",
+      "hits": [
+        null
+      ]
+    },
+    {
+      "start": 28.9256,
+      "hit": 29.0006,
+      "end": 30.5006,
+      "text": "COLD HELIUM",
+      "hits": [
+        null,
+        null
+      ]
+    },
+    {
+      "start": 32.7091,
+      "hit": 32.7841,
+      "end": 34.165499999999994,
+      "text": "NO TAIL",
+      "hits": [
+        32.7841,
+        33.0355
+      ]
+    },
+    {
+      "start": 34.165499999999994,
+      "hit": 34.2405,
+      "end": 35.1845,
+      "text": "NO WEAK SIDE?",
+      "hits": [
+        34.2405,
+        34.4405,
+        34.6905
+      ]
+    },
+    {
+      "start": 35.1845,
+      "hit": 35.2595,
+      "end": 36.7595,
+      "text": "BOUNCE",
+      "hits": [
+        null
+      ]
+    },
+    {
+      "start": 37.059999999999995,
+      "hit": 37.135,
+      "end": 38.635,
+      "text": "SHOOT IT?",
+      "hits": [
+        37.135,
+        37.385
+      ]
+    },
+    {
+      "start": 39.0451,
+      "hit": 39.1201,
+      "end": 40.5395,
+      "text": "INDESTRUCTIBLE?",
+      "hits": [
+        39.1201
+      ]
+    },
+    {
+      "start": 40.5395,
+      "hit": 40.6145,
+      "end": 42.1145,
+      "text": "NO",
+      "hits": [
+        40.6145
+      ]
+    },
+    {
+      "start": 43.0102,
+      "hit": 43.0852,
+      "end": 44.5852,
+      "text": "TENSION INSIDE",
+      "hits": [
+        null,
+        44.1852
+      ]
+    },
+    {
+      "start": 46.410199999999996,
+      "hit": 46.4852,
+      "end": 47.7602,
+      "text": "DIAMOND TIP",
+      "hits": [
+        46.8352,
+        47.3102
+      ]
+    },
+    {
+      "start": 47.7602,
+      "hit": 47.8352,
+      "end": 49.3352,
+      "text": "1 MILLIMETRE",
+      "hits": [
+        null,
+        48.0602
+      ]
+    },
+    {
+      "start": 49.9602,
+      "hit": 50.0352,
+      "end": 51.5352,
+      "text": "THE WHOLE SPHERE",
+      "hits": [
+        50.1352,
+        50.2352,
+        50.5352
+      ]
+    },
+    {
+      "start": 51.6352,
+      "hit": 51.7102,
+      "end": 53.0502,
+      "text": "DUST",
+      "hits": [
+        52.4102
+      ]
+    },
+    {
+      "start": 53.0502,
+      "hit": 53.1252,
+      "end": 54.6252,
+      "text": "NOT INDESTRUCTIBLE",
+      "hits": [
+        null,
+        54.0478
+      ]
+    },
+    {
+      "start": 55.5028,
+      "hit": 55.5778,
+      "end": 57.0778,
+      "text": "GLASS GRENADE",
+      "hits": [
+        56.8548,
+        57.2298
+      ]
+    }
+  ]
+}

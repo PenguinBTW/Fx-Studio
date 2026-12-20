@@ -1,0 +1,11 @@
+{
+  "project": "lanternfall_short",
+  "title": "Lanternfall | Night Ferry - Portrait",
+  "size": [1080, 1920],
+  "fps": 60,
+  "audio": "audio/journey.wav",
+  "audioOffset": 0,
+  "trimToTimeline": true,
+  "entries": [{ "scene": "lanternfall/nightlight", "id": "nightlight", "start": 0, "end": 40, "params": { "short": true } }],
+  "transitions": []
+}

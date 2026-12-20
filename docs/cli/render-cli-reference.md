@@ -98,6 +98,7 @@ bun scripts/render.ts stills --from 10.0 --to 20.0 --step 0.5 [--out <dir>]
 | `--to <seconds>` | float | Scene end | End of range. |
 | `--step <seconds>` | float | `1.0` | Sampling interval in seconds. |
 | `--out <dir>` | path | `../out/stills` | Destination folder for saved PNGs. |
+| `--alpha` | flag | off | Read the engine's pixel buffer instead of a page screenshot, so PNGs keep the alpha of scenes that return `transparent: true` (premultiplied RGBA). Used by `scripts/footage.ts stills`; see [footage-compositing.md](footage-compositing.md). |
 
 ---
 

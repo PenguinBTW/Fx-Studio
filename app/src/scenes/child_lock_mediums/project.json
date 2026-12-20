@@ -1,0 +1,138 @@
+{
+  "project": "child_lock_mediums",
+  "title": "Child Lock: new mediums (round 5)",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_parts/new_mediums",
+      "id": "m00_silent",
+      "start": 0,
+      "end": 8,
+      "params": {
+        "style": "silent",
+        "label": "HOOK \u00b7 HE KNEW. HIS BODY DID NOT.",
+        "styleName": "silent film (1920s)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums",
+      "id": "m01_thermal",
+      "start": 8,
+      "end": 16,
+      "params": {
+        "style": "thermal",
+        "label": "B3 \u00b7 IT WAITS FOR THE TOXIN TO ARRIVE",
+        "styleName": "thermal camera"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums",
+      "id": "m02_ascii",
+      "start": 16,
+      "end": 24,
+      "params": {
+        "style": "ascii",
+        "label": "B3 \u00b7 YOU DON'T HAVE ROOT ACCESS",
+        "styleName": "green-phosphor terminal"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums",
+      "id": "m03_tarot",
+      "start": 24,
+      "end": 31,
+      "params": {
+        "style": "tarot",
+        "label": "B3 \u00b7 THE PASSENGER",
+        "styleName": "woodcut tarot card"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums2",
+      "id": "m04_glass",
+      "start": 31,
+      "end": 38,
+      "params": {
+        "style": "glass",
+        "label": "B7 \u00b7 YOU, IN THE WINDOW, THE HAND ABOVE",
+        "styleName": "stained glass"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums2",
+      "id": "m05_xray",
+      "start": 38,
+      "end": 46,
+      "params": {
+        "style": "xray",
+        "label": "B3 \u00b7 KNOWN AT ONCE; LIVER RAMPS UP LATER",
+        "styleName": "x-ray negative"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums2",
+      "id": "m06_origami",
+      "start": 46,
+      "end": 53,
+      "params": {
+        "style": "origami",
+        "label": "B5 \u00b7 FOLDED SHUT, ONE FLAP LEFT OPEN",
+        "styleName": "origami / folded paper"
+      }
+    },
+    {
+      "scene": "child_lock_parts/popup_book",
+      "id": "m07_popup",
+      "start": 53,
+      "end": 60.5,
+      "params": {
+        "label": "B7 \u00b7 THE FORK, AS A CHILDREN'S BOOK",
+        "styleName": "paper pop-up book (3D)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/clay_breath",
+      "id": "m08_clay",
+      "start": 60.5,
+      "end": 68.0,
+      "params": {
+        "label": "B1/B5 \u00b7 WHO DECIDES WHEN YOU BREATHE?",
+        "styleName": "stop-motion clay (on twos)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums3",
+      "id": "m09_comic",
+      "start": 68.0,
+      "end": 77.0,
+      "params": {
+        "style": "comic",
+        "label": "B2 \u00b7 THE POISON SCENE AS A COMIC PAGE",
+        "styleName": "comic book (halftone, 4 panels)"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums3",
+      "id": "m10_pixel",
+      "start": 77.0,
+      "end": 85.0,
+      "params": {
+        "style": "pixel",
+        "label": "B3 \u00b7 P1 CONTROLLER: READ-ONLY",
+        "styleName": "8-bit game"
+      }
+    },
+    {
+      "scene": "child_lock_parts/new_mediums3",
+      "id": "m11_noir",
+      "start": 85.0,
+      "end": 93.0,
+      "params": {
+        "style": "noir",
+        "label": "B2 \u00b7 HE KNEW WHO DID IT. NOBODY TOOK THE CALL",
+        "styleName": "film noir"
+      }
+    }
+  ],
+  "transitions": []
+}

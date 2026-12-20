@@ -1,0 +1,200 @@
+{
+  "project": "build_limit",
+  "audit_timestamp": "2026-12-13T01:03:55.714438+00:00",
+  "frames": 4740,
+  "resolution": [
+    736,
+    414
+  ],
+  "blocking": 0,
+  "word_onsets": 74,
+  "first_visible_ms": [
+    -40.0,
+    -25.0
+  ],
+  "safe_probes": 5748,
+  "preview_p95_ms": 15.5,
+  "rules": {
+    "F13": 22,
+    "F12": 12,
+    "F09": 11,
+    "F15": 24,
+    "F02": 1
+  },
+  "sources": {
+    "0": "pickups",
+    "360": "polish",
+    "610": "polish",
+    "942": "reef",
+    "1468": "reef",
+    "1910": "pickups",
+    "2310": "pickups",
+    "2680": "pickups",
+    "3042": "reel",
+    "3455": "ascent",
+    "3834": "ascent",
+    "4250": "polish"
+  },
+  "waivers": {
+    "F12-0-598-001": "0.000-5.983s: Preserve the full lighting range of the cherry grove, grass lanes and luminous gates, not just the eleven diffuse swatches.",
+    "F09-582-597-001": "5.820-5.970s: Hold the chest emblem steady before its diamond opens.",
+    "F12-600-1015-001": "6.000-10.150s: Preserve the full lighting range of the copper, ruby and lit facades of the heart, not just the eleven diffuse swatches.",
+    "F15-637-677-001": "6.367-6.767s: Counter-rotating towers and the pulsing outline are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-700-708-002": "7.000-7.083s: Counter-rotating towers and the pulsing outline are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-743-745-003": "7.433-7.450s: Counter-rotating towers and the pulsing outline are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-785-788-004": "7.850-7.883s: Counter-rotating towers and the pulsing outline are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-813-853-005": "8.133-8.533s: Counter-rotating towers and the pulsing outline are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-867-873-006": "8.667-8.733s: Counter-rotating towers and the pulsing outline are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-908-913-007": "9.083-9.133s: Counter-rotating towers and the pulsing outline are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-950-953-008": "9.500-9.533s: Counter-rotating towers and the pulsing outline are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-992-992-009": "9.917-9.917s: Counter-rotating towers and the pulsing outline are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F12-1017-1568-001": "10.167-15.683s: Preserve the full lighting range of the transition from brass to the cyan reef, not just the eleven diffuse swatches.",
+    "F15-1028-1067-001": "10.283-10.667s: The moving spray edge and assembling reef are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-1070-1073-002": "10.700-10.733s: The moving spray edge and assembling reef are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F09-1570-1585-001": "15.700-15.850s: The beat straddles the analysis split. The jaw separates on the sustained camera push.",
+    "F02-908-1017-001": "9.080-10.170s: Only the last shrinking frame is in the second window. The full cross-window sign peaks at 16.1% of height.",
+    "F12-1570-2445-001": "15.700-24.450s: Preserve the full lighting range of the reef, sand, ivory stone and gold pediments, not just the eleven diffuse swatches.",
+    "F09-2229-2244-001": "22.290-22.440s: Let the jump lead the crown rather than jolting the lens.",
+    "F12-2447-3182-001": "24.467-31.817s: Preserve the full lighting range of the change from marble to the concert lights, not just the eleven diffuse swatches.",
+    "F15-2553-2553-001": "25.533-25.533s: Spinning jewels and the concert marquee are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F09-2652-2667-001": "26.520-26.670s: The speaker cone and crowd take this kick during the close dance shot.",
+    "F15-3007-3025-002": "30.067-30.250s: Spinning jewels and the concert marquee are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F12-3183-3848-001": "31.833-38.483s: Preserve the full lighting range of the glowing tower windows against the night sky, not just the eleven diffuse swatches.",
+    "F15-3352-3383-001": "33.517-33.833s: The moving grids of windows on the finger joints are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-3405-3467-002": "34.050-34.667s: The moving grids of windows on the finger joints are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-3472-3475-003": "34.717-34.750s: The moving grids of windows on the finger joints are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F09-3547-3562-001": "35.470-35.620s: Hold the face after landing while the shock ring dissipates.",
+    "F15-3833-3843-004": "38.333-38.433s: The moving grids of windows on the finger joints are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F12-3850-4465-001": "38.500-44.650s: Preserve the full lighting range of the shift from the city to the lantern fleet, not just the eleven diffuse swatches.",
+    "F15-3853-3855-001": "38.533-38.550s: The receding towers and gold edge of the ascending wipe are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-3902-3932-002": "39.017-39.317s: The receding towers and gold edge of the ascending wipe are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F09-3959-3974-001": "39.590-39.740s: Settle from the throw before starting the gate run.",
+    "F12-4467-5068-001": "44.667-50.683s: Preserve the full lighting range of the jade serpent, blossom and ochre sun, not just the eleven diffuse swatches.",
+    "F09-4865-4880-001": "48.650-48.800s: The long side profile shows the entire articulated dragon.",
+    "F12-5070-5757-001": "50.700-57.567s: Preserve the full lighting range of the blue skyline and stone ramparts, not just the eleven diffuse swatches.",
+    "F15-5127-5165-001": "51.267-51.650s: The rotating spokes and lit city windows are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-5295-5298-002": "52.950-52.983s: The rotating spokes and lit city windows are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F09-5442-5457-001": "54.420-54.570s: Keep the skyline legible through the first word of the next call.",
+    "F09-5524-5539-002": "55.240-55.390s: Delay the inversion until the last word seats on its rail.",
+    "F15-5600-5603-003": "56.000-56.033s: The rotating spokes and lit city windows are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F12-5758-6388-001": "57.583-63.883s: Preserve the full lighting range of the waterfall-lit castle and sky, not just the eleven diffuse swatches.",
+    "F09-6347-6362-001": "63.470-63.620s: Decelerate into the warning sign before the drums drop out.",
+    "F12-6390-7082-001": "63.900-70.817s: Preserve the full lighting range of the ceiling, amber counter and clouds, not just the eleven diffuse swatches.",
+    "F12-7083-7898-001": "70.833-78.983s: Preserve the full lighting range of the gold fractures, green islands and stellar dust, not just the eleven diffuse swatches.",
+    "F15-7263-7263-001": "72.633-72.633s: The separating edges of the sky tiles are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F15-7267-7273-002": "72.667-72.733s: The separating edges of the sky tiles are deliberately high frequency. Keep the discrete silhouettes; master uses four temporal samples at 1080p.",
+    "F09-7624-7639-001": "76.240-76.390s: Continuous pullback for the scale reveal. Fireworks carry the accents."
+  },
+  "preview_advisories": [
+    {
+      "id": "F13-0-0-001",
+      "window": "0.000-0.000s",
+      "evidence": "frame time 134.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-600-600-001",
+      "window": "6.000-6.000s",
+      "evidence": "frame time 34.1ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-610-610-002",
+      "window": "6.100-6.100s",
+      "evidence": "frame time 97.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-672-672-003",
+      "window": "6.717-6.717s",
+      "evidence": "frame time 29.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1017-1017-001",
+      "window": "10.167-10.167s",
+      "evidence": "frame time 27.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1032-1032-002",
+      "window": "10.317-10.317s",
+      "evidence": "frame time 69.0ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1570-1570-001",
+      "window": "15.700-15.700s",
+      "evidence": "frame time 29.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1648-1648-002",
+      "window": "16.483-16.483s",
+      "evidence": "frame time 27.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-2447-2447-001",
+      "window": "24.467-24.467s",
+      "evidence": "frame time 31.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-2458-2458-002",
+      "window": "24.583-24.583s",
+      "evidence": "frame time 53.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3183-3183-001",
+      "window": "31.833-31.833s",
+      "evidence": "frame time 32.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3850-3850-001",
+      "window": "38.500-38.500s",
+      "evidence": "frame time 29.9ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3853-3853-002",
+      "window": "38.533-38.533s",
+      "evidence": "frame time 42.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3990-3990-003",
+      "window": "39.900-39.900s",
+      "evidence": "frame time 25.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5070-5070-001",
+      "window": "50.700-50.700s",
+      "evidence": "frame time 26.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5077-5077-002",
+      "window": "50.767-50.767s",
+      "evidence": "frame time 50.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5515-5515-003",
+      "window": "55.150-55.150s",
+      "evidence": "frame time 26.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5715-5715-004",
+      "window": "57.150-57.150s",
+      "evidence": "frame time 26.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5742-5742-005",
+      "window": "57.417-57.417s",
+      "evidence": "frame time 26.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5758-5758-001",
+      "window": "57.583-57.583s",
+      "evidence": "frame time 27.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-6457-6457-001",
+      "window": "64.567-64.567s",
+      "evidence": "frame time 59.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-7083-7083-001",
+      "window": "70.833-70.833s",
+      "evidence": "frame time 26.0ms exceeded 25.0ms budget"
+    }
+  ]
+}

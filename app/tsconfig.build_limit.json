@@ -1,0 +1,4 @@
+{
+  "extends":"./tsconfig.json",
+  "include":["src/scenes/build_limit/**/*.ts","scripts/qa/build_limit.ts","src/**/*.d.ts"]
+}

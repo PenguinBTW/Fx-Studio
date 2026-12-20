@@ -291,6 +291,8 @@ export class Engine {
 
   /** when set, duration is the timeline end even if the audio driver runs longer */
   trimToTimeline = false;
+  /** Gaps with no active entry render transparent (alpha 0) instead of black: overlay projects composited over footage. */
+  transparentGaps = false;
 
   get duration() {
     const tlEnd = this.timeline.reduce((m, e) => Math.max(m, e.end), 0);
@@ -614,8 +616,26 @@ export class Engine {
     });
 
     this.lastSceneProbe = sceneProbeData;
-    if (!outTex) { clearRT(r, this.rts[0]!, [0, 0, 0]); outTex = this.rts[0]!.texture; depthTex = this.rts[0]!.depthTexture; }
+    if (!outTex) {
+      clearRT(r, this.rts[0]!, [0, 0, 0], this.transparentGaps ? 0 : 1);
+      if (this.transparentGaps) post = { ...post, transparent: true, vignette: 0, grain: 0 };
+      outTex = this.rts[0]!.texture; depthTex = this.rts[0]!.depthTexture;
+    }
     return { outTex, post, depthTex: depthTex ?? this.rts[0]?.depthTexture ?? null };
+  }
+
+  /**
+   * Await every overlapping scene's prepare() for the global window [t0, t1] (footage frames etc.).
+   * Called by the exporter/still bridge before render(); cheap no-op for scenes without a prepare hook.
+   */
+  async prepare(t0: number, t1: number): Promise<void> {
+    const jobs: (Promise<void> | void)[] = [];
+    for (const rec of this.loaded.values()) {
+      const e = rec.entry;
+      if (!rec.scene || t1 < e.start || t0 >= e.end) continue;
+      jobs.push(rec.scene.prepare(Math.max(0, t0 - e.start), Math.min(e.end, t1) - e.start));
+    }
+    await Promise.all(jobs);
   }
 
   /** RGBA8 pixels of the last rendered frame (bottom-up rows), PW x PH. */

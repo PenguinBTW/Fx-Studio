@@ -1,0 +1,21 @@
+{
+ "project": "prime_noah",
+ "title": "PRIME NOAH: HEAVEN ON REINHART (multiversal level threat), anime edit",
+ "size": [
+  1920,
+  1080
+ ],
+ "audio": "audio/music/murder_in_my_mind.mp3",
+ "audioOffset": 8.286,
+ "audioFadeOut": 0.4,
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "scene": "prime_noah/edit",
+   "id": "edit",
+   "start": 0,
+   "end": 34
+  }
+ ],
+ "transitions": []
+}

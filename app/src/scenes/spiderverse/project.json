@@ -1,0 +1,21 @@
+{
+ "project": "spiderverse",
+ "title": "Spider-Verse velocity edit (What's Up Danger)",
+ "size": [
+  1920,
+  1080
+ ],
+ "audio": "audio/music/danger.mp3",
+ "audioOffset": 15.228,
+ "audioFadeOut": 0.5,
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "scene": "spiderverse/edit",
+   "id": "edit",
+   "start": 0,
+   "end": 30.31
+  }
+ ],
+ "transitions": []
+}

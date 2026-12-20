@@ -1,0 +1,85 @@
+{
+  "project": "come_back",
+  "audit_timestamp": "2026-12-13T00:00:05.951206+00:00",
+  "checked_frames": 1200,
+  "blocking": 0,
+  "lyric_onset_misses": 0,
+  "margin_exceptions": 0,
+  "preview_overruns": [
+    {
+      "id": "F13-0-0-001",
+      "t0": 0,
+      "t1": 0,
+      "evidence": "frame time 140.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-667-667-002",
+      "t0": 6.666666666666667,
+      "t1": 6.666666666666667,
+      "evidence": "frame time 60.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1155-1155-003",
+      "t0": 11.55,
+      "t1": 11.55,
+      "evidence": "frame time 36.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1500-1500-001",
+      "t0": 15,
+      "t1": 15,
+      "evidence": "frame time 27.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1600-1600-002",
+      "t0": 16,
+      "t1": 16,
+      "evidence": "frame time 30.1ms exceeded 25.0ms budget"
+    }
+  ],
+  "waivers": {
+    "F12-0-1498-001": "0.000-14.983s: Keep the distinct red flower and full tonal range of lit skin, grass, cream stock and the evening loft.",
+    "F09-545-560-001": "5.450-5.600s: Let the snow clear around the poppy as both faces settle together before the shutter.",
+    "F15-717-728-001": "7.167-7.283s: Moving paper and the sides of the expanding negative. Inspected in the four-sample print.",
+    "F15-732-732-002": "7.317-7.317s: Moving paper and the sides of the expanding negative. Inspected in the four-sample print.",
+    "F01-606-623-001": "6.063-6.233s: word \"a\" (6.06\u20136.23s) visible for 80.0% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-606-623-001": "6.063-6.233s: word \"a\" peaked at 3.8% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-623-643-002": "6.233-6.433s: word \"cup\" peaked at 4.2% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-643-664-003": "6.433-6.643s: word \"of\" peaked at 4.2% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-664-722-004": "6.643-7.223s: word \"coffee\" peaked at 4.4% of frame height. Keep the words together clear of the face and phone controls.",
+    "F12-1500-1998-001": "15.000-19.983s: Keep the distinct red flower and full tonal range of lit skin, grass, cream stock and the evening loft.",
+    "F09-1882-1897-001": "18.820-18.970s: Preserve the heart silhouette behind the pair before changing point of view.",
+    "F02-1666-1688-001": "16.657-16.877s: word \"me\" peaked at 4.4% of frame height. Keep the words together clear of the face and phone controls.",
+    "F01-1688-1704-001": "16.877-17.037s: word \"and\" (16.88\u201317.04s) visible for 70.0% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-1704-1726-002": "17.037-17.257s: word \"you\" peaked at 4.0% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-1726-1742-003": "17.257-17.417s: word \"were\" peaked at 3.3% of frame height. Keep the words together clear of the face and phone controls.",
+    "F02-1742-1784-004": "17.417-17.837s: word \"younger\" peaked at 4.3% of frame height. Keep the words together clear of the face and phone controls."
+  },
+  "master": {
+    "master": "Dont_Let_Go_1080p60.mp4",
+    "bytes": 138585077,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 60,
+    "frames": 1200,
+    "distinct": 1200,
+    "cfr": true,
+    "sync_windows": 27,
+    "max_lag_samples": 0,
+    "min_similarity": 0.999904,
+    "lufs": -14.0,
+    "dBTP": -2.3,
+    "sha256": "4b5d240ec306f20db4c9381e133ebd2cf42bb04d67c541ca21050121b9fe6561",
+    "min_luma": 61.904,
+    "max_luma": 179.335,
+    "max_step": 36.551,
+    "min_step": 1.175,
+    "shutter": 20.792,
+    "chunk_step": 8.041,
+    "loop_step": 6.255,
+    "loop_before": 6.19,
+    "loop_after": 6.011
+  }
+}

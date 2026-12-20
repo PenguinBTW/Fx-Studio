@@ -164,11 +164,20 @@ When exporting animations for web application embeds:
 ```bash
 bun scripts/render.ts video \
   --project ui_modal \
-  --alpha \
-  --format webm \
-  --out out/delivery/ui_modal.webm
+  --format webm-alpha \
+  --out out/delivery/ui_modal.webm      # or --format prores-4444 --out ....mov for editors
 ```
-- Encodes via VP9 with transparent background (`alpha: true`), preserving drop shadows and emissive edge glows.
+- Encodes VP9 with alpha (`yuva420p`). Scenes must leave their background null and return `transparent: true` from `render()`; the alpha is premultiplied (interpret as premultiplied in an NLE).
+
+### Preset 4: Graphics Over Existing Footage (`scripts/footage.ts`)
+To put f(x) graphics over existing video (camera footage, B-roll, screen recordings), add a `footage` block (clips with `src`, `in`, `out`, `at`, `speed`, `volume`, `fit`) to `project.json`, author overlay scenes with transparent backgrounds, then:
+```bash
+bun scripts/footage.ts plate  --project <p>                         # edit the clips into out/<p>/footage/plate.mp4 (+ plate.wav)
+bun scripts/footage.ts stills --project <p> --t 1.5,6,12 --url ...  # graphics composited over plate frames: judge composition HERE
+bun scripts/footage.ts video  --project <p> --url ... --samples 2 --loudnorm -16
+```
+- f(x) time 0 = plate time 0; timeline gaps render transparent in footage projects. Footage audio and project audio (`audio`/`mix`) are mixed, with optional sidechain `duck`.
+- Full reference, overlay-scene rules (null background, `transparent: true`, `toneMap: 'legacy'` for flat 2D colours) and the working `footage_demo` project: `docs/cli/footage-compositing.md`.
 
 ---
 

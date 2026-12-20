@@ -1,0 +1,979 @@
+{
+  "source": "05_could-elon-legally-create-his-own-country_SHORT.md",
+  "duration": 58,
+  "lines": [
+    {
+      "text": "A billionaire could legally carve out their own country without firing a single shot.",
+      "start": 0.0353,
+      "end": 4.837
+    },
+    {
+      "text": "Not by buying an island. The nearest navy ends that before lunch. Here's the real loophole.",
+      "start": 5.1193,
+      "end": 10.8055
+    },
+    {
+      "text": "You fly to a stable, poor coastal nation and don't ask for a country at all. You offer to fund new schools, hospitals, and power grids, in exchange for one leased coastal zone with your own courts and laws.",
+      "start": 11.1374,
+      "end": 23.156
+    },
+    {
+      "text": "Then comes the trap. You build massive factories outside your zone across their land, paying local workers near-Western wages.",
+      "start": 23.4589,
+      "end": 31.2093
+    },
+    {
+      "text": "\"Wait, why doesn't the president just send the army in and steal the factories?\"",
+      "start": 31.6475,
+      "end": 35.4564
+    },
+    {
+      "text": "Try it. Without your proprietary software and buyers, they just stole empty sheds... and wiped out hundreds of thousands of their own voters' paychecks overnight.",
+      "start": 35.8043,
+      "end": 45.9649
+    },
+    {
+      "text": "Ten years later, you don't invade. You walk back into the palace and ask them to sign permanent independence... or watch their entire economy walk out the door.",
+      "start": 46.3022,
+      "end": 56.5309
+    }
+  ],
+  "words": [
+    {
+      "word": "A",
+      "start": 0.0353,
+      "end": 0.1215,
+      "line": 0
+    },
+    {
+      "word": "billionaire",
+      "start": 0.1715,
+      "end": 0.7215,
+      "line": 0
+    },
+    {
+      "word": "could",
+      "start": 0.7715,
+      "end": 0.9215,
+      "line": 0
+    },
+    {
+      "word": "legally",
+      "start": 0.9965,
+      "end": 1.3465,
+      "line": 0
+    },
+    {
+      "word": "carve",
+      "start": 1.4215,
+      "end": 1.7215,
+      "line": 0
+    },
+    {
+      "word": "out",
+      "start": 1.7465,
+      "end": 1.8715,
+      "line": 0
+    },
+    {
+      "word": "their",
+      "start": 1.8965,
+      "end": 1.9965,
+      "line": 0
+    },
+    {
+      "word": "own",
+      "start": 2.0465,
+      "end": 2.2465,
+      "line": 0
+    },
+    {
+      "word": "country",
+      "start": 2.2965,
+      "end": 3.0215,
+      "line": 0
+    },
+    {
+      "word": "without",
+      "start": 3.1215,
+      "end": 3.4465,
+      "line": 0
+    },
+    {
+      "word": "firing",
+      "start": 3.5465,
+      "end": 3.9965,
+      "line": 0
+    },
+    {
+      "word": "a",
+      "start": 4.0465,
+      "end": 4.0965,
+      "line": 0
+    },
+    {
+      "word": "single",
+      "start": 4.1715,
+      "end": 4.4715,
+      "line": 0
+    },
+    {
+      "word": "shot.",
+      "start": 4.5715,
+      "end": 4.837,
+      "line": 0
+    },
+    {
+      "word": "Not",
+      "start": 5.1193,
+      "end": 5.3818,
+      "line": 1
+    },
+    {
+      "word": "by",
+      "start": 5.4318,
+      "end": 5.5818,
+      "line": 1
+    },
+    {
+      "word": "buying",
+      "start": 5.6568,
+      "end": 6.0318,
+      "line": 1
+    },
+    {
+      "word": "an",
+      "start": 6.0568,
+      "end": 6.1318,
+      "line": 1
+    },
+    {
+      "word": "island.",
+      "start": 6.2068,
+      "end": 6.9068,
+      "line": 1
+    },
+    {
+      "word": "The",
+      "start": 7.1268,
+      "end": 7.1768,
+      "line": 1
+    },
+    {
+      "word": "nearest",
+      "start": 7.2268,
+      "end": 7.5268,
+      "line": 1
+    },
+    {
+      "word": "navy",
+      "start": 7.5768,
+      "end": 7.9018,
+      "line": 1
+    },
+    {
+      "word": "ends",
+      "start": 7.9768,
+      "end": 8.2268,
+      "line": 1
+    },
+    {
+      "word": "that",
+      "start": 8.2768,
+      "end": 8.4268,
+      "line": 1
+    },
+    {
+      "word": "before",
+      "start": 8.4768,
+      "end": 8.7768,
+      "line": 1
+    },
+    {
+      "word": "lunch.",
+      "start": 8.8268,
+      "end": 9.3268,
+      "line": 1
+    },
+    {
+      "word": "Here's",
+      "start": 9.4768,
+      "end": 9.7268,
+      "line": 1
+    },
+    {
+      "word": "the",
+      "start": 9.7768,
+      "end": 9.8518,
+      "line": 1
+    },
+    {
+      "word": "real",
+      "start": 9.9268,
+      "end": 10.2518,
+      "line": 1
+    },
+    {
+      "word": "loophole.",
+      "start": 10.3268,
+      "end": 10.8055,
+      "line": 1
+    },
+    {
+      "word": "You",
+      "start": 11.1374,
+      "end": 11.2309,
+      "line": 2
+    },
+    {
+      "word": "fly",
+      "start": 11.2809,
+      "end": 11.5059,
+      "line": 2
+    },
+    {
+      "word": "to",
+      "start": 11.5559,
+      "end": 11.6559,
+      "line": 2
+    },
+    {
+      "word": "a",
+      "start": 11.7059,
+      "end": 11.7559,
+      "line": 2
+    },
+    {
+      "word": "stable,",
+      "start": 11.8309,
+      "end": 12.2559,
+      "line": 2
+    },
+    {
+      "word": "poor",
+      "start": 12.3559,
+      "end": 12.6309,
+      "line": 2
+    },
+    {
+      "word": "coastal",
+      "start": 12.7059,
+      "end": 13.1059,
+      "line": 2
+    },
+    {
+      "word": "nation",
+      "start": 13.1559,
+      "end": 13.7559,
+      "line": 2
+    },
+    {
+      "word": "and",
+      "start": 13.8309,
+      "end": 13.9059,
+      "line": 2
+    },
+    {
+      "word": "don't",
+      "start": 13.9559,
+      "end": 14.1559,
+      "line": 2
+    },
+    {
+      "word": "ask",
+      "start": 14.2309,
+      "end": 14.4559,
+      "line": 2
+    },
+    {
+      "word": "for",
+      "start": 14.5059,
+      "end": 14.5809,
+      "line": 2
+    },
+    {
+      "word": "a",
+      "start": 14.5809,
+      "end": 14.6309,
+      "line": 2
+    },
+    {
+      "word": "country",
+      "start": 14.6809,
+      "end": 15.0059,
+      "line": 2
+    },
+    {
+      "word": "at",
+      "start": 15.0559,
+      "end": 15.1059,
+      "line": 2
+    },
+    {
+      "word": "all.",
+      "start": 15.1559,
+      "end": 15.7809,
+      "line": 2
+    },
+    {
+      "word": "You",
+      "start": 15.9309,
+      "end": 16.0059,
+      "line": 2
+    },
+    {
+      "word": "offer",
+      "start": 16.0559,
+      "end": 16.2309,
+      "line": 2
+    },
+    {
+      "word": "to",
+      "start": 16.2809,
+      "end": 16.3309,
+      "line": 2
+    },
+    {
+      "word": "fund",
+      "start": 16.3809,
+      "end": 16.5559,
+      "line": 2
+    },
+    {
+      "word": "new",
+      "start": 16.6059,
+      "end": 16.7559,
+      "line": 2
+    },
+    {
+      "word": "schools,",
+      "start": 16.8309,
+      "end": 17.4309,
+      "line": 2
+    },
+    {
+      "word": "hospitals,",
+      "start": 17.5309,
+      "end": 18.1059,
+      "line": 2
+    },
+    {
+      "word": "and",
+      "start": 18.1559,
+      "end": 18.2309,
+      "line": 2
+    },
+    {
+      "word": "power",
+      "start": 18.2809,
+      "end": 18.5809,
+      "line": 2
+    },
+    {
+      "word": "grids,",
+      "start": 18.6309,
+      "end": 19.2059,
+      "line": 2
+    },
+    {
+      "word": "in",
+      "start": 19.3309,
+      "end": 19.3809,
+      "line": 2
+    },
+    {
+      "word": "exchange",
+      "start": 19.4309,
+      "end": 19.9059,
+      "line": 2
+    },
+    {
+      "word": "for",
+      "start": 19.9559,
+      "end": 20.0809,
+      "line": 2
+    },
+    {
+      "word": "one",
+      "start": 20.1559,
+      "end": 20.3309,
+      "line": 2
+    },
+    {
+      "word": "leased",
+      "start": 20.3809,
+      "end": 20.6309,
+      "line": 2
+    },
+    {
+      "word": "coastal",
+      "start": 20.7059,
+      "end": 21.1059,
+      "line": 2
+    },
+    {
+      "word": "zone",
+      "start": 21.1809,
+      "end": 21.5559,
+      "line": 2
+    },
+    {
+      "word": "with",
+      "start": 21.6059,
+      "end": 21.7059,
+      "line": 2
+    },
+    {
+      "word": "your",
+      "start": 21.7309,
+      "end": 21.8309,
+      "line": 2
+    },
+    {
+      "word": "own",
+      "start": 21.8809,
+      "end": 22.0809,
+      "line": 2
+    },
+    {
+      "word": "courts",
+      "start": 22.1559,
+      "end": 22.5309,
+      "line": 2
+    },
+    {
+      "word": "and",
+      "start": 22.5809,
+      "end": 22.6559,
+      "line": 2
+    },
+    {
+      "word": "laws.",
+      "start": 22.7059,
+      "end": 23.156,
+      "line": 2
+    },
+    {
+      "word": "Then",
+      "start": 23.4589,
+      "end": 23.647,
+      "line": 3
+    },
+    {
+      "word": "comes",
+      "start": 23.697,
+      "end": 23.972,
+      "line": 3
+    },
+    {
+      "word": "the",
+      "start": 24.022,
+      "end": 24.072,
+      "line": 3
+    },
+    {
+      "word": "trap.",
+      "start": 24.147,
+      "end": 24.872,
+      "line": 3
+    },
+    {
+      "word": "You",
+      "start": 25.047,
+      "end": 25.122,
+      "line": 3
+    },
+    {
+      "word": "build",
+      "start": 25.172,
+      "end": 25.397,
+      "line": 3
+    },
+    {
+      "word": "massive",
+      "start": 25.472,
+      "end": 25.872,
+      "line": 3
+    },
+    {
+      "word": "factories",
+      "start": 25.947,
+      "end": 26.472,
+      "line": 3
+    },
+    {
+      "word": "outside",
+      "start": 26.547,
+      "end": 26.972,
+      "line": 3
+    },
+    {
+      "word": "your",
+      "start": 26.997,
+      "end": 27.097,
+      "line": 3
+    },
+    {
+      "word": "zone",
+      "start": 27.172,
+      "end": 27.497,
+      "line": 3
+    },
+    {
+      "word": "across",
+      "start": 27.547,
+      "end": 27.847,
+      "line": 3
+    },
+    {
+      "word": "their",
+      "start": 27.897,
+      "end": 28.022,
+      "line": 3
+    },
+    {
+      "word": "land,",
+      "start": 28.072,
+      "end": 28.647,
+      "line": 3
+    },
+    {
+      "word": "paying",
+      "start": 28.772,
+      "end": 29.122,
+      "line": 3
+    },
+    {
+      "word": "local",
+      "start": 29.172,
+      "end": 29.472,
+      "line": 3
+    },
+    {
+      "word": "workers",
+      "start": 29.522,
+      "end": 29.972,
+      "line": 3
+    },
+    {
+      "word": "near",
+      "start": 30.022,
+      "end": 30.197,
+      "line": 3
+    },
+    {
+      "word": "Western",
+      "start": 30.247,
+      "end": 30.597,
+      "line": 3
+    },
+    {
+      "word": "wages.",
+      "start": 30.647,
+      "end": 31.2093,
+      "line": 3
+    },
+    {
+      "word": "Wait,",
+      "start": 31.6475,
+      "end": 32.033,
+      "line": 4
+    },
+    {
+      "word": "why",
+      "start": 32.108,
+      "end": 32.258,
+      "line": 4
+    },
+    {
+      "word": "doesn't",
+      "start": 32.283,
+      "end": 32.508,
+      "line": 4
+    },
+    {
+      "word": "the",
+      "start": 32.533,
+      "end": 32.583,
+      "line": 4
+    },
+    {
+      "word": "president",
+      "start": 32.633,
+      "end": 33.033,
+      "line": 4
+    },
+    {
+      "word": "just",
+      "start": 33.058,
+      "end": 33.208,
+      "line": 4
+    },
+    {
+      "word": "send",
+      "start": 33.258,
+      "end": 33.433,
+      "line": 4
+    },
+    {
+      "word": "the",
+      "start": 33.458,
+      "end": 33.533,
+      "line": 4
+    },
+    {
+      "word": "army",
+      "start": 33.608,
+      "end": 33.958,
+      "line": 4
+    },
+    {
+      "word": "in",
+      "start": 34.033,
+      "end": 34.183,
+      "line": 4
+    },
+    {
+      "word": "and",
+      "start": 34.233,
+      "end": 34.308,
+      "line": 4
+    },
+    {
+      "word": "steal",
+      "start": 34.383,
+      "end": 34.708,
+      "line": 4
+    },
+    {
+      "word": "the",
+      "start": 34.733,
+      "end": 34.783,
+      "line": 4
+    },
+    {
+      "word": "factories?",
+      "start": 34.858,
+      "end": 35.4564,
+      "line": 4
+    },
+    {
+      "word": "Try",
+      "start": 35.8043,
+      "end": 36.1986,
+      "line": 5
+    },
+    {
+      "word": "it.",
+      "start": 36.2486,
+      "end": 36.6736,
+      "line": 5
+    },
+    {
+      "word": "Without",
+      "start": 36.7986,
+      "end": 37.0736,
+      "line": 5
+    },
+    {
+      "word": "your",
+      "start": 37.1236,
+      "end": 37.2486,
+      "line": 5
+    },
+    {
+      "word": "proprietary",
+      "start": 37.2986,
+      "end": 38.0236,
+      "line": 5
+    },
+    {
+      "word": "software",
+      "start": 38.0986,
+      "end": 38.5986,
+      "line": 5
+    },
+    {
+      "word": "and",
+      "start": 38.6236,
+      "end": 38.6986,
+      "line": 5
+    },
+    {
+      "word": "buyers,",
+      "start": 38.7736,
+      "end": 39.5486,
+      "line": 5
+    },
+    {
+      "word": "they",
+      "start": 39.6736,
+      "end": 39.7486,
+      "line": 5
+    },
+    {
+      "word": "just",
+      "start": 39.7986,
+      "end": 39.9986,
+      "line": 5
+    },
+    {
+      "word": "stole",
+      "start": 40.0736,
+      "end": 40.5236,
+      "line": 5
+    },
+    {
+      "word": "empty",
+      "start": 40.5986,
+      "end": 40.9236,
+      "line": 5
+    },
+    {
+      "word": "sheds...",
+      "start": 41.0236,
+      "end": 41.7986,
+      "line": 5
+    },
+    {
+      "word": "and",
+      "start": 41.9736,
+      "end": 42.0486,
+      "line": 5
+    },
+    {
+      "word": "wiped",
+      "start": 42.1236,
+      "end": 42.3986,
+      "line": 5
+    },
+    {
+      "word": "out",
+      "start": 42.4486,
+      "end": 42.6236,
+      "line": 5
+    },
+    {
+      "word": "hundreds",
+      "start": 42.6986,
+      "end": 43.0986,
+      "line": 5
+    },
+    {
+      "word": "of",
+      "start": 43.1236,
+      "end": 43.1986,
+      "line": 5
+    },
+    {
+      "word": "thousands",
+      "start": 43.2736,
+      "end": 43.7736,
+      "line": 5
+    },
+    {
+      "word": "of",
+      "start": 43.7986,
+      "end": 43.8486,
+      "line": 5
+    },
+    {
+      "word": "their",
+      "start": 43.8736,
+      "end": 43.9986,
+      "line": 5
+    },
+    {
+      "word": "own",
+      "start": 44.0736,
+      "end": 44.3236,
+      "line": 5
+    },
+    {
+      "word": "voters'",
+      "start": 44.3986,
+      "end": 44.7736,
+      "line": 5
+    },
+    {
+      "word": "paychecks",
+      "start": 44.8486,
+      "end": 45.3736,
+      "line": 5
+    },
+    {
+      "word": "overnight.",
+      "start": 45.4236,
+      "end": 45.9649,
+      "line": 5
+    },
+    {
+      "word": "Ten",
+      "start": 46.3022,
+      "end": 46.5403,
+      "line": 6
+    },
+    {
+      "word": "years",
+      "start": 46.5903,
+      "end": 46.8403,
+      "line": 6
+    },
+    {
+      "word": "later,",
+      "start": 46.8903,
+      "end": 47.3403,
+      "line": 6
+    },
+    {
+      "word": "you",
+      "start": 47.4403,
+      "end": 47.5153,
+      "line": 6
+    },
+    {
+      "word": "don't",
+      "start": 47.5403,
+      "end": 47.6903,
+      "line": 6
+    },
+    {
+      "word": "invade.",
+      "start": 47.7153,
+      "end": 48.6403,
+      "line": 6
+    },
+    {
+      "word": "You",
+      "start": 48.8153,
+      "end": 48.8903,
+      "line": 6
+    },
+    {
+      "word": "walk",
+      "start": 48.9403,
+      "end": 49.1653,
+      "line": 6
+    },
+    {
+      "word": "back",
+      "start": 49.2153,
+      "end": 49.4153,
+      "line": 6
+    },
+    {
+      "word": "into",
+      "start": 49.4403,
+      "end": 49.5903,
+      "line": 6
+    },
+    {
+      "word": "the",
+      "start": 49.6153,
+      "end": 49.6653,
+      "line": 6
+    },
+    {
+      "word": "palace",
+      "start": 49.7403,
+      "end": 50.1903,
+      "line": 6
+    },
+    {
+      "word": "and",
+      "start": 50.2403,
+      "end": 50.3403,
+      "line": 6
+    },
+    {
+      "word": "ask",
+      "start": 50.4403,
+      "end": 50.7153,
+      "line": 6
+    },
+    {
+      "word": "them",
+      "start": 50.7653,
+      "end": 50.9403,
+      "line": 6
+    },
+    {
+      "word": "to",
+      "start": 50.9903,
+      "end": 51.0653,
+      "line": 6
+    },
+    {
+      "word": "sign",
+      "start": 51.1403,
+      "end": 51.4403,
+      "line": 6
+    },
+    {
+      "word": "permanent",
+      "start": 51.5153,
+      "end": 51.9903,
+      "line": 6
+    },
+    {
+      "word": "independence...",
+      "start": 52.0403,
+      "end": 53.1653,
+      "line": 6
+    },
+    {
+      "word": "or",
+      "start": 53.3903,
+      "end": 53.6403,
+      "line": 6
+    },
+    {
+      "word": "watch",
+      "start": 53.7403,
+      "end": 54.0653,
+      "line": 6
+    },
+    {
+      "word": "their",
+      "start": 54.1153,
+      "end": 54.2653,
+      "line": 6
+    },
+    {
+      "word": "entire",
+      "start": 54.3153,
+      "end": 54.8653,
+      "line": 6
+    },
+    {
+      "word": "economy",
+      "start": 54.9153,
+      "end": 55.5153,
+      "line": 6
+    },
+    {
+      "word": "walk",
+      "start": 55.5903,
+      "end": 55.7903,
+      "line": 6
+    },
+    {
+      "word": "out",
+      "start": 55.8153,
+      "end": 55.9903,
+      "line": 6
+    },
+    {
+      "word": "the",
+      "start": 56.0403,
+      "end": 56.1153,
+      "line": 6
+    },
+    {
+      "word": "door.",
+      "start": 56.1903,
+      "end": 56.5309,
+      "line": 6
+    }
+  ]
+}

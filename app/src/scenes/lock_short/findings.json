@@ -1,0 +1,27 @@
+{
+  "project": "lock_short",
+  "audit_timestamp": "2026-12-20T00:13:40.493809+00:00",
+  "waivers": {
+    "F12-0-870-001": "0.000-8.700 / date: Textured surfaces and secondary light in council extend beyond six swatches.",
+    "F15-337-337-001": "3.367-3.367 / date: Optical handoff into latch; compare the fine strip.",
+    "F15-555-557-002": "5.550-5.567 / latch: Optical handoff into seal; compare the fine strip.",
+    "F12-942-5898-002": "9.417-58.983 / seal: Textured surfaces and secondary light in council extend beyond six swatches.",
+    "F15-942-943-003": "9.417-9.433 / seal: Optical handoff into valley; compare the fine strip.",
+    "F15-1280-1280-004": "12.800-12.800 / valley: Optical handoff into contest; compare the fine strip.",
+    "F15-1710-1710-005": "17.100-17.100 / contest: Optical handoff into rupture; compare the fine strip.",
+    "F15-1987-1987-006": "19.867-19.867 / table: Optical handoff into table; compare the fine strip.",
+    "F15-2120-2122-007": "21.200-21.217 / table: Optical handoff into club; compare the fine strip.",
+    "F15-2365-2367-008": "23.650-23.667 / club: Optical handoff into line; compare the fine strip.",
+    "F15-2495-2497-009": "24.950-24.967 / line: Optical handoff into signing; compare the fine strip.",
+    "F15-2653-2653-010": "26.533-26.533 / signing: Optical handoff into apply; compare the fine strip.",
+    "F15-3125-3125-011": "31.250-31.250 / spain: Optical handoff into spain; compare the fine strip.",
+    "F15-3520-3520-012": "35.200-35.200 / china: Optical handoff into uk; compare the fine strip.",
+    "F15-3700-3700-013": "37.000-37.000 / uk: Optical handoff into africa; compare the fine strip.",
+    "F15-3950-3950-014": "39.500-39.500 / recognise: Optical handoff into recognise; compare the fine strip.",
+    "F15-4230-4230-015": "42.300-42.300 / cracks: Optical handoff into cracks; compare the fine strip.",
+    "F15-4533-4540-016": "45.333-45.400 / cracks: Optical handoff into seats; compare the fine strip.",
+    "F15-4732-4733-018": "47.317-47.333 / seats: Optical handoff into refused; compare the fine strip.",
+    "F15-5280-5282-019": "52.800-52.817 / refused: Optical handoff into bind; compare the fine strip.",
+    "F15-5473-5475-020": "54.733-54.750 / bind: Optical handoff into final; compare the fine strip."
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/scenes/last_dumpling/**/*.ts", "src/**/*.d.ts"]
+}

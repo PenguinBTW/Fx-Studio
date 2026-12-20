@@ -1,0 +1,11 @@
+{
+ "project": "mcloser",
+ "title": "Loser — voxel music video (Tame Impala)",
+ "size": [1920, 1080],
+ "fps": 60,
+ "audio": "audio/song.mp3",
+ "audioOffset": 0,
+ "trimToTimeline": true,
+ "entries": [ { "scene": "mcloser/mv", "id": "mv", "start": 0, "end": 145.54 } ],
+ "transitions": []
+}

@@ -1,0 +1,44 @@
+{
+  "project": "child_lock_wild",
+  "title": "Your Body Has a Permanent Child Lock: Wild Styles (batch 2)",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_wild/w1_endoscope",
+      "id": "w1_endoscope",
+      "start": 0.0,
+      "end": 8.0
+    },
+    {
+      "scene": "child_lock_wild/w2_ink",
+      "id": "w2_ink",
+      "start": 8.0,
+      "end": 16.0
+    },
+    {
+      "scene": "child_lock_wild/w3_engraving",
+      "id": "w3_engraving",
+      "start": 16.0,
+      "end": 24.0
+    },
+    {
+      "scene": "child_lock_wild/w4_sem",
+      "id": "w4_sem",
+      "start": 24.0,
+      "end": 32.0
+    },
+    {
+      "scene": "child_lock_wild/w5_shadowplay",
+      "id": "w5_shadowplay",
+      "start": 32.0,
+      "end": 41.0
+    },
+    {
+      "scene": "child_lock_wild/w6_riso",
+      "id": "w6_riso",
+      "start": 41.0,
+      "end": 49.0
+    }
+  ],
+  "transitions": []
+}

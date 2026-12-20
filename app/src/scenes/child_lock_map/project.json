@@ -1,0 +1,273 @@
+{
+  "project": "child_lock_map",
+  "title": "Child Lock: mapped full-video animatic (see child_lock_parts/video_map.md)",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b00_shadow_parts_title",
+      "start": 0,
+      "end": 6.5,
+      "params": {
+        "label": "0.1 \u00b7 COLD OPEN / TITLE",
+        "style": "shadow play",
+        "part": "title"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w5_shadowplay",
+      "id": "b01_w5_shadowplay",
+      "start": 6.5,
+      "end": 15.5,
+      "params": {
+        "label": "0.2 \u00b7 THE HOOK: SOMETHING ISN'T RIGHT",
+        "style": "shadow play"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p3_blueprint",
+      "id": "b02_p3_blueprint",
+      "start": 15.5,
+      "end": 25.9,
+      "params": {
+        "label": "1.1 \u00b7 YOU KNOW INSTANTLY",
+        "style": "blueprint schematic"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b03_shadow_parts_words",
+      "start": 25.9,
+      "end": 33.4,
+      "params": {
+        "label": "1.2 \u00b7 YOU TRY TO TELL IT. IT CAN'T HEAR WORDS",
+        "style": "shadow play  [NEW]",
+        "part": "words"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w1_endoscope",
+      "id": "b04_w1_endoscope",
+      "start": 33.4,
+      "end": 41.4,
+      "params": {
+        "label": "1.3 \u00b7 IT WAITS FOR THE TOXIN TO ARRIVE",
+        "style": "medical endoscope"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w4_sem",
+      "id": "b05_w4_sem",
+      "start": 41.4,
+      "end": 49.4,
+      "params": {
+        "label": "1.3b \u00b7 ONLY CONTACT COUNTS",
+        "style": "electron microscope"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b06_shadow_parts_room",
+      "start": 49.4,
+      "end": 56.4,
+      "params": {
+        "label": "1.4 \u00b7 SCREAMING INTO AN EMPTY ROOM",
+        "style": "shadow play  [NEW]",
+        "part": "room"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p2_booth",
+      "id": "b07_p2_booth",
+      "start": 56.4,
+      "end": 67.4,
+      "params": {
+        "label": "1.4b \u00b7 LOCKED OUT ON PURPOSE",
+        "style": "miniature diorama"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w6_riso",
+      "id": "b08_w6_riso",
+      "start": 67.4,
+      "end": 75.4,
+      "params": {
+        "label": "ACT CARD \u00b7 YOU KNOW. IT WAITS.",
+        "style": "risograph print"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b09_shadow_parts_breath",
+      "start": 75.4,
+      "end": 82.9,
+      "params": {
+        "label": "2.1 \u00b7 BREATH: YOU CAN TAKE OVER...",
+        "style": "shadow play",
+        "part": "breath"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p4_override",
+      "id": "b10_p4_override",
+      "start": 82.9,
+      "end": 93.1,
+      "params": {
+        "label": "2.1b \u00b7 ...UNTIL IT TAKES IT BACK",
+        "style": "industrial product macro"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b11_shadow_parts_bladder",
+      "start": 93.1,
+      "end": 100.6,
+      "params": {
+        "label": "2.2 \u00b7 BLADDER: CONTROL, WITH AN OVERRIDE",
+        "style": "shadow play",
+        "part": "bladder"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b12_shadow_parts_cord",
+      "start": 100.6,
+      "end": 108.1,
+      "params": {
+        "label": "2.3 \u00b7 NON-VERBAL CONTROL CAN'T MISFIRE",
+        "style": "shadow play  [NEW]",
+        "part": "cord"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b13_shadow_parts_heart",
+      "start": 108.1,
+      "end": 116.6,
+      "params": {
+        "label": "3.1 \u00b7 A MANUAL HEARTBEAT WOULDN'T LAST",
+        "style": "shadow play  [NEW]",
+        "part": "heart"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b14_shadow_parts_scale",
+      "start": 116.6,
+      "end": 124.1,
+      "params": {
+        "label": "3.2 \u00b7 THE SCALE: YOU COULDN'T SUPERVISE IT",
+        "style": "shadow play  [NEW]",
+        "part": "scale"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p5_tasks",
+      "id": "b15_p5_tasks",
+      "start": 124.1,
+      "end": 134.7,
+      "params": {
+        "label": "3.3 \u00b7 DECISION FATIGUE",
+        "style": "tactile kinetic type"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b16_shadow_parts_sport",
+      "start": 134.7,
+      "end": 143.2,
+      "params": {
+        "label": "3.4 \u00b7 TRY PLAYING SPORT MANUALLY",
+        "style": "shadow play / marionette",
+        "part": "sport"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b17_shadow_parts_planner",
+      "start": 143.2,
+      "end": 150.7,
+      "params": {
+        "label": "3.5 \u00b7 YOU'RE THE PLANNER, NOT THE PROCESSOR",
+        "style": "shadow play  [NEW]",
+        "part": "planner"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p7_stairs",
+      "id": "b18_p7_stairs",
+      "start": 150.7,
+      "end": 161.5,
+      "params": {
+        "label": "4.1 \u00b7 TOO RESTRICTIVE? ONE STEP SHORT",
+        "style": "surreal monumental"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b19_shadow_parts_gateway",
+      "start": 161.5,
+      "end": 169.5,
+      "params": {
+        "label": "4.3 \u00b7 WHAT IF: A GATEWAY WITH ONE KEY",
+        "style": "shadow play",
+        "part": "gateway"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p6_keyway",
+      "id": "b20_p6_keyway",
+      "start": 169.5,
+      "end": 179.7,
+      "params": {
+        "label": "4.3b \u00b7 ONE INPUT, NO FALSE POSITIVES",
+        "style": "lightbox cutaway"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b21_shadow_parts_replay",
+      "start": 179.7,
+      "end": 187.7,
+      "params": {
+        "label": "4.4 \u00b7 THE HOOK, REPLAYED WITH THE GATEWAY",
+        "style": "shadow play  [NEW]",
+        "part": "replay"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b22_shadow_parts_generations",
+      "start": 187.7,
+      "end": 196.2,
+      "params": {
+        "label": "5.1 \u00b7 EVOLUTION REWARDS THE NEXT GENERATION",
+        "style": "shadow play  [NEW]",
+        "part": "generations"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b23_shadow_parts_fork",
+      "start": 196.2,
+      "end": 203.7,
+      "params": {
+        "label": "5.2 \u00b7 THE FORK",
+        "style": "shadow play  [NEW]",
+        "part": "fork"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "b24_shadow_parts_end",
+      "start": 203.7,
+      "end": 210.2,
+      "params": {
+        "label": "5.3 \u00b7 END CARD: WHAT IF?",
+        "style": "shadow play",
+        "part": "end"
+      }
+    }
+  ],
+  "transitions": []
+}

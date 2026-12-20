@@ -1,0 +1,22 @@
+{
+  "project": "footage_demo",
+  "title": "Footage compositing demo: f(x) graphics over an edited video plate",
+  "size": [1920, 1080],
+  "trimToTimeline": false,
+  "footage": {
+    "clips": [
+      { "src": "footage/museum.mp4", "in": 8.0, "out": 16.0 },
+      { "src": "footage/vertical_test.mp4", "in": 0, "out": 3.0, "fit": "contain" },
+      { "src": "footage/museum.mp4", "in": 35.0, "out": 41.0, "speed": 1.5, "volume": -3 }
+    ],
+    "fit": "cover",
+    "fps": 30,
+    "audio": "keep"
+  },
+  "entries": [
+    { "scene": "footage_demo/overlay", "id": "lower_third", "start": 0.5, "end": 5.5, "params": { "kind": "lowerThird", "kicker": "VIOPLS", "title": "The Museum of You", "sub": "graphics composited over existing footage" } },
+    { "scene": "footage_demo/overlay", "id": "callout", "start": 5.8, "end": 8.0, "params": { "kind": "callout", "x": 1180, "y": 560, "label": "staff only, forever" } },
+    { "scene": "footage_demo/overlay", "id": "title3d", "start": 11.2, "end": 15.0, "params": { "kind": "title3d", "text": "PERMANENT CHILD LOCK" } }
+  ],
+  "transitions": []
+}

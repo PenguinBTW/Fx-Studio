@@ -1,0 +1,1 @@
+{"project": "lfshort", "title": "Short trailer for the long-form (9:16)", "size": [1080, 1920], "fps": 60, "audio": "audio/short_mix.wav", "audioOffset": 0, "trimToTimeline": true, "entries": [{"scene": "lfshort/lfs", "id": "lfs", "start": 0, "end": 40.2}], "transitions": []}

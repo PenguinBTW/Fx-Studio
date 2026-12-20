@@ -1,0 +1,316 @@
+{
+  "project": "morning_after",
+  "audit_timestamp": "2026-12-12T21:57:51.144527+00:00",
+  "checked_frames": 8800,
+  "blocking": 0,
+  "lyric_onset_misses": 0,
+  "margin_exceptions": 0,
+  "preview_overruns": [
+    {
+      "id": "F13-0-0-001",
+      "t0": 0,
+      "t1": 0,
+      "evidence": "frame time 171.1ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-28-28-002",
+      "t0": 0.2833333333333333,
+      "t1": 0.2833333333333333,
+      "evidence": "frame time 27.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-485-485-003",
+      "t0": 4.85,
+      "t1": 4.85,
+      "evidence": "frame time 113.9ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-493-493-004",
+      "t0": 4.933333333333334,
+      "t1": 4.933333333333334,
+      "evidence": "frame time 28.0ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-532-532-005",
+      "t0": 5.316666666666666,
+      "t1": 5.316666666666666,
+      "evidence": "frame time 26.1ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1500-1500-001",
+      "t0": 15,
+      "t1": 15,
+      "evidence": "frame time 34.1ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-1747-1747-002",
+      "t0": 17.46666666666667,
+      "t1": 17.46666666666667,
+      "evidence": "frame time 26.7ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-2592-2592-003",
+      "t0": 25.916666666666664,
+      "t1": 25.916666666666664,
+      "evidence": "frame time 108.4ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3000-3000-001",
+      "t0": 30,
+      "t1": 30,
+      "evidence": "frame time 25.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3258-3258-002",
+      "t0": 32.583333333333336,
+      "t1": 32.583333333333336,
+      "evidence": "frame time 84.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3265-3265-003",
+      "t0": 32.65,
+      "t1": 32.65,
+      "evidence": "frame time 31.7ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-3943-3943-004",
+      "t0": 39.43333333333334,
+      "t1": 39.43333333333334,
+      "evidence": "frame time 29.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-4588-4588-001",
+      "t0": 45.88333333333333,
+      "t1": 45.88333333333333,
+      "evidence": "frame time 78.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5288-5288-002",
+      "t0": 52.88333333333333,
+      "t1": 52.88333333333333,
+      "evidence": "frame time 31.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-5987-5987-003",
+      "t0": 59.86666666666667,
+      "t1": 59.86666666666667,
+      "evidence": "frame time 53.9ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-6000-6000-001",
+      "t0": 60,
+      "t1": 60,
+      "evidence": "frame time 37.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-6152-6152-002",
+      "t0": 61.516666666666666,
+      "t1": 61.516666666666666,
+      "evidence": "frame time 30.8ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-6273-6273-003",
+      "t0": 62.733333333333334,
+      "t1": 62.733333333333334,
+      "evidence": "frame time 26.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-7000-7000-004",
+      "t0": 70,
+      "t1": 70,
+      "evidence": "frame time 48.0ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-7500-7500-001",
+      "t0": 75,
+      "t1": 75,
+      "evidence": "frame time 30.1ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-7957-7957-002",
+      "t0": 79.56666666666666,
+      "t1": 79.56666666666666,
+      "evidence": "frame time 57.3ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-9000-9000-001",
+      "t0": 90,
+      "t1": 90,
+      "evidence": "frame time 30.9ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-9282-9282-002",
+      "t0": 92.81666666666666,
+      "t1": 92.81666666666666,
+      "evidence": "frame time 49.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-9980-9980-003",
+      "t0": 99.8,
+      "t1": 99.8,
+      "evidence": "frame time 26.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-10115-10115-004",
+      "t0": 101.15,
+      "t1": 101.15,
+      "evidence": "frame time 25.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-10627-10627-001",
+      "t0": 106.26666666666667,
+      "t1": 106.26666666666667,
+      "evidence": "frame time 107.9ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-11957-11957-002",
+      "t0": 119.56666666666666,
+      "t1": 119.56666666666666,
+      "evidence": "frame time 42.2ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-12005-12005-001",
+      "t0": 120.05,
+      "t1": 120.05,
+      "evidence": "frame time 35.6ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-12130-12130-002",
+      "t0": 121.3,
+      "t1": 121.3,
+      "evidence": "frame time 83.5ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-12208-12208-003",
+      "t0": 122.08333333333333,
+      "t1": 122.08333333333333,
+      "evidence": "frame time 25.1ms exceeded 25.0ms budget"
+    },
+    {
+      "id": "F13-13938-13938-001",
+      "t0": 139.38333333333333,
+      "t1": 139.38333333333333,
+      "evidence": "frame time 58.6ms exceeded 25.0ms budget"
+    }
+  ],
+  "waivers": {
+    "F12-0-1498-001": "0.000-14.983s: The limited flat swatches omit skin, dappled foliage and warm window light; preserve the graded textures.",
+    "F01-963-987-001": "9.630-9.870s: word \"up\" (9.63\u20139.87s) visible for 86.7% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F12-1500-2998-001": "15.000-29.983s: The limited flat swatches omit skin, dappled foliage and warm window light; preserve the graded textures.",
+    "F01-1749-1787-001": "17.490-17.870s: word \"future\" (17.49\u201317.87s) visible for 87.0% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F12-3000-4498-001": "30.000-44.983s: Keep paper grain and the graphite colours distinct from the textured blocks.",
+    "F09-3734-3749-001": "37.340-37.490s: Settle the crane as the last blocks make the family sign. The sign carries the accent.",
+    "F02-3483-3497-001": "34.830-34.970s: word \"so\" peaked at 4.2% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F02-3519-3545-002": "35.190-35.450s: word \"we\" peaked at 4.2% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F12-4500-5998-001": "45.000-59.983s: Keep paper grain and the graphite colours distinct from the textured blocks.",
+    "F09-5362-5377-001": "53.620-53.770s: Hold the waterline for his reflected gesture and for the line visible only below the surface.",
+    "F09-5571-5586-002": "55.710-55.860s: Hold the waterline for his reflected gesture and for the line visible only below the surface.",
+    "F01-4733-4780-001": "47.330-47.800s: word \"short\" (47.33\u201347.80s) visible for 89.3% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F12-6000-7498-001": "60.000-74.983s: The limited flat swatches omit skin, dappled foliage and warm window light; preserve the graded textures.",
+    "F01-6296-6320-001": "62.963-63.203s: word \"up\" (62.96\u201363.20s) visible for 86.7% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-7273-7290-001": "72.727-72.897s: word \"a\" peaked at 3.7% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F12-7500-8998-001": "75.000-89.983s: The limited flat swatches omit skin, dappled foliage and warm window light; preserve the graded textures.",
+    "F15-7913-7915-001": "79.133-79.150s: The two print borders slide past each other into the photograph. Preserve that motion in the four-sample export.",
+    "F15-7947-7947-002": "79.467-79.467s: The two print borders slide past each other into the photograph. Preserve that motion in the four-sample export.",
+    "F15-7955-7955-003": "79.550-79.550s: The two print borders slide past each other into the photograph. Preserve that motion in the four-sample export.",
+    "F15-7977-7992-004": "79.767-79.917s: The two print borders slide past each other into the photograph. Preserve that motion in the four-sample export.",
+    "F01-7630-7654-001": "76.297-76.537s: word \"up\" (76.30\u201376.54s) visible for 86.7% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F02-8332-8354-001": "83.320-83.540s: word \"me\" peaked at 4.6% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F12-9000-10498-001": "90.000-104.983s: The limited flat swatches omit skin, dappled foliage and warm window light; preserve the graded textures.",
+    "F15-10310-10310-001": "103.100-103.100s: The moving edge of the bright film frame crosses the vacant pillow.",
+    "F12-10500-11998-001": "105.000-119.983s: The limited flat swatches omit skin, dappled foliage and warm window light; preserve the graded textures.",
+    "F09-11586-11601-001": "115.860-116.010s: Stay on the pressure plate while the plank rises rather than jolting the camera on the kick.",
+    "F09-11920-11935-002": "119.200-119.350s: The last steps settle before the time-lapse begins. Keep this landing quiet.",
+    "F02-11213-11253-001": "112.127-112.527s: word \"I'll\" peaked at 4.1% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F02-11253-11273-002": "112.527-112.727s: word \"make\" peaked at 4.0% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F02-11273-11290-003": "112.727-112.897s: word \"a\" peaked at 3.0% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F02-11290-11310-004": "112.897-113.097s: word \"cup\" peaked at 4.0% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F02-11310-11331-005": "113.097-113.307s: word \"of\" peaked at 4.1% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F02-11331-11389-006": "113.307-113.887s: word \"coffee\" peaked at 4.2% of frame height. Keep the phrase inside the shot rather than rescaling its shortest word.",
+    "F01-11630-11654-001": "116.297-116.537s: word \"up\" (116.30\u2013116.54s) visible for 86.7% of sung window. The last letters contract ahead of the next onset to avoid colliding with the next word group.",
+    "F12-12000-13498-001": "120.000-134.983s: Allow both the cold moonlit shore and its amber counterpart in the water.",
+    "F12-13500-14665-001": "135.000-146.650s: Allow both the cold moonlit shore and its amber counterpart in the water.",
+    "F15-14297-14342-001": "142.967-143.417s: The pencil lifts, leaving fine ink and parallel page ruling under the camera.",
+    "F15-14345-14345-002": "143.450-143.450s: The pencil lifts, leaving fine ink and parallel page ruling under the camera."
+  },
+  "master": {
+    "master": "One_More_Morning_Directors_Cut_1080p60.mp4",
+    "bytes": 1526828999,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "frames": 8800,
+    "distinct": 8800,
+    "cfr": true,
+    "sync_windows": 95,
+    "max_lag_samples": 0,
+    "min_similarity": 0.999132,
+    "lufs": -14.1,
+    "dBTP": -1.9,
+    "sha256": "069c3cdf945ec9bbde61f5e2404255ddde96f7c69c0a5beb3e89e937ce187cab",
+    "min_luma": 48.4,
+    "max_luma": 186.6,
+    "max_step": 22.79,
+    "min_step": 0.154,
+    "chunk_steps": [
+      [
+        10.0,
+        13.57
+      ],
+      [
+        20.0,
+        3.92
+      ],
+      [
+        30.0,
+        2.27
+      ],
+      [
+        40.0,
+        5.92
+      ],
+      [
+        50.0,
+        2.65
+      ],
+      [
+        60.0,
+        8.82
+      ],
+      [
+        70.0,
+        4.53
+      ],
+      [
+        80.0,
+        9.75
+      ],
+      [
+        90.0,
+        4.75
+      ],
+      [
+        100.0,
+        9.37
+      ],
+      [
+        110.0,
+        1.83
+      ],
+      [
+        120.0,
+        1.92
+      ],
+      [
+        130.0,
+        10.21
+      ],
+      [
+        140.0,
+        2.94
+      ]
+    ]
+  }
+}

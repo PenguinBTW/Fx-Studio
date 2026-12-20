@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viopls / Six Shorts</title>
+<style>
+:root{color-scheme:dark;--paper:#f6f0df;--quiet:#b6bcb4;--rule:#ffffff23;--accent:#ffc16f;--rail:clamp(300px,42.3vh,520px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 25% 15%,#32413b88,transparent 65%),#101413;color:var(--paper);min-height:100vh;font:16px/1.4 "Trebuchet MS",sans-serif}
+main{width:min(94vw,1500px);margin:auto}
+header,footer,.row,.modes,.assets{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header{height:70px;border-bottom:1px solid var(--rule);margin-bottom:24px}
+header b{font:italic bold 34px Georgia,serif;letter-spacing:-.06em}
+a,button{color:inherit;cursor:pointer;font:inherit;text-decoration:none}
+button{background:none;border:0;text-align:left;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:hover,a:hover,[aria-current=true] strong,[aria-current=true] small{color:var(--accent)}
+header a,.row>:last-child{margin-left:auto}
+small,time,.meta,.modes{font:600 12px/1.35 Consolas,monospace;text-transform:uppercase;letter-spacing:.095em;color:var(--quiet)}
+.meta,time{color:var(--accent)}
+.programme{display:grid;grid-template-columns:var(--rail) minmax(260px,1fr) minmax(310px,1.26fr);gap:clamp(24px,3.1vw,72px)}
+.screen{align-self:start}
+video{background:#0c100e;display:block;width:100%;aspect-ratio:9/16;object-fit:contain;box-shadow:0 12px 39px #0005}
+.modes{margin:14px 0 0;gap:16px;justify-content:center}
+.modes button{font:inherit;text-transform:uppercase;letter-spacing:inherit}
+.modes button[aria-pressed=true]{color:var(--accent)}
+nav button{display:grid;grid-template-columns:clamp(45px,6vh,78px) 1fr;width:100%;align-items:center;gap:16px;border-bottom:1px solid var(--rule);padding:clamp(8px,1.12vh,16px) 0}
+nav img{width:100%;display:block;aspect-ratio:9/13;object-fit:cover;object-position:center 34%;opacity:.7}
+nav button:hover img,nav [aria-current=true] img{opacity:1}
+nav [aria-current=true] img{outline:2px solid var(--accent);outline-offset:-2px}
+nav strong{display:block;font-size:clamp(16px,1.4vw,21px);line-height:1.13;margin-top:3px}
+.row{min-height:19px}
+h1{font:normal clamp(32px,3.3vw,54px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:10px 0 16px}
+p{margin:12px 0 16px;color:var(--quiet);font-size:15px}
+.tabs{border-block:1px solid var(--rule);display:flex;gap:22px}
+.tabs button{padding:12px 0;color:var(--quiet);font-weight:700}
+.tabs button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#script{height:clamp(242px,41vh,620px);overflow:auto;scrollbar-color:#ffffff30 transparent;margin-bottom:15px}
+#script button{display:grid;grid-template-columns:54px 1fr;align-items:start;gap:10px;width:100%;border-bottom:1px solid var(--rule);padding:14px 14px 14px 0;font:17px/1.38 Georgia,serif}
+#script button:focus-visible{outline-offset:-2px}
+#script button[aria-current=true]{background:linear-gradient(90deg,transparent,#ffc16f12);color:var(--accent)}
+#script time{padding-top:4px;letter-spacing:0}
+#script strong{display:block;text-transform:uppercase;font:700 12px Consolas,monospace;color:var(--quiet);letter-spacing:.05em;margin-bottom:5px}
+.assets,footer{font-size:14px;gap:10px 18px}
+.assets a,footer a{border-bottom:1px solid #ffffff55}
+footer{margin-top:24px;padding:18px 0 32px;border-top:1px solid var(--rule);color:var(--quiet)}
+footer span{margin-right:auto}
+@media(max-width:1090px){
+ .programme{grid-template-columns:min(44vw,43vh) 1fr}
+ aside{grid-column:1/-1;grid-row:2}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+ #script{height:36vh}
+}
+@media(max-width:760px){
+ main{width:92vw}header{height:57px;margin-bottom:12px;gap:10px}header b{font-size:28px}header a{font-size:14px}
+ .programme{display:block}video{width:min(100%,39svh);margin:auto}.screen{margin-bottom:26px}
+ nav{grid-template-columns:1fr 1fr;gap:0 14px}nav button{grid-template-columns:38px 1fr;gap:8px}
+ nav strong{font-size:14px}small,.meta{font-size:10px}
+ article{margin-top:30px}h1{font-size:33px}#script{height:47svh}#script button{font-size:16px}
+}
+@media(max-width:380px){header .meta{display:none}nav button{grid-template-columns:1fr}nav img{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Viopls</b><span class="meta">/ Shorts</span><a href="index.html">Four opening minutes &#8599;</a></header>
+<div class="programme">
+  <div class="screen">
+    <video controls playsinline preload="metadata"></video>
+    <div class="modes" aria-label="After playback">
+      <button aria-pressed="true" data-mode="next">Play next</button>
+      <button aria-pressed="false" data-mode="loop">Repeat</button>
+      <button aria-pressed="false" data-mode="stop">Stop</button>
+    </div>
+  </div>
+  <aside><div class="row"><small>Screening order</small><small>06 films / 05:49</small></div><nav aria-label="Choose a Short"></nav></aside>
+  <article>
+    <div class="meta" id="score"></div>
+    <h1></h1>
+    <p id="direction"></p>
+    <div class="tabs"><button aria-pressed="true" data-view="lines">Reading copy</button><button aria-pressed="false" data-view="shots">Shot plan</button></div>
+    <div id="script" aria-label="Select a cue to play from it"></div>
+    <div class="assets">
+      <a id="source">Open MP4 &#8599;</a>
+      <a id="read" download>Read</a><a id="voice" download>Voice</a><a id="piano" download>Piano</a><a id="music" download>Score</a>
+    </div>
+    <p id="caution"></p>
+  </article>
+</div>
+<footer><span>1080 &times; 1920 &nbsp; / &nbsp; 60 fps &nbsp; / &nbsp; Kokoro scratch VO + upright piano</span>
+<a href="Piano_credit.txt">Piano credits</a><a href="Viopls_Opening_Minutes_1080p60.mp4">Opening reel &#8599;</a></footer>
+</main>
+<script>
+const films=/*FILMS*/;
+const $=s=>document.querySelector(s),video=$('video'),list=$('#script'),nav=$('nav');
+const seconds=t=>'00:'+Math.floor(t).toString().padStart(2,'0');
+let active=0,view='lines',mode='next',current=-1;
+function play(){
+  video.play().catch(()=>{});
+  if(matchMedia('(max-width:760px)').matches)video.scrollIntoView({block:'center'});
+}
+function mark(){
+  const i=films[active][view].findLastIndex(q=>(q.at??q.start)<=video.currentTime);
+  if(i===current)return;
+  list.children[current]?.removeAttribute('aria-current');
+  list.children[i]?.setAttribute('aria-current','true');
+  current=i;
+}
+function cues(){
+  const film=films[active];
+  list.replaceChildren();current=-1;
+  $('#direction').textContent=view==='lines'?film.guide:film.idea;
+  for(const q of film[view]){
+    const t=q.at??q.start,b=document.createElement('button'),stamp=document.createElement('time'),words=document.createElement('span');
+    stamp.textContent=seconds(t);
+    if(view==='shots'){
+      const lens=document.createElement('strong');
+      lens.textContent=q.set+' / '+q.mm+' mm';words.append(lens);
+    }
+    words.append(q.text??q.action);b.append(stamp,words);
+    b.onclick=()=>{video.currentTime=t;play()};
+    list.append(b);
+  }
+  list.scrollTop=0;mark();
+}
+function load(i,autoplay=false){
+  const f=films[i];active=i;
+  video.pause();video.poster=f.id+'.jpg';video.src=f.file;
+  video.setAttribute('aria-label',f.title);document.title=f.title+' / Viopls';
+  $('#score').textContent=f.number+'   /   Piano: '+f.score;
+  $('h1').textContent=f.title;$('#caution').textContent=f.caution;$('#source').href=f.file;
+  for(const [id,file] of Object.entries({music:'Score.pdf',read:'Read.md',voice:'Voice.wav',piano:'Piano.wav'})){
+    const link=$('#'+id);link.href='Audio/'+f.id+'/'+file;link.download=f.id+'_'+file;
+  }
+  Array.from(nav.children).forEach((button,j)=>button.setAttribute('aria-current',i===j));
+  cues();
+  if(autoplay){history.replaceState(null,'','#'+f.id);play()}
+}
+for(const [i,f] of films.entries()){
+  const b=document.createElement('button');
+  b.innerHTML=`<img src="${f.id}.jpg" alt=""><span><small>${f.number} / ${seconds(f.duration)}</small><strong></strong></span>`;
+  b.querySelector('strong').textContent=f.title;b.onclick=()=>load(i,true);nav.append(b);
+}
+for(const b of document.querySelectorAll('[data-mode],[data-view]')){
+  b.onclick=()=>{
+    for(const other of b.parentElement.children)other.setAttribute('aria-pressed',other===b);
+    if(b.dataset.mode){mode=b.dataset.mode;video.loop=mode==='loop'}
+    else{view=b.dataset.view;cues()}
+  };
+}
+video.ontimeupdate=mark;
+video.onended=()=>{if(mode==='next'&&active+1<films.length)load(active+1,true)};
+function fromHash(){load(Math.max(0,films.findIndex(f=>location.hash==='#'+f.id)))}
+window.onhashchange=fromHash;fromHash();
+</script>
+</body>
+</html>

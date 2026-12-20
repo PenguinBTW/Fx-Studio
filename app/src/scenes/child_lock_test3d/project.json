@@ -1,0 +1,15 @@
+{
+ "project": "child_lock_test3d",
+ "title": "Child Lock presentation test T1: full 3D",
+ "trimToTimeline": false,
+ "entries": [
+  {
+   "scene": "child_lock_draft/mini3d_poison",
+   "id": "t1_mini3d",
+   "start": 42.52,
+   "end": 106.0,
+   "params": {}
+  }
+ ],
+ "transitions": []
+}

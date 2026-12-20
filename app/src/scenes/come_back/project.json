@@ -1,0 +1,7 @@
+{
+  "project":"come_back", "title":"Don't Let Go | One More Morning",
+  "size":[1080,1920], "fps":60, "audio":"audio/film.wav", "audioOffset":0,
+  "trimToTimeline":true,
+  "entries":[{"scene":"come_back/film","id":"paper_garden","start":0,"end":20}],
+  "transitions":[]
+}

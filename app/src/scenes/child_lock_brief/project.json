@@ -1,0 +1,247 @@
+{
+  "project": "child_lock_brief",
+  "title": "Child Lock: animatic v2 from the full brief (see child_lock_parts/video_map_v2.md)",
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v00_shadow_parts_blink",
+      "start": 0,
+      "end": 6.5,
+      "params": {
+        "label": "B1 \u00b7 HOOK: 'I CONTROL MY BODY'. TRY NOT TO BLINK",
+        "style": "shadow play  [NEW]",
+        "part": "blink"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v01_shadow_parts_breath",
+      "start": 6.5,
+      "end": 14.0,
+      "params": {
+        "label": "B1 \u00b7 WHO DECIDES WHEN YOU BREATHE?",
+        "style": "shadow play",
+        "part": "breath"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v02_shadow_parts_pills",
+      "start": 14.0,
+      "end": 21.0,
+      "params": {
+        "label": "B2 \u00b7 THE SCENE: YOU KNOW EXACTLY WHAT YOU TOOK",
+        "style": "shadow play  [NEW]",
+        "part": "pills"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v03_shadow_parts_words",
+      "start": 21.0,
+      "end": 28.5,
+      "params": {
+        "label": "B2 \u00b7 AND YOU CAN'T TELL YOUR BODY",
+        "style": "shadow play",
+        "part": "words"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v04_shadow_parts_room",
+      "start": 28.5,
+      "end": 35.5,
+      "params": {
+        "label": "B2 \u00b7 SCREAMING IN AN EMPTY ROOM",
+        "style": "shadow play",
+        "part": "room"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v05_shadow_parts_passenger",
+      "start": 35.5,
+      "end": 42.5,
+      "params": {
+        "label": "B3 \u00b7 A PASSENGER WITH A WINDOW, NOT A DRIVER",
+        "style": "shadow play  [NEW]",
+        "part": "passenger"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v06_shadow_parts_readonly",
+      "start": 42.5,
+      "end": 49.0,
+      "params": {
+        "label": "B3 \u00b7 YOU CAN READ IT, NOT WRITE IT",
+        "style": "shadow play  [NEW]",
+        "part": "readonly"
+      }
+    },
+    {
+      "scene": "child_lock_wild/w1_endoscope",
+      "id": "v07_w1_endoscope",
+      "start": 49.0,
+      "end": 57.0,
+      "params": {
+        "label": "B3 \u00b7 BASELINE ACTS NOW; THE RAMP-UP TAKES TIME",
+        "style": "medical endoscope"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v08_shadow_parts_checklist",
+      "start": 57.0,
+      "end": 64.5,
+      "params": {
+        "label": "B4 \u00b7 FULL MANUAL CONTROL = A CHECKLIST YOU'D FORGET",
+        "style": "shadow play  [NEW]",
+        "part": "checklist"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v09_shadow_parts_heart",
+      "start": 64.5,
+      "end": 73.0,
+      "params": {
+        "label": "B4 \u00b7 FALL ASLEEP AND IT STOPS",
+        "style": "shadow play",
+        "part": "heart"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v10_shadow_parts_scale",
+      "start": 73.0,
+      "end": 80.5,
+      "params": {
+        "label": "B4 \u00b7 AND THE SHEER SCALE OF IT",
+        "style": "shadow play",
+        "part": "scale"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p4_override",
+      "id": "v11_p4_override",
+      "start": 80.5,
+      "end": 90.7,
+      "params": {
+        "label": "B5 \u00b7 BREATH: A DOOR WITH A SAFETY CATCH",
+        "style": "industrial product macro"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v12_shadow_parts_bladder",
+      "start": 90.7,
+      "end": 98.2,
+      "params": {
+        "label": "B5 \u00b7 BLADDER: THE LOCK AND KEY IN ONE ORGAN",
+        "style": "shadow play",
+        "part": "bladder"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v13_shadow_parts_diaphragm",
+      "start": 98.2,
+      "end": 105.2,
+      "params": {
+        "label": "B5 \u00b7 DIAPHRAGM: WHERE BOTH LAYERS MEET",
+        "style": "shadow play  [NEW]",
+        "part": "diaphragm"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v14_shadow_parts_cephalic",
+      "start": 105.2,
+      "end": 112.2,
+      "params": {
+        "label": "B5+ \u00b7 SOMETIMES THE BODY DOES PREPARE",
+        "style": "shadow play  [NEW]",
+        "part": "cephalic"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v15_shadow_parts_letterbox",
+      "start": 112.2,
+      "end": 119.2,
+      "params": {
+        "label": "OBJECTION \u00b7 'JUST TAKE THE ANTIDOTE': ONLY FROM OUTSIDE",
+        "style": "shadow play  [NEW]",
+        "part": "letterbox"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v16_shadow_parts_lever",
+      "start": 119.2,
+      "end": 126.2,
+      "params": {
+        "label": "B6 \u00b7 WHAT WOULD A SAFE LEVER LOOK LIKE?",
+        "style": "shadow play  [NEW]",
+        "part": "lever"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v17_shadow_parts_misfire",
+      "start": 126.2,
+      "end": 133.2,
+      "params": {
+        "label": "B6 \u00b7 THE COST: PANIC ALREADY LEAKS IN",
+        "style": "shadow play  [NEW]",
+        "part": "misfire"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v18_shadow_parts_fork",
+      "start": 133.2,
+      "end": 140.7,
+      "params": {
+        "label": "B7 \u00b7 THE FORK",
+        "style": "shadow play",
+        "part": "fork"
+      }
+    },
+    {
+      "scene": "child_lock_lab/p7_stairs",
+      "id": "v19_p7_stairs",
+      "start": 140.7,
+      "end": 151.5,
+      "params": {
+        "label": "B7 \u00b7 ...OR DID EVOLUTION STOP ONE STEP SHORT?",
+        "style": "surreal monumental"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v20_shadow_parts_end",
+      "start": 151.5,
+      "end": 158.0,
+      "params": {
+        "label": "END CARD \u00b7 WHAT IF?",
+        "style": "shadow play",
+        "part": "end"
+      }
+    },
+    {
+      "scene": "child_lock_parts/shadow_parts",
+      "id": "v21_shadow_parts_thumb",
+      "start": 158.0,
+      "end": 161.0,
+      "params": {
+        "label": "THUMBNAIL PLATE \u00b7 SCREAMING IN AN EMPTY ROOM",
+        "style": "shadow play  [NEW]",
+        "part": "thumb"
+      }
+    }
+  ],
+  "transitions": []
+}
