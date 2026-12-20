@@ -47,13 +47,13 @@ export function fall(k:Kit):Take{
       k.hasCrown(t<161.2);k.hasBroom(false);
       const hero=k.hero('king',t,[.3*sin(t*1.3),.4*sin(t*2.1),0],p,PI+.5*sin(t*.8),1.1,'surprise',false,1);
       const lost=max(0,t-161.2),cp=view(t).p;
-      bits.forEach(b=>{const y=((b.y0+u*b.v)%150+150)%150-75;b.n.position.set(b.x,y,b.z);b.n.visible=Math.hypot(b.x-cp[0],y-cp[1],b.z-cp[2])>13;b.n.rotation.set(b.r[0]*t,b.r[1]*t,b.r[2]*t);});
+      bits.forEach(b=>{const y=((b.y0+u*b.v)%150+150)%150-75;b.n.position.set(b.x,y,b.z);b.n.visible=Math.hypot(b.x-cp[0],y-cp[1],b.z-cp[2])>(t>165.5?20:13);b.n.rotation.set(b.r[0]*t,b.r[1]*t,b.r[2]*t);});
       junk.forEach((j,i)=>{const y=((j.y0+u*j.v)%60+60)%60-30;j.m.position.set(j.x,y,j.z);j.m.rotation.set(t*(1+i%3),t*(.7+i%4*.3),i);j.m.visible=(i>0||t>161.2)&&Math.hypot(j.x-cp[0],y-cp[1],j.z-cp[2])>3;});
       if(t>161.2){junk[0].m.position.set(.6+lost*1.6,1.6+lost*3.2,lost*.4);} // his crown leaves him upward
       sea.position.y=mix(-420,-9,s(160.2,168.2,t)**1.6);isle.rotation.y=t*.1;
-      l1.node.position.set(-1.4,6.6+.3*sin(t*1.7),-4.5);l1.node.rotation.set(.1,.15,.06*sin(t*2));
+      l1.node.position.set(-2.2,4.5+.3*sin(t*1.7),-4.5);l1.node.rotation.set(.1,.15,.06*sin(t*2));
       const hw=l1.words?.[2];if(hw){const f=max(0,t-HON-.5);hw.h.rotation.z=-min(1.2,f*f*5);}
-      l2.node.position.set(0,-7.5+1.2*s(163.4,166.5,t),4.4);l2.node.rotation.set(-1.0,0,0);
+      l2.node.position.set(0,-7.5+1.2*s(163.4,166.5,t),3.5);l2.node.rotation.set(-1.0,0,0);
       l1.play(t,164);l2.play(t,168.5);
     }};
 }
