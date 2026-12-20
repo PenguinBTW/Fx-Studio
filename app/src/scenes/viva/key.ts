@@ -48,10 +48,10 @@ export function key(k:Kit):Take{
     [61.3, 0,1.9,4.0,      0,4.0,-3,    42,0],
     [61.9, 0,1.75,2.4,     0,1.75,0,    34,0]],.6);
   const Z=-600,outside=track([
-    [61.8, 0,10,Z+1,       0,30,Z-.5,     50,0],
+    [61.8, 0,10,Z+16,      0,30,Z-.5,     50,0],
     [62.6, 0,24,Z+30,      0,60,Z,        58,0],
     [64.2, 6,76,Z+125,     0,100,Z,       48,.01],
-    [65.6, 0,66,Z+100,     0,84,Z,        46,0],
+    [65.6, 0,66,Z+104,     0,92,Z,        46,0],
     [66.6, 0,38,Z+46,      0,30,Z,        46,0],
     [68.4, 0,24,Z+40,      0,22,Z,        44,0],
     [69.8, 0,19,Z+36,      0,19,Z,        46,0]],.5);
@@ -68,7 +68,7 @@ export function key(k:Kit):Take{
         k.hero('king',t,[0,0,0],p,0,1,c>.2?'surprise':'smile',true,.2);
       }
       kg.visible=t<59.9;
-      l1.play(t,58.9);l2.play(t,62.2);l2.node.scale.x=l2k*min(1,(2*x-.5)/6.4);l3.play(t,66.3);l4.play(t,70.5);l5.play(t,70.5);
+      l1.play(t,58.9);l2.play(t,62.2);l2.node.scale.setScalar(l2k*min(1,(2*x-.3)/6.4));l3.play(t,66.3);l4.play(t,70.5);l5.play(t,70.5);
       for(const b of bits){const u=t-b.at;b.m.visible=u>0;if(u>0){b.m.position.set(b.x,b.y-7*u*u,b.z);b.m.rotation.set(u*3*b.sp,u*2,0);}}
       if(t>65&&(t*60|0)%2===0)for(const sx of [-1,1])k.stage?.fx.burst([sx*8+(ran(t*7)-.5)*13,ran(t*3+sx)*50-10,Z+7],t,14,PK.DUST,{speed:1,dir:[0,-1,.3],spread:.5,life:2.2,size:.5,col:sx<0?[1,1,1]:[1,.85,.55],gain:.9});
     }};

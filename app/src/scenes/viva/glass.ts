@@ -43,7 +43,7 @@ export function glass(k:Kit):Take{
       const f=t-SH;
       day.visible=f>0;cold.intensity=f>0?300*(1-.5*s(0,3,f)):0;
       for(const o of sh){if(f<=0){o.m.position.set(...o.p);o.m.rotation.set(0,0,0);continue;}
-        const u=1-Math.exp(-f*2.2),slow=u*.9+f*.05;o.m.position.set(o.p[0]+o.v[0]*slow,o.p[1]+o.v[1]*slow-.25*f*f,o.p[2]+o.v[2]*slow);o.m.rotation.set(o.r[0]*slow,o.r[1]*slow,o.r[2]*slow);}
+        const u=1-Math.exp(-f*2.2),slow=u*.9+f*.05;o.m.position.set(o.p[0]+o.v[0]*slow,o.p[1]+o.v[1]*slow-.25*f*f,o.p[2]+o.v[2]*slow);o.m.rotation.set(o.r[0]*slow,o.r[1]*slow,o.r[2]*slow);o.m.visible=!(t>119.55&&abs(o.m.position.x)<3.4);}
       if(abs(f)<.009)k.spark([0,10.6,-60],t,2.2,[.8,.9,1],220);
       drums.forEach((g,i)=>{const x=(i%2?1:-1)*1.3;g.position.set(x,1.02+.04*hit(t,7),dz(i,t)-.5);g.visible=t>118.4;});
       blow(t,.5,-30);

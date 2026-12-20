@@ -44,7 +44,7 @@ export function rise(k:Kit):Take{
     [195.9, 6.4,4.2,3,       1.5,22,-60,    56,0]],.9);
   const air=lerpLook(night,dusk,.22),sky={...air,fogDensity:.0016};
   let OUT=186;while(OUT<187.2&&view(OUT).p[1]<-2.1)OUT+=1/120;
-  return {door:6,look:t=>t<OUT?sea:lerpLook({...sky,light:[7,6.4,5.6] as V3,hemi:3},sky,s(OUT,OUT+.7,t)),lens:view,
+  return {door:6,look:t=>t<OUT?sea:lerpLook({...sky,light:[7,6.4,5.6] as V3,hemi:3},sky,s(OUT,OUT+.7,t)),lens:t=>{const a=view(t);a.aperture=(a.aperture??1.3)*Math.min(1,Math.abs(t-OUT)/.6);return a;},
     play(t){
       const under=t<SURF,p=under?POSES.fly(t):POSES.cheer(t);
       if(under){p.armR=[-2.9+.5*sin(beat(t)*PI),0,.3];p.armL=[-2.9-.5*sin(beat(t)*PI),0,-.3];p.legR=[.5*sin(beat(t)*PI*2),0,0];p.legL=[-.5*sin(beat(t)*PI*2),0,0];}else p.head=[-.5,0,0];

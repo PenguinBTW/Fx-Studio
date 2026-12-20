@@ -51,7 +51,7 @@ export function home(k:Kit):Take{
       k.hasCrown(false);k.hasBroom(t<KNEEL||t>=GO);
       k.hero('old',t,pos,p,yaw,1,t>LIFT?'smile':'open');
       // the crown: puddle -> hands -> rim of the pot
-      const hand=k.at('old','armR'),cp:V3=t<LIFT?[0,.02,7]:put<1?[mix(mix(0,hand[0],carry),-2.6,put),mix(mix(.02,hand[1]+.1,carry),.56,put),mix(mix(7,hand[2],carry),8.2,put)]:[-2.6,.56,8.2];
+      const hand=k.at('old','armR'),cp:V3=t<LIFT?[0,.02,7]:put<1?[mix(mix(0,hand[0],carry),-2.6,put),mix(mix(.02,hand[1]+.1,carry),.45,put),mix(mix(7,hand[2],carry),8.2,put)]:[-2.6,.45,8.2];
       crown.position.set(...cp);crown.rotation.set(-.12*(1-carry),t>LIFT?.6*put:0,.22*(1-carry));
       const b=s(BLOOM,BLOOM+.5,t),e=b<1?b*(1+1.6*(1-b)):1;flower.scale.set(e,e,e);flower.visible=t>=BLOOM;flower.rotation.z=.06*sin(t*1.3);
       if(abs(t-BLOOM)<.009)k.spark([-2.6,1.4,8.2],t,.8,[1,.8,.3],90);

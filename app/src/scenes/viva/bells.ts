@@ -58,21 +58,21 @@ function city(k:Kit,dt:number,dark:boolean):Take{
   for(let row=0;row<5;row++)for(let x=-15;x<=15;x+=1.25)if(abs(x)>1.5)choir.push({p:[x,row+1,92.5+row],yaw:0,scale:.95});
   k.crowd(city,choir,(t,i)=>{const p=POSES.stand(t+i);p.head=[-.25-.1*sin(beat(t)*PI+i),0,0];p.armR=[-1.1,0,.5+.2*sin(beat(t)*PI)];p.armL=[-1.1,0,.5+.2*sin(beat(t)*PI)];p.body=[0,0,.08*sin(beat(t)*PI/2+i%2*PI)];return p;},[0xf6f1e4,0xf6f1e4,0xe9d9b0,0xffffff]);
   const l1=k.lyric(k.root,dark?28:12,['I HEAR','JERUSALEM BELLS','A-RINGING'],{font:0,fill:0xfff3cf,edge:0x5a1408,glow:.9,depth:.5,fit:20,lead:1.45,accent:{2:0xffd35a,3:0xffd35a}});l1.node.position.set(0,13.3,2.5);
-  const l2=k.lyric(city,dark?29:13,['ROMAN CAVALRY','CHOIRS ARE SINGING'],{font:0,fill:0xfff3cf,edge:0x6a1a10,glow:.8,depth:.4,fit:26,lead:1.5,accent:{0:0xff6a4a,1:0xff6a4a}});l2.node.position.set(0,10.5,74);if(dark){l2.node.position.set(4,17.2,77.2);l2.node.rotation.y=PI/2;l2.node.scale.multiplyScalar(.9);}
+  const l2=k.lyric(city,dark?29:13,['ROMAN CAVALRY','CHOIRS ARE SINGING'],{font:0,fill:0xfff3cf,edge:0x6a1a10,glow:.8,depth:.4,fit:26,lead:1.5,accent:{0:0xff6a4a,1:0xff6a4a}});l2.node.position.set(0,10.5,74);if(dark){l2.node.position.set(4,16.3,77.2);l2.node.rotation.y=PI/2;l2.node.scale.multiplyScalar(.9);}
   k.stage?.fx.field(PK.PETAL,700,[60,40,60],[1,.9,.6],1,.12);
   const K=(a:number[][])=>a.map(q=>[q[0]+dt,...q.slice(1)]);
   const view=track(K(dark?[
     [69.2, 3,3.2,9,         0,5.2,0,       48,0],
     [70.4, 6,6.6,19,        0,11,-6,       54,.02],
-    [72.4, 2,10,26,         0,13,-22,      54,0],
-    [73.3, 60,-29,78.4,     0,-35,77.2,    58,0],
+    [72.9, 2,10,26,         0,13,-22,      54,0],
+    [73.6, 60,-29,78.4,     0,-35,77.2,    58,0],
     [74.4, 41,-36.4,77.9,   0,-36.6,77.2,  52,-.02],
     [75.6, 38.5,-37.3,77.4, 0,-37,77.2,    46,0],
     [77.4, 37,-37.5,77.2,   0,-37,77.2,    42,0]]:[
     [69.2, 3,3.2,9,         0,5.2,0,       48,0],
     [70.4, 6,6.6,19,        0,11,-6,       54,.02],
-    [72.4, 2,10,26,         0,13,-22,      54,0],
-    [73.2, 0,8,44,          0,-10,30,      60,0],
+    [72.9, 2,10,26,         0,13,-22,      54,0],
+    [73.6, 0,8,44,          0,-10,30,      60,0],
     [74.3, 5,-31,106,       0,-36,77,      52,-.02],
     [75.8, -3,-33.5,103,    0,-35.5,77,    46,0],
     [77.4, 0,-35,100.5,     0,-35.5,77,    42,0]]),.8);
