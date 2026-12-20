@@ -29,7 +29,7 @@ export function fall(k:Kit):Take{
   for(let i=0;i<60;i++)k.brick(sea,0x6fc4ff,[(ran(i*3)-.5)*300,.6,(ran(i*7)-.5)*300],[10+ran(i)*30,.2,1.2],1.2);
   const isle=group(sea,46,0,-30);k.put(chunk(2,1),isle,0,6,0,3);k.put(chunk(0,1),isle,0,12,0,1.2);
   const l1=k.lyric(k.root,34,['NEVER AN','HONEST WORD'],{font:0,fill:0xffffff,edge:0x2a1404,glow:.8,depth:.5,fit:9,lead:1.45,accent:{2:0xff4a3a}});
-  const l2=k.lyric(k.root,35,['BUT THAT WAS WHEN','I RULED','THE WORLD'],{font:0,fill:0xfff3cf,edge:0x10243a,glow:1,depth:.5,fit:12,lead:1.45,accent:{5:0xffc93c,7:0xffc93c}});
+  const l2=k.lyric(k.root,35,['BUT THAT WAS WHEN','I RULED','THE WORLD'],{font:0,fill:0xfff3cf,edge:0x10243a,glow:1,depth:.5,fit:10.5,lead:1.45,accent:{5:0xffc93c,7:0xffc93c}});
   const c34=cue(34),HON=c34[2];
   k.stage?.fx.field(PK.CLOUD,260,[50,60,50],[1,1,1],1,.5);
   const view=track([
@@ -40,7 +40,7 @@ export function fall(k:Kit):Take{
     [165.8, -1,7.5,4.5,      0,-3.5,-.5,    58,-.04],
     [167.0, .4,7,3,          0,-4.5,-.6,    60,.08],
     [168.1, .2,4,1.6,        0,-6,-.5,      64,.16]],.9);
-  return {door:1,look:t=>lerpLook(lerpLook(heaven,dusk,s(160.4,165,t)*.75),deep,s(167.2,168,t)*.5),lens:view,
+  return {door:1,look:t=>{const L=lerpLook(lerpLook(heaven,dusk,s(160.4,165,t)*.75),deep,s(167.2,168,t)*.5);return {...L,fogDensity:(L.fogDensity??.004)*mix(1,.22,s(162.6,164.2,t))};},lens:view,
     play(t){
       const u=t-160.2,p=POSES.fall(t),tum=s(160.2,161.4,t);
       p.armR=[-2.6+.3*sin(t*9),0,.7+.2*sin(t*7)];p.armL=[-2.6+.3*sin(t*8+1),0,-.7-.2*sin(t*6)];p.legR=[.5*sin(t*6),0,.2];p.legL=[-.5*sin(t*6),0,-.2];p.head=[-.3,0,0];
