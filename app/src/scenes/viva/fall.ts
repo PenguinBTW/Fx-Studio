@@ -49,7 +49,7 @@ export function fall(k:Kit):Take{
       const lost=max(0,t-161.2),cp=view(t).p;
       bits.forEach(b=>{const y=((b.y0+u*b.v)%150+150)%150-75;b.n.position.set(b.x,y,b.z);b.n.visible=Math.hypot(b.x-cp[0],y-cp[1],b.z-cp[2])>13;b.n.rotation.set(b.r[0]*t,b.r[1]*t,b.r[2]*t);});
       junk.forEach((j,i)=>{const y=((j.y0+u*j.v)%60+60)%60-30;j.m.position.set(j.x,y,j.z);j.m.rotation.set(t*(1+i%3),t*(.7+i%4*.3),i);j.m.visible=(i>0||t>161.2)&&Math.hypot(j.x-cp[0],y-cp[1],j.z-cp[2])>3;});
-      if(t>161.2){junk[0].m.position.set(.6+lost*.5,1.6+lost*3.2,lost*.4);} // his crown leaves him upward
+      if(t>161.2){junk[0].m.position.set(.6+lost*1.6,1.6+lost*3.2,lost*.4);} // his crown leaves him upward
       sea.position.y=mix(-420,-9,s(160.2,168.2,t)**1.6);isle.rotation.y=t*.1;
       l1.node.position.set(-1.4,6.6+.3*sin(t*1.7),-4.5);l1.node.rotation.set(.1,.15,.06*sin(t*2));
       const hw=l1.words?.[2];if(hw){const f=max(0,t-HON-.5);hw.h.rotation.z=-min(1.2,f*f*5);}

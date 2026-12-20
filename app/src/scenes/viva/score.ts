@@ -1,8 +1,8 @@
 // Word onsets (s) from forced alignment of the vocal stem. [line start, line end, [word, onset]...]
 export type Line={i:number,s:number,e:number,w:[string,number][]};
 export const SCORE:Line[]=[
-  {i:0,s:13.78,e:18.05,w:[["I",13.78],["used",13.90],["to",14.22],["rule",15.93],["the",17.07],["world",17.85]]},
-  {i:1,s:17.50,e:20.07,w:[["Seas",17.50],["would",17.90],["rise",18.16],["when",18.64],["I",18.88],["gave",19.02],["the",19.48],["word",19.71]]},
+  {i:0,s:13.78,e:18.05,w:[["I",13.78],["used",13.90],["to",14.22],["rule",15.93],["the",17.07],["world",17.28]]},
+  {i:1,s:17.50,e:20.07,w:[["Seas",17.62],["would",17.90],["rise",18.16],["when",18.64],["I",18.88],["gave",19.02],["the",19.48],["word",19.71]]},
   {i:2,s:18.97,e:24.59,w:[["Now",18.97],["in",20.41],["the",20.55],["morning",20.74],["I",21.28],["sleep",21.50],["alone",22.98]]},
   {i:3,s:24.37,e:27.54,w:[["Sweep",24.37],["the",24.81],["streets",25.01],["I",25.89],["used",26.07],["to",26.41],["own",26.75]]},
   {i:4,s:41.56,e:45.46,w:[["I",41.56],["used",41.73],["to",42.03],["roll",42.47],["the",43.79],["dice",44.01]]},

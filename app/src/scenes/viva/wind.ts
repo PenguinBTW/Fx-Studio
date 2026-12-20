@@ -74,7 +74,7 @@ export function wind(k:Kit):Take{
   const dr=k.lyric(leaves[1].body,21,['TO LET','ME IN'],{...st2,fit:3.5,skip:4});dr.node.position.set(-2.75,7.2,.5);
   const l1=k.lyric(k.root,20,['IT WAS A WICKED','AND WILD WIND'],{font:0,fill:0xffffff,edge:0x10141c,glow:1.1,depth:.4,fit:27,lead:1.5,accent:{3:0x9fd0ff,5:0x9fd0ff,6:0x9fd0ff}});l1.node.position.set(0,16.6,14.4);
   const blow=gust(k,k.root,300,[30,18,110]);
-  const flags=[-13,-9,9,13].map((x,i)=>{const f=group(k.root,x,22,13.8);const c=group(f);k.brick(c,i%2?0xb3161f:0xd9a520,[0,-2.6,.2],[2.2,5.2,.08]);return c;});
+  const flags=[-17,-13,13,17].map((x,i)=>{const f=group(k.root,x,21,13.8);const c=group(f);k.brick(c,i%2?0xb3161f:0xd9a520,[0,-2.6,.2],[2.2,5.2,.08]);return c;});
   const bolt=k.light(k.root,0xcfe0ff,[0,30,40],0,300);
   for(const z of [0,-20,-40])k.light(k.root,0xffb060,[0,8,z],40,26);
   const DARK={...lerpLook(grey,night,.62),fogDensity:.008};for(const x of [-13,-9,9,13])k.light(k.root,0xffa040,[x,8,16],60,22);

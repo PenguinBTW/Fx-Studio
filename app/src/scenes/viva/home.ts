@@ -33,7 +33,8 @@ export function home(k:Kit):Take{
     [223.2, 0,9,26,          0,5,-10,       50,0],
     [225.4, -1.2,3,17,       .6,1.6,4,      44,.01],
     [227.6, 2.6,1.5,11.5,    .6,1.1,6.6,    40,-.01],
-    [230.2, 2.2,1.2,9.6,     -.4,1.2,7.2,   38,0],
+    [229.6, 2.6,2.3,10.2,    .1,.5,7,       36,0],
+    [230.5, 2.4,2.0,10,      0,.9,7.1,      38,0],
     [232.6, .6,1.0,10.6,     -2,.9,8,       34,.01],
     [234.6, -1.6,.9,10.4,    -2.5,.9,8,     30,0],
     [237.2, -2.2,.62,10.2,   -2.2,1.5,2,    30,0],
@@ -44,13 +45,13 @@ export function home(k:Kit):Take{
     play(t){
       const walk=clamp((t-223.3)/(SEE-223.3)),oz=mix(-4,6.4,walk),kn=s(KNEEL,KNEEL+.7,t)*(1-s(LIFT+.4,LIFT+1.2,t)),carry=s(LIFT,LIFT+.5,t),put=s(SET,SET+.7,t),go=max(0,t-GO);
       let p=t<SEE?sweep(t):POSES.stand(t),pos:V3=[.9,0,oz],yaw=.1;
-      if(t>=SEE&&t<GO){if(kn>.5){p=POSES.kneel(t);p.head=[.5,0,0];p.armR=[-1.1,0,.1];}else if(t>LIFT){p.armR=[-1.4,0,.2];p.armL=[-1.4,0,-.2];p.head=[.35,0,0];}
+      if(t>=SEE&&t<GO){if(kn>.5){p=POSES.kneel(t);p.head=[.5,0,0];p.armR=[-1.1,0,.1];p.legR=[0,0,0];p.legL=[-1.57,0,0];}else if(t>LIFT){p.armR=[-1.4,0,.2];p.armL=[-1.4,0,-.2];p.head=[.35,0,0];}
         const mv=s(LIFT+1,SET,t);pos=[mix(.9,-1.7,mv),0,mix(6.4,7.9,mv)];yaw=mix(.1,-PI/2,mv);if(put>.2&&t<BLOOM+1){p=POSES.kneel(t);p.armR=[-1.2,0,.1];p.armL=[-1.2,0,-.1];p.head=[.4,0,0];}
         if(t>BLOOM+1){p=POSES.wave(t);yaw=mix(-PI/2,.3,s(BLOOM+1,BLOOM+1.6,t));}}
       if(t>=GO){p=sweep(t);pos=[mix(-1.7,.6,min(1,go*.5)),0,7.9-go*1.5];yaw=PI;}
       k.hasCrown(false);k.hasBroom(t<KNEEL||t>=GO);
       k.hero('old',t,pos,p,yaw,1,t>LIFT?'smile':'open');
-      if(t>=KNEEL&&t<LIFT+.5){const h0=k.at('old','armR'),w=s(KNEEL,KNEEL+.7,t)*(1-s(LIFT+.1,LIFT+.5,t));p.body=[.8*w,0,0];p.armR=[-1.1+.5*w,0,.1];pos=[pos[0]+(0-h0[0])*w,0,pos[2]+(7-h0[2])*w];k.hero('old',t,pos,p,yaw,1,'open');}
+      if(t>=KNEEL&&t<LIFT+.5){const h0=k.at('old','armR'),w=s(KNEEL,KNEEL+.7,t)*(1-s(LIFT+.1,LIFT+.5,t));p.body=[.8*w,0,0];p.armR=[-1.1+.5*w,0,.1];p.legR=[0,0,0];p.legL=[-1.57,0,0];pos=[pos[0]+(0-h0[0])*w,0,pos[2]+(7-h0[2])*w];k.hero('old',t,pos,p,yaw,1,'open');}
       // the crown: puddle -> hands -> rim of the pot
       const hand=k.at('old','armR'),cp:V3=t<LIFT?[0,.02,7]:put<1?[mix(mix(0,hand[0],carry),-2.6,put),mix(mix(.02,hand[1]+.1,carry),.45,put),mix(mix(7,hand[2],carry),8.2,put)]:[-2.6,.45,8.2];
       crown.position.set(...cp);crown.rotation.set(-.12*(1-carry),t>LIFT?.6*put:0,.22*(1-carry));
