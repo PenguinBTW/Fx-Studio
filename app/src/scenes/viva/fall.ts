@@ -31,7 +31,6 @@ export function fall(k:Kit):Take{
   const l1=k.lyric(k.root,34,['NEVER AN','HONEST WORD'],{font:0,fill:0xffffff,edge:0x2a1404,glow:.8,depth:.5,fit:9,lead:1.45,accent:{2:0xff4a3a}});
   const l2=k.lyric(k.root,35,['BUT THAT WAS WHEN','I RULED','THE WORLD'],{font:0,fill:0xfff3cf,edge:0x10243a,glow:1,depth:.5,fit:10.5,lead:1.45,accent:{5:0xffc93c,7:0xffc93c}});
   const c34=cue(34),HON=c34[2];
-  k.stage?.fx.field(PK.CLOUD,260,[50,60,50],[1,1,1],1,.5);
   const view=track([
     [160.1, 0,5,6,           0,.5,0,        54,0],
     [161.4, 4.6,1.4,6,       -1.2,1.4,0,    52,.06],
