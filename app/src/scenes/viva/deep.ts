@@ -20,7 +20,7 @@ export function seabed(R=56){
   for(let x=-R;x<=R;x++)for(let z=-R;z<=R;z++){const h=bedH(x,z),n=ran(x*12.9+z*78.2);
     g.box(x,h-3,z,x,h-1,z,B.sandstone);g.set(x,h,z,n>.86?B.gravel:n>.8?B.coarse_dirt:B.sand);
     const d=Math.hypot(x,z);
-    if(d>9&&n<.05){const k=3+floor(ran(x+z*3)*9);for(let y=1;y<=k;y++)g.set(x,h+y,z,B.kelp);}
+    if(d>24&&n<.05){const k=3+floor(ran(x+z*3)*9);for(let y=1;y<=k;y++)g.set(x,h+y,z,B.kelp);}
     else if(d>6&&n>.05&&n<.075)g.set(x,h+1,z,[B.tube_coral,B.brain_coral,B.bubble_coral,B.fire_coral,B.horn_coral][floor(ran(x*z)*5)]);
     else if(d>7&&n>.075&&n<.088){const c=[B.tube_coral_block,B.brain_coral_block,B.bubble_coral_block,B.fire_coral_block,B.horn_coral_block][floor(ran(x+z)*5)];g.set(x,h+1,z,c);if(n>.08)g.set(x,h+2,z,c);if(n>.084){g.set(x+1,h+2,z,c);g.set(x,h+3,z,B.sea_lantern);}}
   }
@@ -46,22 +46,22 @@ export function deepTake(k:Kit):Take{
   const fallen=group(k.root);const cr=k.crown(fallen,1);cr.scale.setScalar(.085*1.3);const glow=k.light(fallen,0xffc04a,[0,.6,0],0,16);
   k.stage?.fx.field(PK.DUST,700,[60,40,60],[.6,.9,1],.8,.05);
   const LAND=176.4,SEED=176.6;
-  const hy=(t:number)=>mix(40,mix(17,2.2,s(170.5,180.5,t)),1-Math.exp(-(t-167.6)*2.2));
+  const hy=(t:number)=>mix(40,mix(15,2.2,s(169.5,178.5,t)),1-Math.exp(-(t-167.6)*2.2));
   const cy=(t:number)=>max(.45,mix(34,.45,s(168.2,LAND,t)));
   const view=track([
     [167.5, 2,26,9,          0,34,0,        62,.1],
     [169.4, 6,20,10,         0,22,0,        54,.03],
     [172.0, -7,13,11,        -1,13,0,       50,-.02],
-    [174.6, -5,5,9,          1,6,-1,        48,0],
-    [176.6, 3,1.6,7.5,       3,1.6,-2,      44,.01],
-    [179.0, 7,4,13,          1,4,-2,        50,0],
+    [174.6, -6,8.5,12,       1,6,-1,        48,0],
+    [176.6, 5,6.5,12,        2,2.5,-2,      46,.01],
+    [179.0, 8,7.5,16,        1,4,-2,        50,0],
     [181.9, 3,10,22,         0,8,-2,        56,-.02]],.9);
   return {door:6,look:()=>sea,lens:view,
     play(t){
       const u=t-167.6,y=hy(t),wake=s(172.4,173.4,t),let_=s(174.2,175.4,t),stand=s(179,180.2,t);
       const p=POSES.fall(t*.3);p.armR=[-1.2-.9*wake*(1-let_)+.2*sin(t*1.1),0,.6-.3*wake];p.armL=[-1.0+.2*sin(t*.9),0,-.7];p.legR=[.3*sin(t*1.2),0,.1];p.legL=[-.3*sin(t*1.2),0,-.1];p.head=[-.2-.3*wake,.2*wake,0];
       k.hasCrown(false);k.hasBroom(false);
-      k.hero('king',t,[.5*sin(t*.5),y,.3*cos(t*.4)],stand>.5?POSES.lookUp(t):p,2.6+.25*sin(t*.3),1.15,wake>.5?'open':'blink',false,.9);
+      k.hero('king',t,[.5*sin(t*.5),y,.3*cos(t*.4)],stand>.5?POSES.lookUp(t):p,2.6+.25*sin(t*.3),1.35,wake>.5?'open':'blink',false,.9);
       const c=cy(t),sp=t<LAND?1:0;fallen.position.set(3+.6*sin(t*1.1)*sp,c,-2+.4*cos(t*.9)*sp);fallen.rotation.set(sp*.4*sin(t*1.3),t*.9*sp,sp*.3*cos(t*1.7));glow.intensity=20+140*s(SEED,SEED+1.5,t);
       if(abs(t-LAND)<.009)k.spark([3,.4,-2],t,1.6,[.9,.8,.6],140);
       // bubbles: the plunge, then his breath
@@ -71,13 +71,13 @@ export function deepTake(k:Kit):Take{
         bub.put(i,[bx+.4*sin(a*3+i),by,(plunge?(ran(i*7)-.5)*4:0)+.4*cos(a*2.3+i)],(plunge?.12+ran(i*11)*.3:.08+ran(i)*.12)*(1-a/life*.5),0xdff6ff,1.2);}
       bub.done();
       // fish schools circle the colonnade
-      for(let i=0;i<240;i++){const sc=i%4,a=t*(.22+sc*.05)*(sc%2?1:-1)+i*.07+ran(i)*.5,r=11+sc*4+ran(i*3)*3,yy=6+sc*5+ran(i*7)*3+sin(t+i)*.3;
-        fish.put(i,[cos(a)*r,yy,sin(a)*r-3],[.55,.22,.1],[0xff8a3a,0x7fd0ff,0xffe07a,0xc0c8d8][sc],.9,[0,-a+(sc%2?PI:0)+PI/2,0]);}
+      for(let i=0;i<240;i++){const sc=i%4,a=t*(.22+sc*.05)*(sc%2?1:-1)+i*.07+ran(i)*.5,r=17+sc*4+ran(i*3)*3,yy=7+sc*5+ran(i*7)*3+sin(t+i)*.3;
+        fish.put(i,[cos(a)*r,yy,sin(a)*r-3],[.42,.18,.08],[0xff8a3a,0x7fd0ff,0xffe07a,0xc0c8d8][sc],.9,[0,-a+(sc%2?PI:0)+PI/2,0]);}
       fish.done();
       // lantern jellies wake outward from the crown, on the beat, and begin to rise
       J.forEach((j,i)=>{const on=s(SEED+j.r*.13,SEED+j.r*.13+.4,t),up=max(0,t-(179.2+j.r*.05)),x=3+j.x,z=-2+j.z,by=bedH(Math.round(x),Math.round(z))+1.2+.25*sin(t*1.6+j.ph)+up*up*.9,g=on*(1.3+.5*hit(t)),pu=1+.12*sin(t*3+j.ph);
-        jel.put(i*4,[x,by,z],[.5*pu*on,.36*on,.5*pu*on],j.c,g);jel.put(i*4+1,[x,by+.2,z],[.3*on,.14*on,.3*on],0xffffff,g);
-        jel.put(i*4+2,[x-.12,by-.4,z],[.05*on,.5*on,.05*on],j.c,g*.6);jel.put(i*4+3,[x+.12,by-.36,z+.1],[.05*on,.4*on,.05*on],j.c,g*.6);});
+        jel.put(i*4,[x,by,z],[.8*pu*on,.56*on,.8*pu*on],j.c,g*1.3);jel.put(i*4+1,[x,by+.32,z],[.46*on,.2*on,.46*on],0xffffff,g*1.3);
+        jel.put(i*4+2,[x-.2,by-.6,z],[.08*on,.8*on,.08*on],j.c,g*.8);jel.put(i*4+3,[x+.2,by-.55,z+.15],[.08*on,.65*on,.08*on],j.c,g*.8);});
       jel.done();
       shafts.forEach((m,i)=>{(m.material as T.Material).opacity=.07;m.position.x+=0;m.rotation.z=.22+.03*sin(t*.4+i);});
     }};

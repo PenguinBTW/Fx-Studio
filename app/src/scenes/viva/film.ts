@@ -28,7 +28,11 @@ import {peter} from './peter';
 import {mirror2} from './mirror2';
 import {fall} from './fall';
 import {deepTake as deep} from './deep';
-export const takes:Record<string,(k:Kit)=>Take>={deep,fall,mirror2,peter,bells2,puppet,plate,glass,wind,storm,world,honest,explain,field,mirror,bells,key,dice,dawn,rule,alone,parade};
+import {rise} from './rise';
+import {viva1} from './viva1';
+import {viva2} from './viva2';
+import {home} from './home';
+export const takes:Record<string,(k:Kit)=>Take>={home,viva2,viva1,rise,deep,fall,mirror2,peter,bells2,puppet,plate,glass,wind,storm,world,honest,explain,field,mirror,bells,key,dice,dawn,rule,alone,parade};
 const FONTS=['/fonts/Cormorant-600.ttf','/fonts/Archivo-w750-900.ttf','/fonts/CormorantItalic-600.ttf','/fonts/Archivo-w1000-900.ttf'];
 
 // The outgoing frame leaves on a shaped, lit edge: iris, block dissolve, wave, closing walls, shards, flash.

@@ -140,6 +140,30 @@
    "scene": "viva/film",
    "start": 167.6,
    "end": 181.9
+  },
+  {
+   "id": "rise",
+   "scene": "viva/film",
+   "start": 181.5,
+   "end": 195.9
+  },
+  {
+   "id": "viva1",
+   "scene": "viva/film",
+   "start": 195.5,
+   "end": 209.3
+  },
+  {
+   "id": "viva2",
+   "scene": "viva/film",
+   "start": 208.9,
+   "end": 223.7
+  },
+  {
+   "id": "home",
+   "scene": "viva/film",
+   "start": 223.3,
+   "end": 242.1
   }
  ],
  "transitions": []
