@@ -39,6 +39,12 @@
       "id": "a05",
       "start": 63.1,
       "end": 70.6
+    },
+    {
+      "scene": "ashfall/acts/act06",
+      "id": "a06",
+      "start": 70.6,
+      "end": 85.6
     }
   ],
   "transitions": []
