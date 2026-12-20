@@ -39,7 +39,7 @@ export function key(k:Kit):Take{
   const l5=k.lyric(out,11,['AND','PILLARS','OF SAND'],{font:3,fill:0xffffff,edge:0x6a3a0a,glow:.9,depth:.5,fit:11.5,lead:1.5,skip:4});l5.node.position.set(8,22,10.6);
   // rubble that lets go of the pillars
   const bits=Array.from({length:70},(_,i)=>{const sx=i%2?1:-1;
-    return {m:k.brick(out,[0xf4f1ea,0xe2c98a][i%2],[0,0,0],[1,1,1]),x:sx*(8+(ran(i)-.5)*13),y:-10+ran(i*3)*56,z:11.6+ran(i*7)*1.2,at:65.2+ran(i*5)*4,sp:ran(i*11)};});
+    return {m:k.brick(out,[0xf4f1ea,0xe2c98a][i%2],[0,0,0],[1,1,1]),x:sx*(8+(ran(i)-.5)*13),y:-10+ran(i*3)*56,z:8.4+ran(i*7)*1.2,at:65.2+ran(i*5)*4,sp:ran(i*11)};});
   const inside=track([
     [54.7, .4,1.7,4.4,     0,2.2,0,     44,0],
     [56.6, -.5,1.9,3.4,    0,2.8,-2,    42,0],
@@ -69,7 +69,7 @@ export function key(k:Kit):Take{
       }
       kg.visible=t<59.9;
       l1.play(t,58.9);l2.play(t,62.2);l2.node.scale.x=l2k*min(1,(2*x-.5)/6.4);l3.play(t,66.3);l4.play(t,70.5);l5.play(t,70.5);
-      for(const b of bits){const u=t-b.at;b.m.visible=u>0;if(u>0){b.m.position.set(b.x,b.y-7*u*u,b.z+u*2.4);b.m.rotation.set(u*3*b.sp,u*2,0);}}
+      for(const b of bits){const u=t-b.at;b.m.visible=u>0;if(u>0){b.m.position.set(b.x,b.y-7*u*u,b.z);b.m.rotation.set(u*3*b.sp,u*2,0);}}
       if(t>65&&(t*60|0)%2===0)for(const sx of [-1,1])k.stage?.fx.burst([sx*8+(ran(t*7)-.5)*13,ran(t*3+sx)*50-10,Z+7],t,14,PK.DUST,{speed:1,dir:[0,-1,.3],spread:.5,life:2.2,size:.5,col:sx<0?[1,1,1]:[1,.85,.55],gain:.9});
     }};
 }

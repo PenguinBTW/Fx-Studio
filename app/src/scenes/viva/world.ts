@@ -31,7 +31,7 @@ export function world(k:Kit):Take{
   k.brick(top,0xffc93c,[0,3.4,0],[2.2,.4,2.2],.5);k.brick(top,0xb3161f,[0,3.9,-.9],[2.2,2.6,.4]);k.brick(top,0xffc93c,[0,5.3,-.9],[2.6,.3,.6],.6);
   // orbiting ring of gold letters
   const ring=group(k.root,0,-2,0);
-  const words=['AND','THAT','WAS','WHEN','I','RULED','THE','WORLD'],c=cue(19),RR=R+14;
+  const words=['AND','THAT','WAS','WHEN','I','RULED','THE','WORLD'],c=cue(19),RR=R+27;
   const made=words.map((w,i)=>{const m=k.word(w,{font:0,fill:i===5||i===7?0xffd35a:0xfff3cf,edge:0x3a1c04,glow:1.1,depth:.4});const h=group(ring);h.add(m.body);return {h,w:m.width};});
   const SC=4.6,row=(i:number)=>i<4?0:1,ang:number[]=[],span=[0,0];
   for(const r of [0,1]){let acc=0;made.forEach((m,i)=>{if(row(i)!==r)return;ang[i]=(acc+m.w/2)*SC/RR;acc+=m.w+.8;});span[r]=(acc-.8)*SC/RR;}
