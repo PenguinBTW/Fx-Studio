@@ -28,17 +28,18 @@ export function viva2(k:Kit):Take{
   const l4=k.lyric(k.root,43,['BUT THAT WAS WHEN','I RULED THE WORLD'],{...st,fit:50,depth:.8,edge:0x3a0c04,accent:{5:0xffd35a,7:0xffd35a}});l4.node.position.set(-7,G+17.5,-128);
   const TURN=215.2,BROOM=217.5;
   const view=track([
-    [208.8, 0,3.2,-67,           0,7.8,GATE,          54,0],
+    [208.8, 0,3.2,-70.4,          0,7.8,GATE,          54,0],
     [210.6, 1.4,3,-80,           0,G+6,-109,          54,.01],
     [212.2, -2.6,G+3.2,-90.5,    0,G+7.6,-109,        54,-.01],
     [214.0, 4,G+2.4,-92,         -12,G+11,-114,       56,.02],
     [215.8, 1.6,G+1.7,-95.2,     0,G+1.9,SZ,          44,-.01],
-    [217.7, -.9,G+1.6,-95.6,     0,G+1.7,SZ,          42,0],
-    [219.2, .6,G+4.5,-91,        0,G+6,SZ-7,          52,.01],
+    [216.5, -.5,G+1.6,-95.5,     0,G+1.8,SZ,          42,0],
+    [217.7, .6,G+4.5,-91,        0,G+6,SZ-7,          52,.01],
+    [219.2, .3,G+6,-89.6,        0,G+7.6,SZ-8,        54,0],
     [220.8, 0,G+8,-88.6,        0,G+9.5,-112,          56,0],
     [223.8, 0,G+15,-90.5, 0,G+12.5,-116, 58,0]],.7);
   const sky={...lerpLook(dusk,golden,.85),fogDensity:.0026};
-  return {door:5,look:()=>sky,lens:view,
+  return {door:8,look:()=>sky,lens:view,
     play(t){
       const run=t<stopAt,z=max(SZ,kz(t)),turn=s(TURN,TURN+.6,t),p=run?POSES.run(beat(t)/2):t>219?POSES.dance(beat(t)/2):POSES.stand(t);
       if(run){p.armR=[-2.7+.3*sin(beat(t)*PI),0,.5];p.armL=[-2.7-.3*sin(beat(t)*PI),0,-.5];}

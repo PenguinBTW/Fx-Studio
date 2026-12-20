@@ -47,7 +47,7 @@ export function peter(k:Kit):Take{
     [157.6, 2,19.6,-30,       0,Y+8,Z,          50,0],
     [159.2, 1.6,Y+3,-36,      -.6,Y+6.5,Z,      52,0],
     [160.7, 2.2,Y+2.3,-38.6,  -.8,Y+5.8,Z,      52,0]],.85);
-  return {door:5,look:()=>sky,lens:view,
+  return {door:8,look:()=>sky,lens:view,
     play(t){
       const z=kz(t),y=stairY(Math.round(z)),stop=s(158.2,158.8,t),p=stop>.5?POSES.stand(t):POSES.walk(beat(t)/2,.8);
       if(stop>.5){p.armR=[-2.2*s(158.6,159.4,t),0,.2];p.head=[-.4,0,0];}

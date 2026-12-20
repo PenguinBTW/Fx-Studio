@@ -16,10 +16,10 @@ export function glass(k:Kit):Take{
   const day=k.brick(rose,0xdfeaff,[0,0,-.2],[10.6,10.6,.1],3);
   const SH=cue(22)[0]+.05;
   const l1=k.lyric(k.root,22,['SHATTERED','WINDOWS'],{font:0,fill:0xffffff,edge:0x14203a,glow:1.1,depth:.3,fit:10,lead:1.45,accent:{0:0x7fd8ff}});l1.node.position.set(0,7.6,-46);
-  const l2=k.lyric(k.root,22,['AND THE SOUND','OF DRUMS'],{font:0,fill:0xfff3cf,edge:0x3a0c04,glow:1.1,depth:.3,fit:9,lead:1.45,skip:2,accent:{3:0xff5a3a}});l2.node.position.set(0,6.4,-37);
+  const l2=k.lyric(k.root,22,['AND THE SOUND','OF DRUMS'],{font:0,fill:0xfff3cf,edge:0x3a0c04,glow:1.1,depth:.3,fit:15,lead:1.45,skip:2,accent:{3:0xff5a3a,4:0xff5a3a}});l2.node.position.set(0,6.6,-25);l2.node.rotation.y=PI;
   const l3=k.lyric(k.root,23,['PEOPLE COULDN\'T BELIEVE','WHAT I\'D BECOME'],{font:0,fill:0xfff3cf,edge:0x2a0c04,glow:1.1,depth:.3,fit:8.4,lead:1.5,accent:{5:0xff3a3a}});l3.node.position.set(0,4.5,-58.6);
   // the drum line marching up the aisle
-  const rows=7,dz=(i:number,t:number)=>min(-50+floor(i/2)*2.4,-10-floor(i/2)*2.4-(t-117.6)*3.4);
+  const rows=7,dz=(i:number,t:number)=>max(-50+floor(i/2)*2.4,-10-(6-floor(i/2))*2.4-(t-117.6)*6);
   const drum=Array.from({length:rows*2},(_,i)=>({p:[(i%2?1:-1)*1.3,0,0] as V3,yaw:PI,scale:1}));
   k.crowd(k.root,drum,(t,i)=>{const p=POSES.walk(beat(t)/2+(i%2)*.5,.7),h=hit(t,7),alt=floor(beat(t))%2===(i>>1)%2;p.armR=[-1.0-(alt?.9*h:0),.3,0];p.armL=[-1.0-(alt?0:.9*h),-.3,0];return p;},[0x8a1620,0x8a1620,0x2a2a3a],(t,i)=>({p:[(i%2?1:-1)*1.3,0,dz(i,t)],yaw:PI,scale:1}));
   const drums=drum.map((_,i)=>{const g=group(k.root);k.brick(g,0xb3161f,[0,0,0],[.62,.42,.62]);k.brick(g,0xf2ead6,[0,.22,0],[.56,.04,.56],.2);k.brick(g,0xffc93c,[0,-.2,0],[.66,.06,.66],.4);k.brick(g,0xffc93c,[0,.16,0],[.66,.06,.66],.4);return g;});
@@ -31,8 +31,9 @@ export function glass(k:Kit):Take{
     [117.1, 0,5.6,-12,      0,9,-60,       58,0],
     [118.2, 0,6.4,-30,      0,9.6,-61,     52,.03],
     [119.0, 0,7,-40,        0,9.4,-61,     50,0],
-    [119.9, 3.2,2.0,-27,    0,2.2,-16,     50,-.03],
-    [121.5, -3.4,2.2,-35,   0,2.4,-26,     48,.02],
+    [119.9, 1.6,1.5,-44,    0,3.4,-30,     52,-.03],
+    [121.5, -1.6,1.7,-52.5, 0,3.6,-38,     50,.02],
+    [121.95, -1.5,2.3,-50,  7,3.4,-50,     50,0],
     [122.4, -1,3.0,-46,     0,3.2,-58,     46,0],
     [124.0, .8,2.6,-51.6,   0,3.5,-58,     42,0],
     [125.4, 0,2.6,-53.2,    0,3.5,-58,     40,0]],.8);

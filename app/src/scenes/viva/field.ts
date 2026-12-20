@@ -52,7 +52,7 @@ export function explain(k:Kit):Take{
     [84.6, KX+1.6,KY+2.3,-6.0,   KX-1.4,KY+2.2,-11,   44,0],
     [86.2, KX-.6,KY+2.0,-6.4,    KX-1.6,KY+2.8,-11,   42,-.01],
     [88.1, KX-1.6,KY+1.8,-6.8,   KX-1.6,KY+2.7,-11,   46,0]],.7);
-  return {door:5,look:()=>dusk,lens:view,
+  return {door:8,look:()=>dusk,lens:view,
     play(t){
       for(const o of lan){const u=max(0,t-83.4-o.d*.4);o.g.position.set(o.x+.6*sin(t*.9+o.ph),fieldH(Math.round(o.x),Math.round(o.z))+1.2+u*o.v+.25*u*u,o.z-u*1.5);o.g.rotation.y=t*.4+o.ph;}
       const p=POSES.stand(t),sh=s(85.9,86.5,t)*(1-s(87.5,88,t)),turn=s(84.3,85.4,t);

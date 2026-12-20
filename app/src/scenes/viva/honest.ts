@@ -42,7 +42,7 @@ export function honest(k:Kit):Take{
     [91.2, 0,3.2,3.6,      0,6.6,-14,    50,0],
     [92.6, 0,3.6,2.6,      0,6.8,-14,    46,0],
     [94.5, 0,3.2,1.6,      0,5.6,-14,    42,-.015]],.75);
-  return {door:5,look:()=>candle,lens:view,
+  return {door:2,look:()=>candle,lens:view,
     play(t){
       const p=POSES.sit(t);p.head=[.35-.3*s(90.6,91.2,t),.25*sin(t*.8),0];p.armR=[-.9,.3,0];p.armL=[-.9,-.3,0];
       k.hasCrown(true);k.hasBroom(false);

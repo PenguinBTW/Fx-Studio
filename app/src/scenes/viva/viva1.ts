@@ -50,8 +50,8 @@ export function viva1(k:Kit):Take{
   const l1=k.lyric(k.root,36,['HEAR','JERUSALEM BELLS','A-RINGING'],{...st,fit:6.8,lead:1.3,accent:{1:0xffd35a,2:0xffd35a}});l1.node.position.set(0,7.75,-12);
   const l2=k.lyric(k.root,37,['ROMAN CAVALRY','CHOIRS ARE SINGING'],{...st,fit:8.2,accent:{0:0xff6a4a,1:0xff6a4a}});l2.node.position.set(0,8.4,-33);
   const l3=k.lyric(k.root,38,['BE MY MIRROR','MY SWORD AND SHIELD'],{...st,fit:9.2,accent:{2:0x7fe0ff,4:0xffffff,6:0xff5a5a}});l3.node.position.set(0,13.6,-56);
-  const l4=k.lyric(k.root,39,['MY MISSIONARIES','IN A FOREIGN FIELD'],{...st,fit:9.2,accent:{4:0xffc24a,5:0xffc24a}});l4.node.position.set(0,10.6,GATE+1.8);
-  const slabs=[[8.4,-12,3.9],[8.4,-33,3.9],[13.6,-56,3.6],[10.6,GATE+1.8,3.9]].map(([y,z,h])=>{const b=group(k.root,0,y,z-.3);k.brick(b,0x7a1019,[0,0,0],[9.6,h*.8,.12]);for(const e of [-1,1])k.brick(b,0xd8a93a,[0,e*h*.4,.02],[9.9,.16,.16]);return {b,y,h};});
+  const l4=k.lyric(k.root,39,['MY MISSIONARIES','IN A','FOREIGN FIELD'],{...st,fit:7.4,lead:1.3,accent:{4:0xffc24a,5:0xffc24a}});l4.node.position.set(0,9.6,GATE+2.2);
+  const slabs=[[8.4,-12,3.9],[8.4,-33,3.9],[13.6,-56,3.6],[10.6,GATE+1.8,3.9]].map(([y,z,h])=>{const b=group(k.root,0,y,z-.3);k.brick(b,0x7a1019,[0,0,0],[9.6,h*.8,.12]);for(const e of [-1,1])k.brick(b,0xd8a93a,[0,e*h*.4,.02],[9.9,.16,.16]);return {b,y,h};});slabs[3].b.scale.set(.9,1.3,1);slabs[3].b.position.y+=.6;
   const c=cue(38),at=[c[2],c[4],c[6]];
   const view=track([
     [195.4, 0,3,15, 0,6.5,-12, 48,0],
@@ -63,9 +63,9 @@ export function viva1(k:Kit):Take{
     [202.8, 0,4.8,-27.5, 0,8.6,-56, 52,0],
     [203.6, 0.7,4.6,-36, 0,9.8,-56, 52,0],
     [205.6, -0.6,5,-46.5, 0,11,-56, 54,0],
-    [206.4, 0,4.8,-51, 0,9,-86, 52,0],
-    [207.2, 0.6,4.6,-56, 0,8.6,-86, 52,0],
-    [209.3, 0,3.2,-68.5, 0,7.8,-86, 54,0]],.5);
+    [206.4, 0,4.8,-55, 0,9,-86, 52,0],
+    [207.2, 0.6,4.6,-64, 0,8.6,-86, 52,0],
+    [209.3, 0,3.2,-72, 0,7.8,-86, 54,0]],.5);
   const sky={...lerpLook(golden,noon,.45),fogDensity:.0028,hemi:2.4};
   return {door:5,look:()=>sky,lens:view,
     play(t){

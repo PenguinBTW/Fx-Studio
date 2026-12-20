@@ -41,7 +41,7 @@ export function dice(k:Kit):Take{
   const ban=group(sq,0,5.4,-16);ban.rotation.x=-.5;
   k.brick(ban,0xf3ead6,[0,1.3,-.2],[7.6,4.6,.14]);k.brick(ban,0xb3161f,[0,3.7,-.16],[7.9,.3,.2]);k.brick(ban,0xb3161f,[0,-1.1,-.16],[7.9,.3,.2]);
   for(const x of [-3.9,3.9])k.brick(ban,0x5b3e22,[x,-1.5,-.2],[.2,10,.2]);
-  const l4=k.lyric(ban,7,['THE OLD KING','IS DEAD','LONG LIVE','THE KING'],{font:3,fill:0x1b1512,edge:0x1b1512,glow:.0,depth:.06,fit:6.2,lead:1.5,accent:{6:0xb3161f,7:0xb3161f,8:0xb3161f,9:0xb3161f}});
+  const l4=k.lyric(ban,7,['NOW THE OLD KING','IS DEAD','LONG LIVE','THE KING'],{font:3,fill:0x1b1512,edge:0x1b1512,glow:.0,depth:.06,fit:6.2,lead:1.5,accent:{7:0xb3161f,8:0xb3161f,9:0xb3161f,10:0xb3161f}});
   l4.node.position.set(0,-.55,0);
   const enemy=k.actor({top:0x1d3f9c,top2:0x122a6e,tee:0xd8e2f0,bottom:0x20242e,hair:0x14110f,skin:0xd9a074,eyes:0x402010},9);
   const l1=k.lyric(k.root,4,['I USED TO','ROLL THE DICE'],{font:0,fill:0xffe2a0,edge:0x5a2a06,glow:.6,fit:6.6,accent:{3:0xffffff,5:0xffffff}});
@@ -58,8 +58,8 @@ export function dice(k:Kit):Take{
     [44.0, 1.1,2.3,3.4,     0,2.0,-2.2,    44,.02],
     [45.3, .5,2.3,1.2,      0,2.3,-6,      44,0],
     [47.2, .2,2.2,-1.5,     0,2.3,-6,      36,0],
-    [48.7, 0,2.6,-5.0,      0,2.3,-9,      46,0],
-    [50.0, 0,3.6,-15,       0,-3,-34,      56,0],
+    [49.15, .1,2.3,-2.4,    0,2.3,-7,      40,0],
+    [50.2, 0,3.6,-15,       0,-3,-34,      56,0],
     [51.4, 0,-.6,-25.5,     0,-3.6,-34,    50,0],
     [52.9, 0,-2.6,-29.5,    0,-4.6,-37.5,  46,0],
     [55.4, 0,-3.2,-31.5,    0,-4.4,-37.6,  40,0]],.7);
@@ -79,7 +79,7 @@ export function dice(k:Kit):Take{
         d.rotation.set(q*(9+i*4),q*(7-i*3)+i*.3,q*5);
         if(i===0&&abs(u-.4)<.02)k.stage?.fx.burst([d.position.x,1.1,d.position.z],t,14,PK.DUST,{speed:1.2,life:.5,size:.1,col:[1,.9,.7],gain:1});
       });
-      l1.play(t,45.3);l2.play(t,49);l3.play(t,52.8);l4.play(t,60);
+      l1.play(t,45.3);l2.play(t,49.7);l3.play(t,52.35);l4.play(t,60);
       ban.position.y=mix(-1,5.4,s(51.4,52.5,t))+.12*sin(t*5);
       lamp.intensity=80+25*sin(t*9)*sin(t*5.3)+30*hit(t);
     }};

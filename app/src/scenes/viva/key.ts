@@ -33,18 +33,19 @@ export function key(k:Kit):Take{
   for(let x=-90;x<=90;x+=1)for(let z=-90;z<=70;z+=1){const h=floor(-28+5*sin(x*.05+1)*cos(z*.06)+2.5*sin(x*.13+z*.09));dunes.box(x,h-2,z,x,h,z,ran(x*3+z*7)>.85?B.sandstone:B.sand);}
   k.put(dunes,out,0,0,0,3);
   const l1=k.lyric(hall,8,['ONE MINUTE','I HELD THE KEY'],{font:0,fill:0xffe2a0,edge:0x4a2a06,glow:.7,fit:8.2,accent:{5:0xffffff}});l1.node.position.set(0,3.6,-7.7);
-  const l2=k.lyric(hall,9,['NEXT THE WALLS','WERE CLOSED ON ME'],{font:3,fill:0xf4f0ea,edge:0x16161c,glow:.6,fit:6.2,accent:{2:0xff5a4a,4:0xff5a4a}});l2.node.position.set(0,3.6,-7.7);
+  const l2=k.lyric(hall,9,['NEXT THE WALLS','WERE CLOSED ON ME'],{font:3,fill:0xf4f0ea,edge:0x16161c,glow:.6,fit:7.6,accent:{2:0xff5a4a,4:0xff5a4a}});l2.node.position.set(0,6.3,-7.6);const l2k=l2.node.scale.x;
   const l3=k.lyric(out,10,['AND I DISCOVERED','THAT MY CASTLES STAND'],{font:0,fill:0xffffff,edge:0x1a2450,glow:.9,depth:.9,fit:120,accent:{5:0xffd35a}});l3.node.position.set(0,119,10);
-  const l4=k.lyric(out,11,['UPON','PILLARS','OF SALT'],{font:3,fill:0x1c2a52,edge:0xffffff,glow:.25,depth:.12,fit:11.5,lead:1.5});l4.node.position.set(-8,22,7.6);
-  const l5=k.lyric(out,11,['AND','PILLARS','OF SAND'],{font:3,fill:0xffffff,edge:0x6a3a0a,glow:.9,depth:.12,fit:11.5,lead:1.5,skip:4});l5.node.position.set(8,22,7.6);
+  const l4=k.lyric(out,11,['UPON','PILLARS','OF SALT'],{font:3,fill:0x1c2a52,edge:0xffffff,glow:.25,depth:.5,fit:11.5,lead:1.5});l4.node.position.set(-8,22,10.6);
+  const l5=k.lyric(out,11,['AND','PILLARS','OF SAND'],{font:3,fill:0xffffff,edge:0x6a3a0a,glow:.9,depth:.5,fit:11.5,lead:1.5,skip:4});l5.node.position.set(8,22,10.6);
   // rubble that lets go of the pillars
   const bits=Array.from({length:70},(_,i)=>{const sx=i%2?1:-1;
-    return {m:k.brick(out,[0xf4f1ea,0xe2c98a][i%2],[0,0,0],[1,1,1]),x:sx*(8+(ran(i)-.5)*13),y:-10+ran(i*3)*56,z:6.6+ran(i*7)*1.2,at:65.2+ran(i*5)*4,sp:ran(i*11)};});
+    return {m:k.brick(out,[0xf4f1ea,0xe2c98a][i%2],[0,0,0],[1,1,1]),x:sx*(8+(ran(i)-.5)*13),y:-10+ran(i*3)*56,z:11.6+ran(i*7)*1.2,at:65.2+ran(i*5)*4,sp:ran(i*11)};});
   const inside=track([
     [54.7, .4,1.7,4.4,     0,2.2,0,     44,0],
     [56.6, -.5,1.9,3.4,    0,2.8,-2,    42,0],
     [58.6, 0,2.0,5.2,      0,2.9,-4,    46,0],
-    [60.4, 0,1.9,4.2,      0,2.4,-3,    42,0],
+    [60.4, 0,2.0,4.8,      0,4.4,-4,    46,0],
+    [61.3, 0,1.9,4.0,      0,4.0,-3,    42,0],
     [61.9, 0,1.75,2.4,     0,1.75,0,    34,0]],.6);
   const Z=-600,outside=track([
     [61.8, 0,10,Z+1,       0,30,Z-.5,     50,0],
@@ -53,12 +54,12 @@ export function key(k:Kit):Take{
     [65.6, 0,66,Z+100,     0,84,Z,        46,0],
     [66.6, 0,38,Z+46,      0,30,Z,        46,0],
     [68.4, 0,24,Z+40,      0,22,Z,        44,0],
-    [69.8, 0,12,Z+34,      0,14,Z,        46,0]],.5);
+    [69.8, 0,19,Z+36,      0,19,Z,        46,0]],.5);
   const CUT=61.95,sky={...lerpLook(noon,golden,.3),fogDensity:.0011};
   return {door:3,look:t=>t<CUT?candle:sky,lens:t=>t<CUT?inside(t):outside(t),
     play(t){
       hall.visible=t<CUT;out.visible=!hall.visible;
-      const c=s(59.2,61.9,t),x=mix(4.2,.62,c*c*(3-2*c));L.position.x=-x;R.position.x=x;
+      const c=s(59.9,61.9,t),x=mix(4.2,.62,c*c*(3-2*c));L.position.x=-x;R.position.x=x;
       lamp.intensity=18*(1-.6*c)+5*hit(t);
       if(t<CUT){
         const up=s(55.2,56,t)*(1-s(59,59.8,t)),p=POSES.stand(t);
@@ -67,7 +68,7 @@ export function key(k:Kit):Take{
         k.hero('king',t,[0,0,0],p,0,1,c>.2?'surprise':'smile',true,.2);
       }
       kg.visible=t<59.9;
-      l1.play(t,58.9);l2.play(t,62.2);l3.play(t,66.3);l4.play(t,70.5);l5.play(t,70.5);
+      l1.play(t,58.9);l2.play(t,62.2);l2.node.scale.x=l2k*min(1,(2*x-.5)/6.4);l3.play(t,66.3);l4.play(t,70.5);l5.play(t,70.5);
       for(const b of bits){const u=t-b.at;b.m.visible=u>0;if(u>0){b.m.position.set(b.x,b.y-7*u*u,b.z+u*2.4);b.m.rotation.set(u*3*b.sp,u*2,0);}}
       if(t>65&&(t*60|0)%2===0)for(const sx of [-1,1])k.stage?.fx.burst([sx*8+(ran(t*7)-.5)*13,ran(t*3+sx)*50-10,Z+7],t,14,PK.DUST,{speed:1,dir:[0,-1,.3],spread:.5,life:2.2,size:.5,col:sx<0?[1,1,1]:[1,.85,.55],gain:.9});
     }};

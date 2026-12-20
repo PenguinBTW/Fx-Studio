@@ -55,6 +55,7 @@ class Door {
         d=.55*d+.45*id; edge=vec3(1.6,2.6,3.2); }
       else if(shape<5.5){ d=d; edge=vec3(3.2,2.9,2.2); width=.05; }                                   // 5 soft iris opening (flash)
       else if(shape<6.5){ d=vUv.y+.05*sin(p.x*9.+t*5.); edge=vec3(2.6,2.2,1.5); }                     // 6 rises from the floor (sand, water)
+      else if(shape>7.5){ fragColor=vec4(texture(old,vUv).rgb,1.-t); return; }                        // 8 plain dissolve for matched sets
       else { d=.5+.5*(p.x/aspect*2.)+.08*sin(vUv.y*14.); edge=vec3(2.8,2.4,1.8); }                    // 7 wind left to right
       float b=d-mix(-.08,1.1,t),line=1.-smoothstep(0.,width*2.,abs(b));
       vec2 uv=(vUv-.5)*(1.-.1*line-.05*t)+.5;

@@ -30,16 +30,16 @@ export function alone(k:Kit):Take{
   const sun=k.light(k.root,0xffb070,[0,Y+3,Z-7],60,16);
   const l1=k.lyric(k.root,2,['NOW IN THE MORNING','I SLEEP ALONE'],{font:2,fill:0xfff1d6,edge:0x3a2416,glow:.55,fit:8.4,lead:1.5,accent:{5:0xffb070,6:0xffb070}});
   l1.node.position.set(0,Y+2.7,Z+5.5);l1.node.rotation.y=PI;
-  const l2=k.lyric(k.root,3,['SWEEP THE STREETS','I USED TO OWN'],{font:3,fill:0xfff6dc,edge:0x4a2a12,glow:.6,fit:10,lead:1.55,depth:.3,accent:{0:0xffc24a,6:0xffc24a}});
-  l2.node.position.set(0,.06,19);l2.node.rotation.x=-PI/2;l2.node.rotation.z=PI;
+  const l2=k.lyric(k.root,3,['SWEEP THE STREETS','I USED TO OWN'],{font:3,fill:0xfff6dc,edge:0x4a2a12,glow:.6,fit:7.6,lead:1.55,depth:.3,accent:{0:0xffc24a,6:0xffc24a}});
+  l2.node.position.set(0,.06,25.2);l2.node.rotation.x=-PI/2;l2.node.rotation.z=PI;
   const view=track([
     [20.4, .5,Y+2.3,Z+.2,    0,Y+2.5,Z+5,      46,0],
     [22.6, -.3,Y+2.5,Z-2.4,  0,Y+2.7,Z+5,      46,0],
-    [24.0, 0,Y+2.6,Z-4.2,    0,Y+2.6,Z+5,      48,0],
-    [25.0, 0,Y+3,Z-9,        0,Y+2.4,Z,        52,0],
-    [26.1, 0,14,22,          0,5,28,           52,0],
-    [27.0, 0,12,18.5,        0,0,21.5,         50,0],
-    [28.1, 0,10.6,18.4,      0,0,21,           48,0]],.5);
+    [23.6, 0,Y+2.6,Z-4.2,    0,Y+2.6,Z+5,      48,0],
+    [24.3, 0,Y+3,Z-9,        0,Y+2.4,Z,        52,0],
+    [25.3, 0,14,22,          0,5,28,           52,0],
+    [26.2, 0,13.5,23,         0,0,26.6,         52,0],
+    [28.1, 0,12.4,23,       0,0,26.2,         50,0]],.5);
   return {door:1,look:t=>lerpLook(sky,noon,.25+.3*s(24,27,t)),lens:view,
     play(t){
       k.hasBroom(t>24.9);
@@ -47,7 +47,7 @@ export function alone(k:Kit):Take{
         const p=POSES.sit(t);p.head=[.3-.25*s(22.6,23.6,t),.0,0];p.body=[.2,0,0];p.armR=[-.55,0,.1];p.armL=[-.55,0,-.1];
         k.hero('old',t,[0,Y+.42,Z+2.3],p,PI,1,'open',false);
       }else k.hero('old',t,[1.6-.3*(t-25),0,25.5-.45*(t-25)],sweep(t),PI-.5,1,'open');
-      l1.play(t,25);l2.play(t,29);
+      l1.play(t,24.4);l2.play(t,29);
       sun.intensity=50+20*sin(t*.8);
       if(t>25&&(beat(t)%1)<.06)k.stage?.fx.burst([1.2,.2,24.4-.45*(t-25)],t,8,PK.PUFF,{speed:.8,dir:[-.6,.3,-.5],spread:.6,life:1.3,size:.25,col:[.8,.76,.7],gain:.5});
     }};
