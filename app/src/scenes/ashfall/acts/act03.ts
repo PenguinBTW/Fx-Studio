@@ -158,7 +158,14 @@ export default class Act03 extends AshStage {
     // ---- awnings: five stepped cloth sails over the street, each unrolls its word from the north bar on the sung word
     const { sails, poles, sailT, sfl } = awnings(); fl.push(...sfl);
     this.addGrid(poles, { light: { field: this.lf } });
-    this.addGrid(sails, { constLight: [15, 0], span: (x, y, z) => [sailT.get(key(x, y, z)) ?? 0, 1e7] });
+    // the camera dives through the last awning: the cloth tears open around its path just before it arrives
+    const TEAR = 44.6, torn = (x: number, z: number) => Math.hypot(x - 0.4, z - 189.2) < 3.6;
+    this.addGrid(sails, { constLight: [15, 0], span: (x, y, z) => [sailT.get(key(x, y, z)) ?? 0, torn(x, z) ? TEAR : 1e7] });
+    for (let x = -4; x <= 4; x++) for (let z = 185; z <= 194; z++) {
+      const id = sails.get(x, SAIL_Y, z); if (!id || !torn(x, z)) continue;
+      const dx = x - 0.4, dz = z - 189.2, d = Math.hypot(dx, dz) || 1, h = hash2(x, z, 77);
+      fl.push({ id, p0: [x + 0.5, SAIL_Y + 0.5, z + 0.5], p1: [x + 0.5 + dx / d * (5 + h * 5), SAIL_Y - 7 - h * 6, z + 0.5 + dz / d * (5 + h * 5)], t0: TEAR, t1: TEAR + 0.9 + h * 0.3, t2: TEAR + 0.9 + h * 0.3, path: PATH.Ballistic, sky: 15 });
+    }
     this.addFlights(fl);
 
     // ---- the cloud bank: block cumulus rolling south, GREY and CLOUDS push out of its face on their words
