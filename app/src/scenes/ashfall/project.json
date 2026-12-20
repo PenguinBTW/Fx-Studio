@@ -1,0 +1,27 @@
+{
+  "project": "ashfall",
+  "title": "Ashfall | Pompeii - Bastille",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "audio": "audio/song.mp3",
+  "audioOffset": 0,
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "ashfall/acts/act01",
+      "id": "a01",
+      "start": 0,
+      "end": 16.2
+    },
+    {
+      "scene": "ashfall/acts/tour",
+      "id": "tour",
+      "start": 16.2,
+      "end": 40.2
+    }
+  ],
+  "transitions": []
+}

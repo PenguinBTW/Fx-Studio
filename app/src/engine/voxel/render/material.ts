@@ -32,6 +32,12 @@ export class VoxelUniforms {
   uFlatAmb = { value: new THREE.Color(0, 0, 0) };
   /** world saturation (characters keep theirs: selective colour) */
   uWorldSat = { value: 1 };
+  /** memory ring: xyz centre, w radius (< 0 off). Inside the sphere the world keeps full colour, outside it follows uWorldSat. */
+  uMem = { value: new THREE.Vector4(0, 0, 0, -1) };
+  /** ring edge glow: rgb (HDR), w band width in blocks */
+  uMemEdge = { value: new THREE.Vector4(3, 2.1, 0.9, 2.5) };
+  /** tint multiplied into the world outside the ring (ash coat) */
+  uMemOut = { value: new THREE.Color(1, 1, 1) };
   uAtlas: { value: THREE.Texture }; uEmis: { value: THREE.Texture };
   constructor(atlas: VoxelAtlas) { this.uAtlas = { value: atlas.albedo }; this.uEmis = { value: atlas.emissive }; }
   /** Set wave slot i: origin, start (world time), amplitude, speed (blocks/s), width, decay per block. */
@@ -100,7 +106,7 @@ uniform sampler2DArray uAtlas; uniform sampler2DArray uEmis;
 uniform float uTime; uniform float uWT; uniform float uEmisGain; uniform float uAmbK; uniform float uMinLight; uniform float uFaceShade;
 uniform vec3 uBlockCol; uniform vec3 uFlatAmb;
 uniform sampler2D uTintMap; uniform vec4 uTintRect; uniform vec3 uTintGrass; uniform vec3 uTintFoliage; uniform vec3 uTintWater;
-uniform vec4 uClip; uniform float uWorldSat;
+uniform vec4 uClip; uniform float uWorldSat; uniform vec4 uMem; uniform vec4 uMemEdge; uniform vec3 uMemOut;
 varying vec3 vTex; varying vec4 vL; varying float vFlags; varying vec3 vWorldV; varying vec4 vTim; varying vec3 vNo;
 vec3 voxTint(int tk) {
   vec3 tc = tk == 1 ? uTintGrass : tk == 2 ? uTintFoliage : uTintWater;
@@ -160,7 +166,16 @@ reflectedLight.directSpecular *= smoothstep(0.3, 0.9, voxSky);
 `;
 
 export const SAT_FRAG = `#include <opaque_fragment>
-gl_FragColor.rgb = mix(vec3(dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722))), gl_FragColor.rgb, uWorldSat);`;
+{
+  float voxSat = uWorldSat; vec3 voxOut = vec3(1.0); float voxEdge = 0.0;
+  if (uMem.w >= 0.0) {
+    float md = distance(vWorldV, uMem.xyz) - uMem.w;
+    float mk = smoothstep(-uMemEdge.w, 0.0, md);
+    voxSat = mix(1.0, uWorldSat, mk); voxOut = mix(vec3(1.0), uMemOut, mk);
+    voxEdge = exp(-abs(md) / max(uMemEdge.w, 0.01)) * step(0.5, uMem.w);
+  }
+  gl_FragColor.rgb = mix(vec3(dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722))), gl_FragColor.rgb, voxSat) * voxOut + uMemEdge.rgb * voxEdge * (0.15 + dot(gl_FragColor.rgb, vec3(0.3333)));
+}`;
 
 export interface VoxMatOpts { pass: 0 | 1 | 2; ctr?: boolean; span?: boolean; tim?: boolean }
 export interface VoxMat { mat: THREE.Material; depth: THREE.MeshDepthMaterial }
