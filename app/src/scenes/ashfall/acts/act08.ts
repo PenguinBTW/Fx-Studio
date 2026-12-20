@@ -20,7 +20,8 @@ import { clamp, fbm2, hash2, lerp, smooth, type V3 } from '../../../engine/voxel
 import { buildVesper, cypress, olive, column, FORUM_Y, TEMPLE, WORKSHOP, AQ_Z } from '../world/vesper';
 import { MILO, WREN } from '../world/cast';
 
-const T0 = bar(53), T_END = bar(62), PI = Math.PI, TOP = 60;
+const T0 = bar(53), T_END = bar(62), PI = Math.PI;
+export const TOP = 60, SKY_ROOF = { y: TOP - 6, z: -122 }, SKY_TEMPLE = { x: -112, z: -78, y: TOP - 14 };
 const T_CLOSE = 103.28, T_BURST = 104.0, T_LAND = 105.3, SPD = 11.3, Z_LAND = 8, Z_EDGE = -96;
 const T_LEAP = T_LAND + (Z_LAND - Z_EDGE) / SPD, T_ROOF = 116.82, Z_ROOF = -122, ROOF_Y = TOP - 6, T_SHUD = 117.02;
 const T_SIDE = 105.9, T_FACE = 110.18, T_BACK = 112.72;
@@ -45,7 +46,7 @@ function kid(t: number): { p: V3; ref: V3; mode: number; u: number; dist: number
 }
 const shud = (t: number) => (t > T_SHUD ? Math.min(1, (t - T_SHUD) * 4) * (0.6 + 0.4 * Math.sin(t * 23)) : 0);
 
-function island(g: Grid, cx: number, cz: number, rx: number, rz: number, top: number, depth: number, seed: number, surf?: (x: number, z: number, d: number) => number) {
+export function island(g: Grid, cx: number, cz: number, rx: number, rz: number, top: number, depth: number, seed: number, surf?: (x: number, z: number, d: number) => number) {
   const grass = B.grass!, dirt = B.dirt!, stone = B.stone!, and = B.andesite!, moss = B.mossy_cobble!, leaf = B.oak_leaves!;
   for (let x = Math.floor(cx - rx - 3); x <= cx + rx + 3; x++) for (let z = Math.floor(cz - rz - 3); z <= cz + rz + 3; z++) {
     const d = Math.hypot((x - cx) / rx, (z - cz) / rz) + (fbm2(x * 0.13, z * 0.13, seed, 3) - 0.5) * 0.3; if (d > 1) continue;
@@ -56,7 +57,13 @@ function island(g: Grid, cx: number, cz: number, rx: number, rz: number, top: nu
 }
 
 export default class Act08 extends AshStage {
-  private milo!: VoxelCharacter; private wren!: VoxelCharacter; private doves!: Flock;
+  protected milo!: VoxelCharacter; protected wren!: VoxelCharacter; protected doves!: Flock;
+  /** act 9 hooks: when a sky / deck block crumbles away, extra geometry, and when the signs go */
+  protected skySpan?: (x: number, y: number, z: number, id: number) => [number, number] | null;
+  protected deckSpan?: (x: number, y: number, z: number, id: number) => [number, number] | null;
+  protected tOff = 1e7;
+  protected skyGrid!: Grid;
+  protected extra(_W: Grid) {}
   protected build() {
     this.look = GOLD;
     const V = (this.V = buildVesper()), W = new Grid('sky'), R = Math.round;
@@ -88,6 +95,11 @@ export default class Act08 extends AshStage {
       island(W, x, z, s, s * 0.8, y, s * 2.2, 40 + i); for (let k = 0; k < 3; k++) (k & 1 ? cypress : (g: Grid, a2: number, b2: number, c2: number) => olive(g, a2, b2, c2, i * 7 + k))(W, x + R((hash2(i, k, 78) - 0.5) * s), y + 1, z + R((hash2(i, k, 79) - 0.5) * s * 0.8), 7 + k * 2); }
 
     // ---- dressing on the route
+    for (let z = TI.z - 44; z <= TI.z + 44; z++) for (let y = 5; y <= TI.y; y++) for (let x = -96; x <= -84; x++) {
+      const q = hash2(x * 3 + y, z * 5 - y, 88), ragged = y < 9 + fbm2(z * 0.2, x * 0.2, 89, 2) * 8 && x > -90;
+      if (x <= -90) W.set(x, y, z, y === TI.y ? ((x + z) & 1 ? sand : dio) : x === -90 ? (q < 0.3 ? B.deepslate_tiles! : B.deepslate_bricks!) : B.deepslate!);
+      else if (!ragged && x - -90 <= 2 + fbm2(z * 0.15, y * 0.15, 90, 3) * 5) W.set(x, y, z, y === TI.y ? B.grass! : y > TI.y - 3 ? B.dirt! : q < 0.2 ? B.andesite! : q < 0.3 ? B.mossy_cobble! : B.stone!);
+    }
     for (const [x, z] of [[-11, -6], [11, -6], [-11, 6], [11, 6]] as const) column(W, x, z, TOP + 1, x < 0 ? 9 : 5 + ((z + 6) / 12) * 2);
     olive(W, -8, TOP + 1, 10, 3);
     const stall = (x0: number, z0: number, cloth: number, hgt: number) => {
@@ -107,8 +119,9 @@ export default class Act08 extends AshStage {
     // sign masts on the rooftop island
     for (const x of [-20, 20]) { for (let y = ROOF_Y - 8; y <= ROOF_Y + 34; y++) W.set(x, y, SIGN_Z, B.stripped_spruce_log!); W.set(x, ROOF_Y + 35, SIGN_Z, B.gold_block!); }
     for (let x = -19; x <= 19; x++) { W.set(x, ROOF_Y + 33, SIGN_Z, B.stripped_spruce_log!); W.set(x, ROOF_Y + 6, SIGN_Z, B.stripped_spruce_log!); }
+    this.extra(W); this.skyGrid = W;
     this.lf = LightField.fromGrids([W]);
-    this.addGrid(W, { light: { field: this.lf } });
+    this.addGrid(W, { light: { field: this.lf }, span: this.skySpan });
 
     // ---- the cloud deck: coarse white blocks far below the islands, with the hole the kids punch through it
     const cl = new Grid('deck'), CS = 9;
@@ -118,7 +131,7 @@ export default class Act08 extends AshStage {
       for (let k = 0; k <= h; k++) cl.set(x, k, z, B.white_concrete!);
     }
     const deck = this.addPiece(() => ({ p: [0, -24, 0], q: [0, 0, 0, 1], s: CS }));
-    this.addGrid(cl, { parent: deck.group, constLight: [15, 0], castShadow: false });
+    this.addGrid(cl, { parent: deck.group, constLight: [15, 0], castShadow: false, span: this.deckSpan });
 
     // ---- the banner of acts 4 and 5, whole again, unrolling a line per sung word between two rock spires
     const ban = new Grid('banner'), bt = new Map<string, number>(), txt = new Set<string>(), HW = 22;
@@ -128,18 +141,18 @@ export default class Act08 extends AshStage {
       ban.set(BAN_X, BAN_Y + y, z, txt.has(`${c},${y}`) ? B.white_wool! : Math.abs(c) === HW || y === 0 || y === 24 ? B.yellow_wool! : B.red_wool!);
       bt.set(`${BAN_Y + y},${z}`, BAN_LINES[li]![1] - 0.12 + (c + HW) * 0.007);
     }
-    this.addGrid(ban, { constLight: [15, 0], span: (_x, y, z) => [bt.get(`${y},${z}`)!, 1e7] });
+    this.addGrid(ban, { constLight: [15, 0], span: (_x, y, z) => [bt.get(`${y},${z}`)!, this.tOff] });
     const rope = new Grid('rope'); for (let z = BAN_Z - HW - 2; z <= BAN_Z + HW + 2; z++) rope.set(BAN_X, BAN_Y + 25, z, B.stripped_spruce_log!);
-    this.addGrid(rope, { constLight: [15, 0] });
+    this.addGrid(rope, { constLight: [15, 0], span: () => [-1, this.tOff] });
     BAN_LINES.forEach(([, tw], i) => { for (let k = 0; k < 6; k++) this.fx.burst([BAN_X + 2, BAN_Y + 20 - i * 8, BAN_Z + HW - k * 8], tw + k * 0.05, 6, PK.SPARK, { speed: 7, dir: [1, 0.3, 0], spread: 0.9, life: 0.9, size: 0.3, col: [1, 0.8, 0.4], gain: 5, jitter: 0.05 }); });
 
     // ---- BEEN HERE BEFORE: glowing words that slam onto the board over Milo's roof
     const board = new Grid('board'); for (let x = -19; x <= 19; x++) for (let y = ROOF_Y + 7; y <= ROOF_Y + 32; y++) board.set(x, y, SIGN_Z, (x + y) % 7 === 0 ? B.dark_oak_planks! : B.spruce_planks!);
-    this.addGrid(board, { constLight: [13, 0] });
+    this.addGrid(board, { constLight: [13, 0], span: () => [-1, this.tOff] });
     SIGN.forEach(([w, tw], i) => {
       const C = wordCells(w, 'block'), g = new Grid('w'), y = ROOF_Y + 24 - i * 8, x0 = -C.width / 2;
       for (const [c, r] of C.cells) g.set(c, r, 0, B.glowstone!);
-      const pc = this.addPiece((t) => { const u = backOut((t - tw + 0.16) / 0.3); return { p: [x0, y + (1 - clamp(u, 0, 1.3)) * 46, SIGN_Z + 1], q: [0, 0, 0, 1], s: 1 }; }, { visible: (t) => t > tw - 0.16 });
+      const pc = this.addPiece((t) => { const u = backOut((t - tw + 0.16) / 0.3); return { p: [x0, y + (1 - clamp(u, 0, 1.3)) * 46, SIGN_Z + 1], q: [0, 0, 0, 1], s: 1 }; }, { visible: (t) => t > tw - 0.16 && t < this.tOff });
       this.addGrid(g, { parent: pc.group, constLight: [15, 15], castShadow: false });
       for (let k = 0; k < 5; k++) this.fx.burst([x0 + (k / 4) * C.width, y + 3, SIGN_Z + 2], tw + 0.1, 8, PK.SPARK, { speed: 10, dir: [0, 0.2, 1], spread: 1, life: 0.8, size: 0.35, col: [1, 0.8, 0.35], gain: 6, jitter: 0.04 });
     });
