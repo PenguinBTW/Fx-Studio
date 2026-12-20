@@ -50,6 +50,7 @@ export function home(k:Kit):Take{
       if(t>=GO){p=sweep(t);pos=[mix(-1.7,.6,min(1,go*.5)),0,7.9-go*1.5];yaw=PI;}
       k.hasCrown(false);k.hasBroom(t<KNEEL||t>=GO);
       k.hero('old',t,pos,p,yaw,1,t>LIFT?'smile':'open');
+      if(t>=KNEEL&&t<LIFT+.5){const h0=k.at('old','armR'),w=s(KNEEL,KNEEL+.7,t)*(1-s(LIFT+.1,LIFT+.5,t));p.body=[.8*w,0,0];p.armR=[-1.1+.5*w,0,.1];pos=[pos[0]+(0-h0[0])*w,0,pos[2]+(7-h0[2])*w];k.hero('old',t,pos,p,yaw,1,'open');}
       // the crown: puddle -> hands -> rim of the pot
       const hand=k.at('old','armR'),cp:V3=t<LIFT?[0,.02,7]:put<1?[mix(mix(0,hand[0],carry),-2.6,put),mix(mix(.02,hand[1]+.1,carry),.45,put),mix(mix(7,hand[2],carry),8.2,put)]:[-2.6,.45,8.2];
       crown.position.set(...cp);crown.rotation.set(-.12*(1-carry),t>LIFT?.6*put:0,.22*(1-carry));

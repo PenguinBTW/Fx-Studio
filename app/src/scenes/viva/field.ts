@@ -47,6 +47,7 @@ export function explain(k:Kit):Take{
   const l=k.lyric(k.root,16,['FOR SOME REASON','I CAN\'T EXPLAIN'],{font:0,fill:0xffffff,edge:0x2a0c04,glow:1.1,depth:.3,fit:12,lead:1.5,accent:{5:0xffc24a}});l.node.position.set(pathX(-11)-5.5,fieldH(0,-11)+5.2,-20);
   k.stage?.fx.field(PK.FIREFLY,500,[60,8,80],[1,.85,.4],1.6,.09);
   const KZ=-11,KX=pathX(KZ),KY=fieldH(Math.round(KX),KZ);
+  const near=group(k.root);k.brick(near,0xffc04a,[0,0,0],[.34,.46,.34],2.6);k.brick(near,0x3a2a1c,[0,.3,0],[.4,.08,.4]);
   const view=track([
     [83.5, 4.4,4.6,-5.5,    0,8.6,-36,    48,0],
     [84.6, KX+1.6,KY+2.3,-6.0,   KX-1.4,KY+2.2,-11,   44,0],
@@ -56,7 +57,9 @@ export function explain(k:Kit):Take{
     play(t){
       for(const o of lan){const u=max(0,t-83.4-o.d*.4);o.g.position.set(o.x+.6*sin(t*.9+o.ph),fieldH(Math.round(o.x),Math.round(o.z))+1.2+u*o.v+.25*u*u,o.z-u*1.5);o.g.rotation.y=t*.4+o.ph;}
       const p=POSES.stand(t),sh=s(85.9,86.5,t)*(1-s(87.5,88,t)),turn=s(84.3,85.4,t);
-      p.armR=[-.5*sh,0,.9*sh];p.armL=[-.5*sh,0,-.9*sh];p.head=[mix(-.5,.1,turn),0,.12*sh];
+      const rc=s(84.7,85.3,t)*(1-s(85.8,86.3,t)),ru=max(0,t-85.25);
+      p.armR=[-.5*sh-2.5*rc,0,.9*sh+.15*rc];p.armL=[-.5*sh,0,-.9*sh];p.head=[mix(-.5,.1,turn)-.5*rc,0,.12*sh];
+      near.position.set(KX-.42+.25*ru,KY+2.55-1.1*(1-s(84.2,85.25,t))+ru*1.5+.6*ru*ru,KZ+.55-ru*.6);near.rotation.y=t*.6;
       k.hasCrown(true);k.hasBroom(false);
       k.hero('king',t,[KX,KY,KZ],p,mix(PI,.25,turn),1,sh>.5?'surprise':'open',true,.35);
       l.play(t,88.3);

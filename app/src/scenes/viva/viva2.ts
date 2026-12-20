@@ -27,6 +27,7 @@ export function viva2(k:Kit):Take{
   const l3=k.lyric(k.root,42,['NEVER AN','HONEST WORD'],{...st,fit:14,depth:.5,accent:{2:0xffd35a}});l3.node.position.set(0,G+7.6,SZ-9);
   const l4=k.lyric(k.root,43,['BUT THAT WAS WHEN','I RULED THE WORLD'],{...st,fit:50,depth:.8,edge:0x3a0c04,accent:{5:0xffd35a,7:0xffd35a}});l4.node.position.set(-7,G+17.5,-128);
   const TURN=215.2,BROOM=217.5;
+  k.light(k.root,0xffe2b0,[0,G+2.6,SZ+3.6],55,12);
   const view=track([
     [208.8, 0,3.2,-70.4,          0,7.8,GATE,          54,0],
     [210.6, 1.4,3,-80,           0,G+6,-109,          54,.01],
