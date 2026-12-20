@@ -45,7 +45,7 @@ export function viva2(k:Kit):Take{
       if(run){p.armR=[-2.7+.3*sin(beat(t)*PI),0,.5];p.armL=[-2.7-.3*sin(beat(t)*PI),0,-.5];}
       else if(t<TURN){p.head=[-.4,.5*s(213,213.6,t),0];p.armR=[-.2,0,.25];}
       else if(t<219){const take=s(BROOM-.5,BROOM,t);p.armR=[-1.3*take,0,.2];p.head=[.15*(1-take),0,0];}
-      k.hasCrown(false);k.hasBroom(t>=BROOM);
+      k.hasCrown(false);k.hasBroom(false,t>=BROOM);
       k.hero('king',t,[0,gy(0,z),z],p,PI-PI*turn,1.1,'smile',true,.6);
       const kidF=s(215.8,217.3,t),kzz=mix(SZ+9,SZ+1.4,kidF),q=kidF<1?POSES.run(beat(t)/2):POSES.cheer(t);if(kidF<1||t<BROOM){q.armR=[-1.5,0,0];}
       kid(t,[.5,gy(.5,kzz),kzz],q,PI,.62,'smile');
