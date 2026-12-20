@@ -41,6 +41,9 @@ export abstract class AshStage extends VoxelStage {
   V!: Vesper;
   lf!: LightField;
   farG = new THREE.Group();
+  /** film time at which this act's entry starts: every act authors in absolute song time */
+  protected t0 = 0;
+  override render(f: any, out: THREE.WebGLRenderTarget) { return super.render({ ...f, t: f.t + this.t0 }, out); }
   /** Mesh the city (whole or filtered) with a shared light field. */
   protected city(o: MeshOpts = {}, grid?: Grid) {
     this.V ??= buildVesper();

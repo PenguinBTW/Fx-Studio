@@ -17,10 +17,10 @@
       "end": 16.2
     },
     {
-      "scene": "ashfall/acts/tour",
-      "id": "tour",
+      "scene": "ashfall/acts/act02",
+      "id": "a02",
       "start": 16.2,
-      "end": 40.2
+      "end": 31.2
     }
   ],
   "transitions": []
