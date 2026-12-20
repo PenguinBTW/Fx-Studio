@@ -281,8 +281,8 @@ export class Kit {
     return {grid:g,width:v.width,height:v.height};
   }
   // A sung line as stacked rows of extruded words; each word pops on its onset. Width is fitted to `fit` units.
-  lyric(parent:Root,i:number,rows:string[],o:WordStyle&{gap?:number,accent?:Record<number,number>,fit?:number,lead?:number,hold?:number,skip?:number}={}){
-    const node=group(parent),times=cue(i).slice(o.skip??0),lead=o.lead??1.5;let n=0,widest=0;
+  lyric(parent:Root,i:number,rows:string[],o:WordStyle&{gap?:number,accent?:Record<number,number>,fit?:number,lead?:number,hold?:number,skip?:number,raw?:boolean}={}){
+    const node=group(parent),times=(o.raw?SCORE[i].w.map(w=>w[1] as number):cue(i)).slice(o.skip??0),lead=o.lead??1.5;let n=0,widest=0;
     const all:{h:Root,at:number}[]=[];
     const made=rows.map(r=>{
       const words=r.split(' '),acc:Record<number,number>={};

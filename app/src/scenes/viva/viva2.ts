@@ -24,7 +24,7 @@ export function viva2(k:Kit):Take{
   const st={font:0,fill:0xfff3cf,edge:0x5a1408,glow:1,depth:.3,lead:1.42};
   const l1=k.lyric(k.root,40,['FOR SOME REASON','I CAN\'T EXPLAIN'],{...st,fit:19,depth:.5,accent:{5:0xffd35a}});l1.node.position.set(0,G+8.2,-109);
   const l2=k.lyric(k.root,41,['I KNOW SAINT PETER','WON\'T CALL MY NAME'],{...st,fill:0xffffff,edge:0x18244e,fit:17,accent:{2:0xffd35a,3:0xffd35a}});l2.node.position.set(-6,G+13,-113);l2.node.rotation.y=.35;
-  const l3=k.lyric(k.root,42,['NEVER AN','HONEST WORD'],{...st,fit:14,depth:.5,accent:{2:0xffd35a}});l3.node.position.set(0,G+7.6,SZ-9);
+  const l3=k.lyric(k.root,42,['NEVER AN','HONEST WORD'],{...st,raw:true,fit:14,depth:.5,accent:{2:0xffd35a}});l3.node.position.set(0,G+7.6,SZ-9);
   const l4=k.lyric(k.root,43,['BUT THAT WAS WHEN','I RULED THE WORLD'],{...st,fit:50,depth:.8,edge:0x3a0c04,accent:{5:0xffd35a,7:0xffd35a}});l4.node.position.set(-7,G+17.5,-128);
   const TURN=215.2,BROOM=216.9;
   const view=track([
@@ -57,6 +57,6 @@ export function viva2(k:Kit):Take{
         a2=a+t*.5*ring,rr=mix(r,13+ran(i*3)*9,ring),x=cos(a2)*rr,zz=SZ+2+sin(a2)*rr*.9,y=G+mix(60+ran(i)*30,mix(13+ran(i*9)*16,3.2+ran(i*9)*4.5,ring)+.4*sin(t*1.4+i),d),near=Math.hypot(x-cp[0],y-cp[1],zz-cp[2])<6;
         const g=1.5+.5*hit(t);lan.put(i,[x,y,zz],near?0:[.42,.54,.42],[0xffb040,0xff8a3a,0xffd070,0xff6a4a][i%4],g);fl.put(i,[x,y-.32,zz],near?0:.18,0xfff3c0,2.2);}
       lan.done();fl.done();
-      l1.play(t,213.4);l2.play(t,216.2);l3.play(t,219.8);l4.play(t,225);
+      l1.play(t,213.4);l2.play(t,215.55);l3.play(t,219.8);l4.play(t,225);
     }};
 }
