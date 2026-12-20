@@ -21,15 +21,15 @@ const W_WALLS = 32.62, W_TUMBLE = 33.38;
 const SAIL_T = [35.28, 35.44, 35.94, 36.24, 36.34], SAIL_W = ['THE', 'CITY', 'THAT', 'WE', 'LOVE'], SAIL_Z = [141, 152, 163, 174, 185], SAIL_Y = 30, SAIL_HX = 12;
 const W_GREY = 39.32, W_CLOUDS = 39.92, T_DARK = 41.6;
 /** smoothed street height (top block y) along the avenue axis */
-const gy = (z: number) => { let s = 0; for (const d of [-1.5, -0.5, 0.5, 1.5]) s += ground(0, Math.round(z + d)); return s / 4; };
-const gr = (x: number, z: number) => ground(Math.round(x - 0.5), Math.round(z - 0.5));
+export const gy = (z: number) => { let s = 0; for (const d of [-1.5, -0.5, 0.5, 1.5]) s += ground(0, Math.round(z + d)); return s / 4; };
+export const gr = (x: number, z: number) => ground(Math.round(x - 0.5), Math.round(z - 0.5));
 
 // ---- the kids (pure tracks)
 const ZW = 141, Z_STOP = 198, V_RUN = 10;
 const runD = (t: number) => { const u = t - T_RUN, uc = (Z_STOP - ZW - 5) / V_RUN; if (u <= 0) return 0; if (u < uc) return V_RUN * u; const v = Math.min(1, (u - uc)); return V_RUN * uc + 10 * v - 5 * v * v; };
 const T_STOP = T_RUN + (Z_STOP - ZW - 5) / V_RUN + 1;
 const turnBack = (t: number) => smooth(T_STOP - 0.1, T_STOP + 0.5, t);
-function wrenAt(t: number): { pl: { p: V3; yaw: number }; pose: RigPose } {
+export function wrenAt(t: number): { pl: { p: V3; yaw: number }; pose: RigPose } {
   const z = ZW + runD(t), run = t > T_RUN && t < T_STOP;
   const kneel = smooth(31.75, 32.05, t) * (1 - smooth(32.45, 32.75, t)), turn = smooth(T_RUN - 0.2, T_RUN + 0.1, t);
   let P: RigPose = lerpPose(POSES.lookUp(t), POSES.kneel(t), kneel);
@@ -39,7 +39,7 @@ function wrenAt(t: number): { pl: { p: V3; yaw: number }; pose: RigPose } {
   if (t >= T_STOP) { P = lerpPose(POSES.stand(t), POSES.lookUp(t), turnBack(t)); }
   return { pl: { p: [0.6, gy(z) + 1, z], yaw: Math.PI * (1 - turn) + Math.PI * turnBack(t) }, pose: P };
 }
-function miloAt(t: number): { pl: { p: V3; yaw: number }; pose: RigPose } {
+export function miloAt(t: number): { pl: { p: V3; yaw: number }; pose: RigPose } {
   const u = clamp((t - T0) / (T_RUN - 0.1 - T0)), z0 = lerp(121, ZW - 0.3, u), z = t < T_RUN ? z0 : ZW - 0.3 + runD(t);
   let P = POSES.run((z - 100) / 2.2 + 0.5);
   if (u > 0.8 || t >= T_RUN) P.armR = [-0.3, 0, -0.5];
@@ -65,61 +65,88 @@ const shake = (t: number) => { let e = 0.5 * Math.exp(-Math.max(0, t - W_WALLS) 
 const frontZ = (t: number) => lerp(-240, 40, clamp((t - 38.4) / (T_END - 38.4)));
 const shadowZ = (t: number) => lerp(-420, 215, smooth(T_DARK, 45.25, t));
 
+/** The whole collapse as data (act 4 plays it backwards): vanish times per cell, rubble flights (p0 = home, p1 = rest), dust cues, toppling slabs. */
+export function collapse(g: Grid) {
+  const G = GATE;
+  const gone = new Map<number, number>(), key = (x: number, y: number, z: number) => ((x + 512) * 1024 + (y + 64)) * 1024 + (z + 512);
+  const home: V3[] = [], debris: Debris[] = [], nat: [number, number][] = [], dust: [V3, number, number][] = [];
+
+  // ---- the gate: five letter blocks topple south off the arch crown, left to right, then the arch gives way
+  const C = wordCells('WALLS', 'block'), lx = -Math.floor(C.width / 2), cuts = C.spans.map(([a], i) => i === 0 ? -99 : lx + a - 1), yc = G.y0 + G.crown;
+  const segOf = (x: number) => { let k = 0; for (let i = 1; i < cuts.length; i++) if (x >= cuts[i]!) k = i; return k; };
+  const segs = C.spans.map(() => new Grid('seg'));
+  for (let x = -G.hx; x <= G.hx; x++) for (let z = G.z0 - 1; z <= G.z1 + 1; z++) for (let y = ground(x, z) + 1; y <= G.y0 + G.top + 1; y++) {
+    const id = g.get(x, y, z); if (!id) continue;
+    if (y > yc) segs[segOf(x)]!.set(x, y, z, id);
+    else {
+      const stub = Math.abs(x) > G.arch && y <= G.y0 + 2 + hash2(x, z, 4) * 5; if (stub) continue;
+      const t = 34.25 + hash3(x, y, z) * 0.35 + (yc - y) * 0.012; gone.set(key(x, y, z), t);
+      home.push([x + 0.5, y + 0.5, z + 0.5]); debris.push({ id, p: [x + 0.5, y + 0.5, z + 0.5], q: [0, 0, 0, 1], t }); nat.push([x + 0.5, z + 0.5 + hash3(x, y, z + 2) * 4]);
+    }
+  }
+  const topples: { g: Grid; tp: Topple }[] = [];
+  segs.forEach((sg, i) => {
+    const b = sg.bounds(), cx = (b.min[0] + b.max[0] + 1) / 2, t0 = W_TUMBLE + i * 0.234;
+    const tp: Topple = { t0, pivot: [cx, yc + 1, G.z1 + 1], axis: [1, 0, 0], alpha: 9, omega0: 1.3, dropDelay: 0.3, drift: [(i - 2) * 0.5, 0, 2.2] };
+    tp.tStop = solveImpact(tp, samplePoints(sg, 11), gr);
+    IMPACTS.push(tp.tStop);
+    const P = topplePose(tp, tp.tStop);
+    sg.each((x, y, z, id) => {
+      gone.set(key(x, y, z), t0);
+      const p = poseApply(P, [x + 0.5, y + 0.5, z + 0.5]);
+      home.push([x + 0.5, y + 0.5, z + 0.5]); debris.push({ id, p, q: P.q, t: tp.tStop! + hash3(x, y, z) * 0.04 }); nat.push([p[0], p[2]]);
+    });
+    dust.push([[cx, gy(124) + 1, 124], tp.tStop, 18]);
+    topples.push({ g: sg, tp });
+  });
+
+  // ---- houses pancake behind the kids (bottom storey first), spilling into the street
+  for (const [x0, z0, x1, z1, tc] of FALLS) {
+    const side = x0 > 0 ? -1 : 1; IMPACTS.push(tc + 0.35);
+    for (let x = x0 - 3; x <= x1 + 3; x++) for (let z = z0 - 1; z <= z1 + 1; z++) { const y0 = ground(x, z);
+      for (let y = y0 + 1; y <= y0 + 30; y++) {
+        const id = g.get(x, y, z); if (!id) continue;
+        if (y <= y0 + 1 + hash2(x, z, 8) * 2.6 && hash2(x, z, 2) < 0.7) continue; // ragged stubs stay
+        if (x0 === 7 && z0 === 119 && y > 13 + hash2(x, z, 6) * 2.2) { gone.set(key(x, y, z), -1e6); continue; } // sightline to the S of WALLS
+        const t = tc + (y - y0) * 0.03 + hash3(x, y, z) * 0.22 + Math.abs(z - (z0 + z1) / 2) * 0.012; gone.set(key(x, y, z), t);
+        const h = hash3(x, z, y + 5), h2 = hash3(z, y, x + 9);
+        home.push([x + 0.5, y + 0.5, z + 0.5]); debris.push({ id, p: [x + 0.5, y + 0.5, z + 0.5], q: [0, 0, 0, 1], t }); nat.push([x + 0.5 + side * h * h * 9, z + 0.5 + (h2 - 0.5) * 5]);
+      } }
+    for (let i = 0; i < 9; i++) dust.push([[lerp(x0, x1, hash2(i, x0, 1)), ground(x0, z0) + 2, lerp(z0, z1, hash2(i, z0, 2))], tc + 0.15 + i * 0.05, 14]);
+  }
+  const inFall = (x: number, z: number) => FALLS.some(([x0, z0, x1, z1]) => x >= x0 - 6 && x <= x1 + 6 && z >= z0 - 4 && z <= z1 + 4);
+  const di = new Map<Debris, number>(); debris.forEach((d, i) => di.set(d, i));
+  const fl = rubbleFlights(debris, { ground: gr, radius: 14, seed: 5, tilt: 0.5, natural: (d) => nat[di.get(d)!]!,
+    capacity: (x, z) => (Math.abs(x) < 9 && z > G.z0 - 3 && z < G.z1 + 16) ? 1.5 + fbm2(x * 0.3, z * 0.3, 3, 2) * 3.5 : inFall(x, z) ? 1 + fbm2(x * 0.25, z * 0.25, 7, 2) * 4.5 : 0 });
+  return { gone, key, fl, dust, topples, home };
+}
+
+/** The five lyric awnings over the lower avenue: cloth grid, pole grid, per-cell unroll time and the unroll flights. */
+export function awnings() {
+  const sails = new Grid('sails'), sailT = new Map<number, number>(), poles = new Grid('poles'), sfl: Flight[] = [];
+  const key = (x: number, y: number, z: number) => ((x + 512) * 1024 + (y + 64)) * 1024 + (z + 512);
+  SAIL_W.forEach((word, i) => {
+    const Cw = wordCells(word, 'block'), rows = Cw.cells.map((c) => c[1]), r0 = Math.min(...rows), r1 = Math.max(...rows), depth = r1 - r0 + 5;
+    const z0 = SAIL_Z[i]!, yb = SAIL_Y, cloth = i % 2 ? B.cyan_wool! : B.red_wool!, ox = -Math.floor(Cw.width / 2);
+    const txt = new Set(Cw.cells.map(([c, r]) => `${ox + c},${2 + (r1 - r)}`));
+    const yAt = (_j: number) => yb;
+    for (let j = 0; j < depth; j++) for (let x = -SAIL_HX; x <= SAIL_HX; x++) {
+      const id = txt.has(`${x},${j}`) ? B.white_wool! : Math.abs(x) === SAIL_HX || j === 0 || j === depth - 1 ? B.yellow_wool! : cloth, y = yAt(j), z = z0 + j, t1 = SAIL_T[i]! + j * 0.045 + Math.abs(x) * 0.004;
+      sails.set(x, y, z, id); sailT.set(key(x, y, z), t1);
+      sfl.push({ id, p0: [x + 0.5, yAt(0) + 1.5, z0 + 0.5], p1: [x + 0.5, y + 0.5, z + 0.5], t0: SAIL_T[i]! - 0.05, t1, t2: t1, path: PATH.Ease, sky: 15 });
+    }
+    for (const x of [-SAIL_HX - 1, SAIL_HX + 1]) { if (i === 0) { poles.set(x, yAt(0) + 1, z0, B.stripped_spruce_log!); } if (i > 0) for (let y = gr(x, z0) + 1; y <= yAt(0) + 1; y++) poles.set(x, y, z0, B.stripped_spruce_log!); for (let y = gr(x, z0 + depth - 1) + 1; y <= yAt(depth - 1); y++) poles.set(x, y, z0 + depth - 1, B.stripped_spruce_log!); poles.set(x, yAt(0) + 2, z0, B.red_wool!); }
+    for (let x = -SAIL_HX; x <= SAIL_HX; x++) poles.set(x, yAt(0) + 1, z0, B.stripped_spruce_log!);
+  });
+  return { sails, poles, sailT, sfl, key };
+}
+
 export default class Act03 extends AshStage {
   private milo!: VoxelCharacter; private wren!: VoxelCharacter;
   protected build() {
     this.look = GOLD;
     const V = this.V = buildVesper(), g = V.g, G = GATE;
-    const gone = new Map<number, number>(), key = (x: number, y: number, z: number) => ((x + 512) * 1024 + (y + 64)) * 1024 + (z + 512);
-    const debris: Debris[] = [], nat: [number, number][] = [], dust: [V3, number, number][] = [];
-
-    // ---- the gate: five letter blocks topple south off the arch crown, left to right, then the arch gives way
-    const C = wordCells('WALLS', 'block'), lx = -Math.floor(C.width / 2), cuts = C.spans.map(([a], i) => i === 0 ? -99 : lx + a - 1), yc = G.y0 + G.crown;
-    const segOf = (x: number) => { let k = 0; for (let i = 1; i < cuts.length; i++) if (x >= cuts[i]!) k = i; return k; };
-    const segs = C.spans.map(() => new Grid('seg'));
-    for (let x = -G.hx; x <= G.hx; x++) for (let z = G.z0 - 1; z <= G.z1 + 1; z++) for (let y = ground(x, z) + 1; y <= G.y0 + G.top + 1; y++) {
-      const id = g.get(x, y, z); if (!id) continue;
-      if (y > yc) segs[segOf(x)]!.set(x, y, z, id);
-      else {
-        const stub = Math.abs(x) > G.arch && y <= G.y0 + 2 + hash2(x, z, 4) * 5; if (stub) continue;
-        const t = 34.25 + hash3(x, y, z) * 0.35 + (yc - y) * 0.012; gone.set(key(x, y, z), t);
-        debris.push({ id, p: [x + 0.5, y + 0.5, z + 0.5], q: [0, 0, 0, 1], t }); nat.push([x + 0.5, z + 0.5 + hash3(x, y, z + 2) * 4]);
-      }
-    }
-    const topples: { g: Grid; tp: Topple }[] = [];
-    segs.forEach((sg, i) => {
-      const b = sg.bounds(), cx = (b.min[0] + b.max[0] + 1) / 2, t0 = W_TUMBLE + i * 0.234;
-      const tp: Topple = { t0, pivot: [cx, yc + 1, G.z1 + 1], axis: [1, 0, 0], alpha: 9, omega0: 1.3, dropDelay: 0.3, drift: [(i - 2) * 0.5, 0, 2.2] };
-      tp.tStop = solveImpact(tp, samplePoints(sg, 11), gr);
-      IMPACTS.push(tp.tStop);
-      const P = topplePose(tp, tp.tStop);
-      sg.each((x, y, z, id) => {
-        gone.set(key(x, y, z), t0);
-        const p = poseApply(P, [x + 0.5, y + 0.5, z + 0.5]);
-        debris.push({ id, p, q: P.q, t: tp.tStop! + hash3(x, y, z) * 0.04 }); nat.push([p[0], p[2]]);
-      });
-      dust.push([[cx, gy(124) + 1, 124], tp.tStop, 18]);
-      topples.push({ g: sg, tp });
-    });
-
-    // ---- houses pancake behind the kids (bottom storey first), spilling into the street
-    for (const [x0, z0, x1, z1, tc] of FALLS) {
-      const side = x0 > 0 ? -1 : 1; IMPACTS.push(tc + 0.35);
-      for (let x = x0 - 3; x <= x1 + 3; x++) for (let z = z0 - 1; z <= z1 + 1; z++) { const y0 = ground(x, z);
-        for (let y = y0 + 1; y <= y0 + 30; y++) {
-          const id = g.get(x, y, z); if (!id) continue;
-          if (y <= y0 + 1 + hash2(x, z, 8) * 2.6 && hash2(x, z, 2) < 0.7) continue; // ragged stubs stay
-          if (x0 === 7 && z0 === 119 && y > 13 + hash2(x, z, 6) * 2.2) { gone.set(key(x, y, z), -1e6); continue; } // sightline to the S of WALLS
-          const t = tc + (y - y0) * 0.03 + hash3(x, y, z) * 0.22 + Math.abs(z - (z0 + z1) / 2) * 0.012; gone.set(key(x, y, z), t);
-          const h = hash3(x, z, y + 5), h2 = hash3(z, y, x + 9);
-          debris.push({ id, p: [x + 0.5, y + 0.5, z + 0.5], q: [0, 0, 0, 1], t }); nat.push([x + 0.5 + side * h * h * 9, z + 0.5 + (h2 - 0.5) * 5]);
-        } }
-      for (let i = 0; i < 9; i++) dust.push([[lerp(x0, x1, hash2(i, x0, 1)), ground(x0, z0) + 2, lerp(z0, z1, hash2(i, z0, 2))], tc + 0.15 + i * 0.05, 14]);
-    }
-    const inFall = (x: number, z: number) => FALLS.some(([x0, z0, x1, z1]) => x >= x0 - 6 && x <= x1 + 6 && z >= z0 - 4 && z <= z1 + 4);
-    const di = new Map<Debris, number>(); debris.forEach((d, i) => di.set(d, i));
-    const fl = rubbleFlights(debris, { ground: gr, radius: 14, seed: 5, tilt: 0.5, natural: (d) => nat[di.get(d)!]!,
-      capacity: (x, z) => (Math.abs(x) < 9 && z > G.z0 - 3 && z < G.z1 + 16) ? 1.5 + fbm2(x * 0.3, z * 0.3, 3, 2) * 3.5 : inFall(x, z) ? 1 + fbm2(x * 0.25, z * 0.25, 7, 2) * 4.5 : 0 });
+    const { gone, key, fl, dust, topples } = collapse(g);
     this.city({ span: (x, y, z) => { const t = gone.get(key(x, y, z)); return t === undefined ? null : [-1e7, t]; } });
     this.volcano();
     for (const f of fl) { f.sky = 15; }
@@ -129,20 +156,7 @@ export default class Act03 extends AshStage {
     });
 
     // ---- awnings: five stepped cloth sails over the street, each unrolls its word from the north bar on the sung word
-    const sails = new Grid('sails'), sailT = new Map<number, number>(), poles = new Grid('poles');
-    SAIL_W.forEach((word, i) => {
-      const Cw = wordCells(word, 'block'), rows = Cw.cells.map((c) => c[1]), r0 = Math.min(...rows), r1 = Math.max(...rows), depth = r1 - r0 + 5;
-      const z0 = SAIL_Z[i]!, yb = SAIL_Y, cloth = i % 2 ? B.cyan_wool! : B.red_wool!, ox = -Math.floor(Cw.width / 2);
-      const txt = new Set(Cw.cells.map(([c, r]) => `${ox + c},${2 + (r1 - r)}`));
-      const yAt = (_j: number) => yb;
-      for (let j = 0; j < depth; j++) for (let x = -SAIL_HX; x <= SAIL_HX; x++) {
-        const id = txt.has(`${x},${j}`) ? B.white_wool! : Math.abs(x) === SAIL_HX || j === 0 || j === depth - 1 ? B.yellow_wool! : cloth, y = yAt(j), z = z0 + j, t1 = SAIL_T[i]! + j * 0.045 + Math.abs(x) * 0.004;
-        sails.set(x, y, z, id); sailT.set(key(x, y, z), t1);
-        fl.push({ id, p0: [x + 0.5, yAt(0) + 1.5, z0 + 0.5], p1: [x + 0.5, y + 0.5, z + 0.5], t0: SAIL_T[i]! - 0.05, t1, t2: t1, path: PATH.Ease, sky: 15 });
-      }
-      for (const x of [-SAIL_HX - 1, SAIL_HX + 1]) { if (i === 0) { poles.set(x, yAt(0) + 1, z0, B.stripped_spruce_log!); } if (i > 0) for (let y = gr(x, z0) + 1; y <= yAt(0) + 1; y++) poles.set(x, y, z0, B.stripped_spruce_log!); for (let y = gr(x, z0 + depth - 1) + 1; y <= yAt(depth - 1); y++) poles.set(x, y, z0 + depth - 1, B.stripped_spruce_log!); poles.set(x, yAt(0) + 2, z0, B.red_wool!); }
-      for (let x = -SAIL_HX; x <= SAIL_HX; x++) poles.set(x, yAt(0) + 1, z0, B.stripped_spruce_log!);
-    });
+    const { sails, poles, sailT, sfl } = awnings(); fl.push(...sfl);
     this.addGrid(poles, { light: { field: this.lf } });
     this.addGrid(sails, { constLight: [15, 0], span: (x, y, z) => [sailT.get(key(x, y, z)) ?? 0, 1e7] });
     this.addFlights(fl);
