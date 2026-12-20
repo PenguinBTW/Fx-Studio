@@ -21,11 +21,11 @@ import { MILO, WREN } from '../world/cast';
 import { collapse, awnings, wrenAt, miloAt } from './act03';
 
 const T0 = bar(24), T_END = bar(33), TAU = Math.PI * 2;
-const T_EYES = 48.2, T_RING = 48.85, RING_V = 88, WZ = 198, T_SWAP = 50.35;
+const T_EYES = 48.66, T_RING = 49.4, RING_V = 88, WZ = 198, T_SWAP = 50.9;
 const ringT = (z: number) => T_RING + Math.abs(WZ - z) / RING_V;
-const LINE_T = [51.5, 52.4, 53.3], LINES = ['NOTHING', 'CHANGED', 'AT ALL'], BAN_Z = -33, BAN_TOP = 47;
+const LINE_T = [53.0, 53.44, 54.58], LINES = ['NOTHING', 'CHANGED', 'AT ALL'], BAN_Z = -33, BAN_TOP = 47;
 const LAN_T = [56.35, 56.75, 57.1], LAN_W = ['CLOSE', 'YOUR', 'EYES'], LAN_Y = [62, 53, 44], LAN_Z = 20;
-const DOOR_Z = [28, 8, -12], DOOR_W = ['BEEN', 'HERE', 'BEFORE'], DOOR_UP = [58.3, 58.6, 58.9], DOOR_OPEN = [60.0, 60.8, 61.6], HW = 18, DH = 24, FY = FORUM_Y + 1;
+const DOOR_Z = [28, 8, -12], DOOR_W = ['BEEN', 'HERE', 'BEFORE'], DOOR_UP = [58.3, 58.6, 58.9], DOOR_OPEN = [61.04, 61.62, 62.2], HW = 18, DH = 24, FY = FORUM_Y + 1;
 const T_GREY = DOOR_OPEN[2]!;
 /** the grey front that comes through the third door: everything north of it is ash again */
 const greyZ = (t: number) => lerp(-200, 200, clamp((t - T_GREY) / 0.6));
@@ -142,12 +142,12 @@ export default class Act04 extends AshStage {
     for (let i = 0; i < 60; i++) { const x = (hash2(i, 1, 5) - 0.5) * 34, y = 12 + hash2(i, 2, 5) * 24, z = 110 + hash2(i, 3, 5) * 30;
       this.fx.burst([x, y, z], ringT(z) + 0.5 + hash2(i, 4, 5) * 0.5, 5, PK.PUFF, { speed: 2, dir: [0, 1, 0], spread: 1, life: 1.2, size: 1.6, col: [1, 0.86, 0.6], gain: 0.9, jitter: 0.3 }); }
     for (let i = 0; i < 70; i++) { const x = (hash2(i, 1, 6) - 0.5) * 80, z = -30 + hash2(i, 2, 6) * 96;
-      this.fx.burst([x, FY + 22 + hash2(i, 3, 6) * 16, z], 50.6 + hash2(i, 4, 6) * 9, 14, PK.TRAIL, { speed: 2.6, dir: [0.3, -1, 0.1], spread: 0.6, life: 5, size: 0.16, col: [1, 0.55, 0.62], gain: 1.6, jitter: 0.6 }); }
+      this.fx.burst([x, FY + 22 + hash2(i, 3, 6) * 16, z], 51.2 + hash2(i, 4, 6) * 9, 14, PK.TRAIL, { speed: 2.6, dir: [0.3, -1, 0.1], spread: 0.6, life: 5, size: 0.16, col: [1, 0.55, 0.62], gain: 1.6, jitter: 0.6 }); }
     for (let i = 0; i < 40; i++) this.fx.burst([(hash2(i, 1, 7) - 0.5) * 60, FY + 4 + hash2(i, 2, 7) * 40, DOOR_Z[2]! - 2 - hash2(i, 3, 7) * 40], T_GREY + 0.1 + hash2(i, 4, 7) * 0.5, 8, PK.CLOUD, { speed: 3, dir: [0, 0.2, 1], spread: 0.8, life: 3, size: 2.2, col: [0.6, 0.6, 0.62], gain: 0.8, jitter: 0.5 });
   }
 
   protected override lookAt(t: number): Look {
-    const dusk = mixLook(GOLD, ASH, 0.72), k = smooth(T_RING, 50.6, t), g = smooth(T_GREY, T_GREY + 0.7, t);
+    const dusk = mixLook(GOLD, ASH, 0.72), k = smooth(T_RING, T_RING + 1.75, t), g = smooth(T_GREY, T_GREY + 0.7, t);
     const d = smooth(55.2, 56.2, t) * (1 - smooth(58.0, 58.7, t));
     return mixLook(mixLook(mixLook(dusk, GOLD, k), DUSK, d), ASH, g);
   }
@@ -168,7 +168,7 @@ export default class Act04 extends AshStage {
       this.wren.setFace(g > 0.5 ? 'open' : 'smile'); this.milo.setFace(g > 0.5 ? 'surprise' : 'smile');
     }
     this.crowd.update(t); this.crowd.group.visible = t > T_SWAP;
-    this.doves.update(t); this.doves.mesh.visible = t > 50.4 && t < T_GREY + 0.25;
+    this.doves.update(t); this.doves.mesh.visible = t > 50.95 && t < T_GREY + 0.25;
   }
   protected shot(t: number): Shot {
     // p = world position, l = [yaw (0 = looking north, PI = south), pitch, 0]
@@ -176,29 +176,29 @@ export default class Act04 extends AshStage {
       { t: T0, p: [0.75, 4.85, 195.4], l: [Math.PI, -0.04, 0], fov: 36 },
       { t: T_EYES, p: [0.72, 4.8, 195.95], l: [Math.PI, -0.03, 0], fov: 33 },
       { t: T_RING, p: [0.72, 4.8, 196.0], l: [Math.PI, -0.03, 0], fov: 33 },
-      { t: 49.3, p: [4.4, 6.5, 198.8], l: [Math.PI * 1.5, -0.3, 0], fov: 44 },
-      { t: 49.8, p: [1.3, 6.7, 204.6], l: [TAU, -0.02, 0], fov: 58 },
-      { t: 50.3, p: [0.4, 9, 190], l: [TAU, 0.04, 0], fov: 62 },
-      { t: 50.9, p: [0, 16, 126], l: [TAU, 0.05, 0], fov: 62 },
-      { t: 51.0, p: [0, 16.5, 113], l: [TAU, 0.06, 0], fov: 62 },
-      { t: 51.45, p: [0, 22, 72], l: [TAU, 0.08, 0], fov: 58 },
-      { t: 52.1, p: [0, 21, 32], l: [TAU, 0.1, 0], fov: 50 },
+      { t: 49.85, p: [4.4, 6.5, 198.8], l: [Math.PI * 1.5, -0.3, 0], fov: 44 },
+      { t: 50.35, p: [1.3, 6.7, 204.6], l: [TAU, -0.02, 0], fov: 58 },
+      { t: 50.85, p: [0.4, 9, 190], l: [TAU, 0.04, 0], fov: 62 },
+      { t: 52.0, p: [0, 16, 126], l: [TAU, 0.05, 0], fov: 62 },
+      { t: 51.55, p: [0, 16.5, 113], l: [TAU, 0.06, 0], fov: 62 },
+      { t: 52.0, p: [0, 22, 72], l: [TAU, 0.08, 0], fov: 58 },
+      { t: 52.65, p: [0, 21, 32], l: [TAU, 0.1, 0], fov: 50 },
       { t: 55.3, p: [0, 20, 24], l: [TAU, 0.11, 0], fov: 48 },
       { t: 56.2, p: [0, 18, 66], l: [TAU, 0.62, 0], fov: 46 },
       { t: 58.0, p: [0, 18, 67], l: [TAU, 0.63, 0], fov: 46 },
       { t: 58.55, p: [0, 24, 67.5], l: [TAU, 0.06, 0], fov: 48 },
       { t: DOOR_OPEN[0]!, p: [0, 24, 62], l: [TAU, 0.05, 0], fov: 50 },
-      { t: 60.4, p: [0, 24, 30], l: [TAU, 0.05, 0], fov: 62 },
+      { t: 61.36, p: [0, 24, 30], l: [TAU, 0.05, 0], fov: 62 },
       { t: DOOR_OPEN[1]!, p: [0, 24, 27], l: [TAU, 0.05, 0], fov: 62 },
-      { t: 61.2, p: [0, 24, 10], l: [TAU, 0.05, 0], fov: 62 },
+      { t: 61.94, p: [0, 24, 10], l: [TAU, 0.05, 0], fov: 62 },
       { t: T_GREY, p: [0, 24, 7], l: [TAU, 0.04, 0], fov: 62 },
-      { t: 62.0, p: [0, 22, -11], l: [TAU, 0, 0], fov: 54 },
+      { t: 62.55, p: [0, 22, -11], l: [TAU, 0, 0], fov: 54 },
       { t: T_END, p: [0, 17.6, -19], l: [TAU, -0.02, 0], fov: 40 },
       { t: T_END + 1, p: [0, 17.4, -20], l: [TAU, -0.02, 0], fov: 39 },
     ];
     const k = camTrack(K, t), [yaw, pitch] = k.l, p = k.p as V3;
     const l: V3 = [p[0] + Math.sin(yaw) * Math.cos(pitch) * 60, p[1] + Math.sin(pitch) * 60, p[2] - Math.cos(yaw) * Math.cos(pitch) * 60];
-    const close = t < T_RING + 0.2, end = t > 62.6;
+    const close = t < T_RING + 0.2, end = t > 62.8;
     return { p, l, fov: k.fov, shadowAt: [0, 12, clamp(p[2] - 35, -40, 175)], shadowExt: 120, aperture: close ? 1.4 : end ? 0.8 : 0, focus: close ? Math.hypot(p[0] - 0.6, p[2] - WZ) : end ? Math.hypot(p[1] - 16.6, p[2] - KID_Z) : undefined, far: 2500 };
   }
 }
