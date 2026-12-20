@@ -30,7 +30,7 @@ export function parade(k:Kit):Take{
     [42.0, 0,2.0,1.4,      0,2.3,0,     30,0]],.9);
   const kz=(t:number)=>-34+(t-27.6)*1.5;
   // a child slips out of the crowd and gives him a flower
-  const CH=(t:number)=>{const j=s(33.2,34.4,t),o=s(37.4,38.6,t);return [mix(4.2,1.25,j)+3.4*o,0,kz(t)+mix(3.5,.7,j)-1.5*o] as [number,number,number];};
+  const CH=(t:number)=>{const j=s(33.2,34.4,t),o=s(37.4,38.6,t);return [mix(4.2,.85,j)+3.4*o,0,kz(t)+mix(3.5,.7,j)-1.5*o] as [number,number,number];};
   k.crowd(k.root,[{p:[4.2,0,0],yaw:-PI/2,scale:.62}],t=>{const j=s(33.2,34.4,t),g=s(35.2,35.9,t),p=j<1?POSES.run(beat(t)):POSES.walk(beat(t)/2,.9);p.armL=[-2.9+1.6*s(36.6,37.3,t),0,-.2];p.head=[-.45*g,.5,0];return p;},[0x3a8aff,0xffd35a,0xf2ead6],t=>({p:CH(t),yaw:s(33.2,34.4,t)<1?-PI/2:.25,scale:.62}));
   const fl=group(k.root);k.brick(fl,0x3f8f3a,[0,-.16,0],[.05,.34,.05]);k.brick(fl,0xff4a5a,[0,.06,0],[.2,.2,.2],.6);k.brick(fl,0xffd35a,[0,.06,0],[.09,.24,.09],.9);
   return {door:2,look:t=>sky,
@@ -40,7 +40,7 @@ export function parade(k:Kit):Take{
       const see=s(34.2,35,t)*(1-s(38,38.8,t)),take=s(35.6,36.5,t);p.armR=[mix(p.armR[0],-2.7+.25*sin(t*7),w*(1-see)),0,.3*w];p.head=[-.1+.45*see,mix(.35*sin(t*.9),-.6,see),0];p.body=[.22*see*(1-s(37,38,t)),0,0];if(see>0)p.armL=[mix(p.armL[0],-1.25,see),0,-.35*see];
       k.hasCrown(true);k.hasBroom(false);
       k.hero('king',t,[0,0,z],p,0,1,'smile',true,.55);
-      {const c=CH(t),h=k.at('king','armL'),tk=s(36.2,36.7,t);fl.position.set(mix(c[0]+.22,h[0],tk),mix(1.42,h[1]+.12,tk),mix(c[2]+.12,h[2],tk));fl.visible=t>33.2;}
+      {const c=CH(t),h=k.at('king','armL'),tk=s(36.3,36.45,t);fl.position.set(mix(c[0]-.25,h[0],tk),mix(1.3,h[1]+.12,tk),mix(c[2]+.05,h[2],tk));fl.visible=t>33.2;}
       const b=floor(beat(t));
       if(beat(t)-b<.05)for(const sx of [-1,1])k.stage?.fx.burst([sx*5,11,z+2+ran(b)*8],t,70,PK.BIT,{speed:5,dir:[-sx*.6,.6,0],spread:1,life:2.4,size:.16,
         col:[[1,.25,.3],[1,.85,.2],[.3,.7,1],[1,1,1]][b%4] as [number,number,number],gain:1.5});
