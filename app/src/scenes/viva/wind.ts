@@ -1,7 +1,7 @@
 // 98.3-110.5 storm (riff): the globe is in the old man's hands; the wind rises and carries the lens to the palace.
 // 110.1-117.6 wind: "It was a wicked and wild wind / Blew down the doors to let me in".
 import * as T from 'three';
-import {B,Grid,POSES,PK,Kit,group,track,storm as grey,dawn,noon,lerpLook,beat,hit,sin,cos,s,mix,clamp,abs,floor,ran,max,min,PI,cue,type Take,type V3,type Root} from './kit';
+import {B,Grid,POSES,PK,Kit,group,track,storm as grey,night,dawn,noon,lerpLook,beat,hit,sin,cos,s,mix,clamp,abs,floor,ran,max,min,PI,cue,type Take,type V3,type Root} from './kit';
 import {town,castle} from './sets';
 import {globe} from './world';
 import {nave} from './mirror';
@@ -77,6 +77,7 @@ export function wind(k:Kit):Take{
   const flags=[-13,-9,9,13].map((x,i)=>{const f=group(k.root,x,22,13.8);const c=group(f);k.brick(c,i%2?0xb3161f:0xd9a520,[0,-2.6,.2],[2.2,5.2,.08]);return c;});
   const bolt=k.light(k.root,0xcfe0ff,[0,30,40],0,300);
   for(const z of [0,-20,-40])k.light(k.root,0xffb060,[0,8,z],40,26);
+  const DARK={...lerpLook(grey,night,.62),fogDensity:.008};for(const x of [-13,-9,9,13])k.light(k.root,0xffa040,[x,8,16],60,22);
   const BURST=cue(21)[7]+.02,FL=[110.55,112.3,114.03,BURST];
   const view=track([
     [110.0, 0,4.4,62,       0,9,13,        52,0],
@@ -87,7 +88,7 @@ export function wind(k:Kit):Take{
     [BURST+.1, 0,5.4,19,    0,6.6,0,       50,0],
     [BURST+.55, 0,5.6,2,    0,7,-40,       62,.03],
     [117.7, 0,5.6,-12,      0,8,-60,       58,0]],.8);
-  return {door:6,look:t=>{const f=FL.reduce((a,x)=>max(a,t>x?Math.exp(-(t-x)*8):0),0);return lerpLook(t>BURST+.5?{...grey,fogDensity:.004}:grey,noon,f*.6);},lens:view,
+  return {door:6,look:t=>{const f=FL.reduce((a,x)=>max(a,t>x?Math.exp(-(t-x)*8):0),0);return lerpLook(t>BURST+.5?{...grey,fogDensity:.004}:DARK,noon,f*.75);},lens:view,
     play(t){
       const f=max(0,t-BURST),ramp=s(110,BURST,t);
       for(const d of leaves){const j=ramp*ramp*.07*hit(t,3)+.012*ramp*sin(t*47+d.sx);d.hinge.rotation.y=d.sx*(j+min(2.2,f*9));
