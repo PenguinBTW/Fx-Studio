@@ -80,9 +80,9 @@ export const BLUE: Look = {
   ...ASH,
   zenith: [0.035, 0.055, 0.13], mid: [0.1, 0.15, 0.3], horizon: [0.42, 0.5, 0.72], glow: [0.5, 0.52, 0.7], ground: [0.08, 0.09, 0.13],
   sunDir: [0.05, -0.06, -1], sunDisc: [0, 0, 0], halo: [0.35, 0.4, 0.6],
-  light: [0.95, 1.1, 1.6], lightDir: [0.04, 0.27, -1],
-  hemiSky: [0.3, 0.4, 0.74], hemiGround: [0.13, 0.15, 0.22], hemi: 1.0,
-  fog: [0.15, 0.2, 0.34], fogDensity: 0.0075, cloud: [0.24, 0.28, 0.42], cloudShade: [0.07, 0.09, 0.16], clouds: 1, cloudCover: 0.6, rays: 0,
+  light: [1.7, 1.95, 2.8], lightDir: [0.04, 0.27, -1],
+  hemiSky: [0.3, 0.4, 0.74], hemiGround: [0.13, 0.15, 0.22], hemi: 0.62,
+  fog: [0.15, 0.2, 0.34], fogDensity: 0.005, cloud: [0.24, 0.28, 0.42], cloudShade: [0.07, 0.09, 0.16], clouds: 1, cloudCover: 0.6, rays: 0,
   minLight: 0.1,
   post: { ...ASH.post, bloom: 0.75, bloomThreshold: 0.9, vignette: 0.55, grade: { lift: [0.0, 0.004, 0.016], gamma: [0.97, 0.99, 1.03], gain: [0.95, 1.0, 1.1], saturation: 0.9 } as any },
 };
@@ -164,7 +164,7 @@ export default class Act10 extends AshStage {
     this.lf = LightField.fromGrids([g, P.words]);
     this.addGrid(g, { light: { field: this.lf }, span: (x, y, z) => { const t = P.shadow.get(`${x},${z}`); return t !== undefined && y === ashH(x, z) ? [-1, t] : [-1, this.groundEnd(x, y, z)]; } });
     this.addGrid(dark, { constLight: [9, 0], castShadow: false, span: (x, _y, z) => [P.shadow.get(`${x},${z}`)!, this.darkEnd(x, z)] });
-    this.addGrid(P.words, { light: { field: this.lf }, span: (x, _y, z) => [P.wT.get(`${x},${z}`)!, 1e7] });
+    this.addGrid(P.words, { constLight: [15, 7], span: (x, _y, z) => [P.wT.get(`${x},${z}`)!, 1e7] });
     for (const [k, t] of P.wT) { const [x, z] = k.split(',').map(Number) as [number, number]; if (hash2(x, z, 440) > 0.07) continue; this.fx.burst([x + 0.5, 1.6, z + 0.5], t, 4, PK.PUFF, { speed: 2.4, dir: [0.4, 1, 0], spread: 0.8, life: 1.5, size: 1.0, col: [0.5, 0.55, 0.66], gain: 0.4, jitter: 0.3 }); }
 
     // ---- THE RUBBLE: a fallen slab of wall leaning out of the pile, the words still on it
@@ -240,7 +240,7 @@ export default class Act10 extends AshStage {
     let p: V3, l: V3, fov: number, sAt: V3 = [0, 1, 0], sExt = 70;
     if (t < T_CUT1) {       // 1: from the landing, crane up and back until the plain is a page
       const u = smooth(T0 + 0.3, 135.6, t), d = (t - T0) * 0.5;
-      p = mix([-0.2, 1.7, -9.5], [0, 42 + d, -22 - d], u); l = mix([0, 1.2, 0], [0, 0, 21], smooth(T0 + 0.3, 134.8, t)); fov = lerp(50, 60, u); sAt = [0, 1, 10]; sExt = 90;
+      p = mix([-0.2, 1.7, -9.5], [0, 31 + d * 0.6, -17 - d * 0.6], u); l = mix([0, 1.2, 0], [0, 0, 21], smooth(T0 + 0.3, 134.8, t)); fov = lerp(50, 60, u); sAt = [0, 1, 10]; sExt = 90;
     } else if (t < T_CUT2) { // 2: Milo, small, walking to the pile and its slab
       const u = (t - T_CUT1) / (T_CUT2 - T_CUT1), m = miloAt(t).pl.p;
       p = [m[0] + 10 - u * 1.2, 2.3, m[2] + 11 - u * 0.8]; l = [lerp(m[0], PILE.x + 6, 0.75), 5.6, lerp(m[2], PILE.z + 6, 0.75)]; fov = 42; sAt = [PILE.x + 6, 1, PILE.z + 6]; sExt = 50;
