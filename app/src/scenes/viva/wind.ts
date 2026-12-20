@@ -97,7 +97,7 @@ export function wind(k:Kit):Take{
       l1.play(t,115.4);dl.play(t,200);dr.play(t,200);
       l1.node.position.x=.12*sin(t*31)*ramp;l1.node.rotation.z=.012*sin(t*23)*ramp;
       const fl=FL.reduce((a,x)=>max(a,t>x?Math.exp(-(t-x)*8):0),0);bolt.intensity=fl*2600;
-      if(abs(t-BURST)<.009)k.spark([0,6,13.5],t,2.4,[1,.85,.6],200);
+      if(abs(t-BURST)<.009)k.burst([0,6,13.5],t,110,PK.SPARK,{speed:10,life:.6,size:.07,col:[1,.85,.6],gain:3.4});
       const p=POSES.sit(t);p.head=[-.2,0,0];k.hasCrown(true);k.hasBroom(false);k.hero('king',t,[0,1.2,-58],p,0,1.2,'surprise',false,.3);
     }};
 }

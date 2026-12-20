@@ -60,7 +60,7 @@ export function rise(k:Kit):Take{
         lan.put(i,[x,y,z],[sz,sz*1.25,sz],l.c,g*(out?1:1.1));flame.put(i,[x,y-sz*.7,z],sz*.4,0xfff3c0,2.2);});
       lan.done();flame.done();
       top.set((x,z)=>.5*sin(x*.13+t*1.2)+.4*sin(z*.17-t*.9)+(t>SURF?1.4*Math.exp(-(t-SURF)*1.6)*sin(Math.hypot(x,z+10)*.7-(t-SURF)*7)*Math.exp(-Math.hypot(x,z+10)*.06):0),-3,(x,z,h)=>col(.5+h*.5,max(0,h-.55)*1.4));
-      if(abs(t-SURF)<.009)k.spark([0,.5,0],t,3,[.8,.95,1],260);
+      if(abs(t-SURF)<.009)k.spark([0,-.5,0],t,1.5,[.8,.95,1],130);
       held.forEach((g,i)=>{const up=max(0,t-(188+i*.07));g.position.y=at[i].p[1]+2.2+up*up*.8;g.position.x=at[i].p[0]-.4+sin(up+i)*.4;g.visible=up<9;});
       beam.rotation.y=t*.5;
     }};

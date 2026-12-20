@@ -42,7 +42,7 @@ export function parade(k:Kit):Take{
       k.hero('king',t,[0,0,z],p,0,1,'smile',true,.55);
       {const c=CH(t),h=k.at('king','armL'),tk=s(36.3,36.45,t);fl.position.set(mix(c[0]-.25,h[0],tk),mix(1.3,h[1]+.12,tk),mix(c[2]+.05,h[2],tk));fl.visible=t>33.2;}
       const b=floor(beat(t));
-      if(beat(t)-b<.05)for(const sx of [-1,1])k.burst([sx*5,11,z+2+ran(b)*8],t,34,PK.BIT,{speed:5,dir:[-sx*.6,.6,0],spread:1,life:2.4,size:.16,
+      if(beat(t)-b<.05)for(const sx of [-1,1])k.burst([sx*5,11,z+2+ran(b)*8],t,34,PK.BIT,{speed:5,dir:[-sx*.6,.6,0],spread:1,life:2.4,size:.09,
         col:[[1,.25,.3],[1,.85,.2],[.3,.7,1],[1,1,1]][b%4] as [number,number,number],gain:1.5});
     }};
 }

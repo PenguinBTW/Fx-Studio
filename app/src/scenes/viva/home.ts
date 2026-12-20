@@ -56,7 +56,7 @@ export function home(k:Kit):Take{
       const hand=k.at('old','armR'),cp:V3=t<LIFT?[0,.02,7]:put<1?[mix(mix(0,hand[0],carry),-2.6,put),mix(mix(.02,hand[1]+.1,carry),.45,put),mix(mix(7,hand[2],carry),8.2,put)]:[-2.6,.45,8.2];
       crown.position.set(...cp);crown.rotation.set(-.12*(1-carry),t>LIFT?.6*put:0,.22*(1-carry));
       const b=s(BLOOM,BLOOM+.5,t),e=b<1?b*(1+1.6*(1-b)):1;flower.scale.set(e,e,e);flower.visible=t>=BLOOM;flower.rotation.z=.06*sin(t*1.3);
-      if(abs(t-BLOOM)<.009)k.spark([-2.6,1.4,8.2],t,.8,[1,.8,.3],90);
+      if(abs(t-BLOOM)<.009)k.spark([-2.6,1.4,8.2],t,.5,[1,.8,.3],45);
       // the child runs by wearing a paper crown and waves
       const kzz=mix(20,-30,clamp((t-231)/8)),q=POSES.run(beat(t)/2);if(abs(kzz-8)<4)q.armR=[-2.8,0,.4+.3*sin(t*12)];
       kid(t,[2.2,0,kzz],q,PI,.62,'smile');paper.position.set(2.2,.62*2+.02,kzz);paper.visible=t>231&&t<239;
