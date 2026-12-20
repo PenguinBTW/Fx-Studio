@@ -33,7 +33,7 @@ export function viva1(k:Kit):Take{
   // cheering lines on both pavements
   cheerers(k,0);
   // bunting
-  const bunt=new Swarm(k.root,13*11);for(let j=0;j<11;j++)for(let i=0;i<13;i++){const x=(i-6)*.95,z=2-j*8.2+3,y=11.2+1.6*abs(x/6)**2;bunt.put(j*13+i,[x,y,z],[.5,.6,.06],[0xff3a4a,0xffc93c,0x3a8aff,0x3ad07a,0xffffff][(i+j)%5],1);}bunt.done();
+  const bunt=new Swarm(k.root,13*11);for(let j=0;j<11;j++)for(let i=0;i<13;i++){const x=(i-6)*.95,z=2-j*8.2+3,y=11.2+1.6*abs(x/6)**2;bunt.put(j*13+i,[x,y,z],j===6||j===7?0:[.5,.6,.06],[0xff3a4a,0xffc93c,0x3a8aff,0x3ad07a,0xffffff][(i+j)%5],1);}bunt.done();
   const conf=new Swarm(k.root,420);
   // cavalry overtakes him
   const riders=Array.from({length:8},(_,i)=>{const h=horse(k,k.root,[0x6b4226,0x2a1a10,0xe9e2d2,0x8a5a36][i%4],i%2?0xb3161f:0xf2ead6);h.root.rotation.y=PI;h.root.scale.setScalar(1.15);return {h,x:(i%2?1:-1)*(1.9+.3*ran(i)),lag:i*2.6};});
@@ -55,7 +55,7 @@ export function viva1(k:Kit):Take{
   const c=cue(38),at=[c[2],c[4],c[6]];
   const view=track([
     [195.4, 1.3,1.9,12.6, 0,3.6,-12, 46,0],
-    [197.2, 0.8,4.4,6, 0,7.6,-12, 52,0],
+    [197.2, 0.8,3.4,6, 0,5.4,-12, 52,0],
     [198.8, -0.8,4.8,-3.5, 0,7.8,-12, 52,0],
     [199.6, 0,4.7,-8.5, 0,7,-33, 52,0],
     [200.5, 0.8,4.6,-13.5, 0,7.4,-33, 52,0],

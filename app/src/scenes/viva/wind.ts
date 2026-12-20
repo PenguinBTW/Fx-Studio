@@ -88,7 +88,7 @@ export function wind(k:Kit):Take{
     [BURST+.1, 0,5.4,19,    0,6.6,0,       50,0],
     [BURST+.55, 0,5.6,2,    0,7,-40,       62,.03],
     [117.7, 0,5.6,-12,      0,8,-60,       58,0]],.8);
-  return {door:6,look:t=>{const f=FL.reduce((a,x)=>max(a,t>x?Math.exp(-(t-x)*8):0),0);return lerpLook(t>BURST+.5?{...grey,fogDensity:.004}:DARK,noon,f*.75);},lens:view,
+  return {door:6,look:t=>{const f=FL.reduce((a,x)=>max(a,t>x?Math.exp(-(t-x)*8):0),0);return lerpLook(t>BURST+.5?{...grey,fogDensity:.004}:DARK,noon,f*.35);},lens:view,
     play(t){
       const f=max(0,t-BURST),ramp=s(110,BURST,t);
       for(const d of leaves){const j=ramp*ramp*.07*hit(t,3)+.012*ramp*sin(t*47+d.sx);d.hinge.rotation.y=d.sx*(j+min(2.2,f*9));
@@ -96,7 +96,7 @@ export function wind(k:Kit):Take{
       blow(t,.6+.8*ramp,10);flags.forEach((c,i)=>{c.rotation.x=-1.1+.4*sin(t*11+i*1.9);});
       l1.play(t,115.4);dl.play(t,200);dr.play(t,200);
       l1.node.position.x=.12*sin(t*31)*ramp;l1.node.rotation.z=.012*sin(t*23)*ramp;
-      const fl=FL.reduce((a,x)=>max(a,t>x?Math.exp(-(t-x)*8):0),0);bolt.intensity=fl*7000;
+      const fl=FL.reduce((a,x)=>max(a,t>x?Math.exp(-(t-x)*8):0),0);bolt.intensity=fl*2600;
       if(abs(t-BURST)<.009)k.spark([0,6,13.5],t,2.4,[1,.85,.6],200);
       const p=POSES.sit(t);p.head=[-.2,0,0];k.hasCrown(true);k.hasBroom(false);k.hero('king',t,[0,1.2,-58],p,0,1.2,'surprise',false,.3);
     }};

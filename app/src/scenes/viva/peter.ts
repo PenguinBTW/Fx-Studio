@@ -32,7 +32,7 @@ export function peter(k:Kit):Take{
   const keeper=k.actor({skin:0xf2c8a0,hair:0xf4f4f0,hair2:0xdcdcd4,top:0xf6f1e4,top2:0xd9c98a,tee:0xffffff,bottom:0xf6f1e4,shoes:0xd9a520,socks:0xf6f1e4,eyes:0x5a7a9a},9);
   const book=group(k.root);k.brick(book,0x7a2a1a,[0,0,0],[.9,.14,.66]);k.brick(book,0xfff8e6,[0,.08,0],[.8,.06,.58],.5);k.brick(book,0xffc93c,[0,0,.34],[.9,.16,.04],.6);
   const halo=k.brick(k.root,0xffe27a,[0,0,0],[.8,.08,.8],2);
-  const l1=k.lyric(k.root,32,['FOR SOME REASON','I CAN\'T EXPLAIN'],{font:0,fill:0x1c2850,edge:0xd9a520,glow:0,depth:.3,fit:10,lead:1.5,accent:{5:0xffd35a}});l1.node.position.set(-3.2,18.2,-29);l1.node.rotation.y=.5;
+  const l1=k.lyric(k.root,32,['FOR SOME REASON','I CAN\'T EXPLAIN'],{font:0,fill:0xffffff,edge:0x18244e,glow:.5,depth:.3,fit:10,lead:1.5,accent:{5:0xb3161f}});l1.node.position.set(-3.2,18.2,-29);l1.node.rotation.y=.5;
   const l2=k.lyric(k.root,33,['I KNOW SAINT PETER','WON\'T CALL MY NAME'],{font:0,fill:0xfff3cf,edge:0x0a1030,glow:.6,depth:.3,fit:13,lead:1.5,accent:{2:0xffd35a,3:0xffd35a}});l2.node.position.set(0,Y+10.4,Z+2.7);
   k.stage?.fx.field(PK.PETAL,500,[40,30,70],[1,1,.9],1,.1);
   const c33=cue(33),SHUT=c33[4]-.1;
