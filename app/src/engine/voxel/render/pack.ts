@@ -15,6 +15,11 @@ export const PACK_ALIAS: Record<string, string> = {
   quartz_bricks: 'quartz_bricks', chiseled_bricks: 'chiseled_stone_bricks', polished_deepslate: 'polished_deepslate', barrel_side: 'barrel_side', barrel_top: 'barrel_top',
 };
 const FULL_EMISSIVE = new Set(['glowstone', 'sea_lantern', 'shroomlight', 'lava_still', 'nether_portal', 'jack_o_lantern', 'redstone_lamp_on', 'ochre_froglight_side', 'verdant_froglight_side', 'pearlescent_froglight_side']);
+/** vanilla ships these greyscale (biome-tinted in game): bake a foliage colour into the tile. */
+const GREY_TINT: Record<string, [number, number, number]> = {
+  oak_leaves: [0.36, 0.66, 0.2], spruce_leaves: [0.36, 0.6, 0.3], birch_leaves: [0.5, 0.65, 0.33], jungle_leaves: [0.3, 0.75, 0.16], acacia_leaves: [0.5, 0.66, 0.2],
+  dark_oak_leaves: [0.28, 0.56, 0.16], mangrove_leaves: [0.42, 0.66, 0.14], lily_pad: [0.13, 0.5, 0.19],
+};
 const tryNames = (n: string) => [PACK_ALIAS[n], n, n.replace(/_glass$/, '_stained_glass'), n.replace(/^(\w+)_tulip$/, '$1_tulip'), n.replace(/_top$/, ''), n + '_side'].filter(Boolean) as string[];
 
 export interface PackStats { replaced: number; total: number }
@@ -36,6 +41,7 @@ export async function applyPack(albedo: Uint8Array, emis: Uint8Array, base = 'mc
         c.clearRect(0, 0, TS, TS); c.drawImage(bmp, 0, src * TS, TS, TS, 0, 0, TS, TS);
         const px = c.getImageData(0, 0, TS, TS).data, off = (s.layer + f) * TS * TS * 4;
         const hadEm = (() => { for (let i = 3; i < TS * TS * 4; i += 4) if (emis[off + i]) return true; return false; })();
+        const gt = GREY_TINT[vn]; if (gt && px[0] === px[1] && px[1] === px[2]) for (let i = 0; i < TS * TS * 4; i += 4) { px[i] = px[i]! * gt[0]; px[i + 1] = px[i + 1]! * gt[1]; px[i + 2] = px[i + 2]! * gt[2]; }
         for (let i = 0; i < TS * TS * 4; i++) albedo[off + i] = px[i]!;
         if (vn === 'grass_block_side' && overlay) for (let i = 0; i < TS * TS; i++) { const a = overlay[i * 4 + 3]! / 255; if (a < 0.5) continue; for (let k = 0; k < 3; k++) albedo[off + i * 4 + k] = Math.min(255, overlay[i * 4 + k]! * [0.55, 0.78, 0.33][k]!); }
         bleed(albedo.subarray(off, off + TS * TS * 4));

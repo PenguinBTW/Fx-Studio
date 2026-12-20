@@ -1,0 +1,93 @@
+{
+  "project": "ashfall",
+  "title": "Ashfall | Pompeii - Bastille",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "audio": "audio/song.mp3",
+  "audioOffset": 0,
+  "trimToTimeline": true,
+  "entries": [
+    {
+      "scene": "ashfall/acts/act01",
+      "id": "a01",
+      "start": 0,
+      "end": 16.2
+    },
+    {
+      "scene": "ashfall/acts/act02",
+      "id": "a02",
+      "start": 16.2,
+      "end": 31.2
+    },
+    {
+      "scene": "ashfall/acts/act03",
+      "id": "a03",
+      "start": 31.2,
+      "end": 46.2
+    },
+    {
+      "scene": "ashfall/acts/act04",
+      "id": "a04",
+      "start": 46.2,
+      "end": 63.1
+    },
+    {
+      "scene": "ashfall/acts/act05",
+      "id": "a05",
+      "start": 63.1,
+      "end": 70.6
+    },
+    {
+      "scene": "ashfall/acts/act06",
+      "id": "a06",
+      "start": 70.6,
+      "end": 85.6
+    },
+    {
+      "scene": "ashfall/acts/act07",
+      "id": "a07",
+      "start": 85.6,
+      "end": 100.6
+    },
+    {
+      "scene": "ashfall/acts/act08",
+      "id": "a08",
+      "start": 100.6,
+      "end": 117.5
+    },
+    {
+      "scene": "ashfall/acts/act09",
+      "id": "a09",
+      "start": 117.5,
+      "end": 132.5
+    },
+    {
+      "scene": "ashfall/acts/act10",
+      "id": "a10",
+      "start": 132.5,
+      "end": 147.5
+    },
+    {
+      "scene": "ashfall/acts/act11",
+      "id": "a11",
+      "start": 147.5,
+      "end": 162.5
+    },
+    {
+      "scene": "ashfall/acts/act12",
+      "id": "a12",
+      "start": 162.5,
+      "end": 196.2
+    },
+    {
+      "scene": "ashfall/acts/act13",
+      "id": "a13",
+      "start": 196.2,
+      "end": 212.6
+    }
+  ],
+  "transitions": []
+}
