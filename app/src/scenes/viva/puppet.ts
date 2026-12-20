@@ -23,6 +23,9 @@ export function puppet(k:Kit):Take{
   for(let i=0;i<4;i++){const f=group(hand,-1.6+i*1.06,1.9,2.2);f.rotation.x=.5;k.brick(f,skin,[0,-.9,0],[.9,2,1]);}
   const th=group(hand,-2.5,2,.6);th.rotation.z=-.5;k.brick(th,skin,[0,-.8,0],[.9,1.8,1]);
   k.brick(hand,0x5b3e22,[0,.4,0],[7,.3,.4]);k.brick(hand,0x5b3e22,[0,.4,0],[.4,.3,5]);
+  // the audience that used to cheer him, now laughing in the stalls
+  const seats:{p:V3,yaw:number,scale:number}[]=[];for(let r=0;r<3;r++)for(let i=-7;i<=7;i++)if(abs(i)>1-r&&ran(i*3.3+r*7)>.2)seats.push({p:[i*1.5+(r%2)*.7,-1-r*.2,7.4+r*1.6],yaw:PI,scale:.95+.15*ran(i+r*5)});
+  k.crowd(k.root,seats,(t,i)=>{const m=i%3,p=m===0?POSES.cheer(t*1.1+i,.7):m===1?POSES.wave(t+i):POSES.stand(t+i);p.body=[0,0,.07*sin(beat(t)*PI+i)];p.head=[-.3,.2*sin(t*.7+i),0];return p;});
   const ropes=[0,1,2].map(()=>k.rope(k.root,0xcfc6b0,.03,0));
   const fallen=group(k.root);const cr=k.crown(fallen,1);cr.scale.setScalar(.085*1.8);
   const l1=k.lyric(k.root,26,['JUST A PUPPET','ON A LONELY STRING'],{font:0,fill:0xfff3cf,edge:0x2a0c04,glow:1.1,depth:.25,fit:11,lead:1.5,accent:{2:0xffd35a,5:0xff5a4a}});l1.node.position.set(-5.6,8.4,-5);l1.node.rotation.y=.25;
@@ -32,10 +35,10 @@ export function puppet(k:Kit):Take{
   k.stage?.fx.field(PK.DUST,300,[24,14,10],[1,.9,.7],.9,.05);
   const c26=cue(26),c27=cue(27),CUT1=c26[5]-.05,SLIP=c27[7]-.1,DROP=138.75;
   const view=track([
-    [131.0, 0,3.4,13,       0,7,-2,        52,0],
-    [132.6, -1.2,3.0,9.5,   0,6,-2,        50,.01],
-    [134.0, 1.2,2.8,7.6,    0,5.4,-2,      48,-.015],
-    [135.8, 2,3.2,7,        0,5.2,-2,      46,0],
+    [131.0, 0,1.7,16.5,     0,5.6,-2,      56,0],
+    [132.6, -3.4,1.5,14,    0,5.8,-2,      52,.02],
+    [134.0, 1.2,2.4,9.4,    0,5.4,-2,      48,-.015],
+    [135.8, 3.4,3.4,7.4,    .6,5.4,-2,     46,0],
     [137.6, 0,3.6,7.4,      0,5,-2,        46,.01],
     [138.7, 0,2.6,6.4,      0,2.2,-1.6,    42,0],
     [139.9, .3,1.3,2.2,     .2,.5,-.4,     36,0]],.8);

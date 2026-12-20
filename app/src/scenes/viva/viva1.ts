@@ -67,7 +67,7 @@ export function viva1(k:Kit):Take{
     [207.2, 0.6,4.6,-64, 0,8.6,-86, 52,0],
     [209.3, 0,3.2,-72, 0,7.8,-86, 54,0]],.5);
   const sky={...lerpLook(golden,noon,.45),fogDensity:.0028,hemi:2.4};
-  return {door:5,look:()=>sky,lens:view,
+  return {door:6,look:()=>sky,lens:view,
     play(t){
       const z=kz(t),p=POSES.run(beat(t)/2);p.armR=[-2.7+.3*sin(beat(t)*PI),0,.5];p.armL=[-2.7-.3*sin(beat(t)*PI),0,-.5];p.head=[-.25,0,0];
       k.hasCrown(false);k.hasBroom(false);
