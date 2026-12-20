@@ -1,0 +1,146 @@
+{
+ "project": "viva",
+ "title": "VIVA | Viva La Vida",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 60,
+ "audio": "audio/film.wav",
+ "trimToTimeline": true,
+ "entries": [
+  {
+   "id": "dawn",
+   "scene": "viva/film",
+   "start": 0,
+   "end": 14.3
+  },
+  {
+   "id": "rule",
+   "scene": "viva/film",
+   "start": 13.8,
+   "end": 20.8
+  },
+  {
+   "id": "alone",
+   "scene": "viva/film",
+   "start": 20.4,
+   "end": 28.0
+  },
+  {
+   "id": "parade",
+   "scene": "viva/film",
+   "start": 27.6,
+   "end": 41.9
+  },
+  {
+   "id": "dice",
+   "scene": "viva/film",
+   "start": 41.3,
+   "end": 55.3
+  },
+  {
+   "id": "key",
+   "scene": "viva/film",
+   "start": 54.9,
+   "end": 69.7
+  },
+  {
+   "id": "bells",
+   "scene": "viva/film",
+   "start": 69.3,
+   "end": 77.3
+  },
+  {
+   "id": "mirror",
+   "scene": "viva/film",
+   "start": 76.9,
+   "end": 80.7
+  },
+  {
+   "id": "field",
+   "scene": "viva/film",
+   "start": 80.3,
+   "end": 84.0
+  },
+  {
+   "id": "explain",
+   "scene": "viva/film",
+   "start": 83.6,
+   "end": 88.0
+  },
+  {
+   "id": "honest",
+   "scene": "viva/film",
+   "start": 87.5,
+   "end": 94.4
+  },
+  {
+   "id": "world",
+   "scene": "viva/film",
+   "start": 93.9,
+   "end": 98.7
+  },
+  {
+   "id": "storm",
+   "scene": "viva/film",
+   "start": 98.3,
+   "end": 110.5
+  },
+  {
+   "id": "wind",
+   "scene": "viva/film",
+   "start": 110.1,
+   "end": 117.6
+  },
+  {
+   "id": "glass",
+   "scene": "viva/film",
+   "start": 117.2,
+   "end": 125.3
+  },
+  {
+   "id": "plate",
+   "scene": "viva/film",
+   "start": 124.9,
+   "end": 131.5
+  },
+  {
+   "id": "puppet",
+   "scene": "viva/film",
+   "start": 131.1,
+   "end": 139.8
+  },
+  {
+   "id": "bells2",
+   "scene": "viva/film",
+   "start": 139.4,
+   "end": 146.6
+  },
+  {
+   "id": "mirror2",
+   "scene": "viva/film",
+   "start": 146.2,
+   "end": 153.0
+  },
+  {
+   "id": "peter",
+   "scene": "viva/film",
+   "start": 152.9,
+   "end": 160.9
+  },
+  {
+   "id": "fall",
+   "scene": "viva/film",
+   "start": 160.5,
+   "end": 168.0
+  },
+  {
+   "id": "deep",
+   "scene": "viva/film",
+   "start": 167.6,
+   "end": 181.9
+  }
+ ],
+ "transitions": []
+}
