@@ -3,6 +3,7 @@
 // shares the same geography: forum + mosaic (0, 10), temple to the north, stoas east / west, the aqueduct across the
 // south edge of the forum (z = 70), the cardo running south down to the harbour, the amphitheatre to the east, Milo's
 // workshop tower to the west, tile-roofed houses everywhere else, and the volcano far to the north (coarse grid).
+import { wordCells } from '../../../engine/voxel/core/font';
 import { Grid } from '../../../engine/voxel/core/grid';
 import { B } from '../../../engine/voxel/core/blocks';
 import { clamp, fbm2, hash2, hash3, rng, smooth, type V3 } from '../../../engine/voxel/core/math';
@@ -16,6 +17,8 @@ export const ARENA = { cx: 150, cz: -6, rx: 46, rz: 38 };
 export const WORKSHOP = { x0: -84, z0: 18, x1: -68, z1: 34, roofY: 0 };
 export const VOLCANO = { cx: 0, cz: -560, r: 330, h: 250, scale: 6 };
 export const SEA_Z = 214;
+/** city gate over the lower avenue: its south face carries the word WALLS */
+export const GATE = { z0: 112, z1: 114, hx: 17, arch: 6, crown: 18, top: 28, y0: 10 };
 
 export const b = (n: string) => { const id = B[n]; if (id === undefined) throw new Error(`block ${n}`); return id; };
 const flat = (x: number, z: number, x0: number, z0: number, x1: number, z1: number, blend: number) =>
@@ -443,6 +446,23 @@ function volcano(far: Grid) {
 }
 
 let cached: Vesper | null = null;
+function gate(g: Grid) {
+  const G = GATE, y0 = G.y0, C = wordCells('WALLS', 'block'), lx = -Math.floor(C.width / 2), letter = new Set(C.cells.map(([c, r]) => `${lx + c},${y0 + G.crown + 2 + r}`));
+  for (let x = -G.hx; x <= G.hx; x++) for (let z = G.z0; z <= G.z1; z++) {
+    const ax = Math.abs(x), open = ax <= G.arch ? (ax <= 3 ? 11 : ax === 4 ? 10 : ax === 5 ? 9 : 7) : -1;
+    for (let y = ground(x, z) - 1; y <= y0 + G.top; y++) {
+      if (y > ground(x, z) && y <= y0 + open) continue;
+      const h = hash3(x >> 1, y >> 1, z);
+      let id = y === y0 + G.crown || y === y0 + G.top ? b('smooth_sandstone') : h < 0.5 ? b('smooth_sandstone') : h < 0.8 ? b('cut_sandstone') : b('sandstone');
+      if (z === G.z1 && letter.has(`${x},${y}`)) id = b('red_terracotta');
+      if (ax === G.arch + 1 && y <= y0 + 8) id = b('quartz_pillar');
+      g.set(x, y, z, id);
+    }
+    if ((x + 100) % 2 === 0) g.set(x, y0 + G.top + 1, z, b('cut_sandstone'));
+  }
+  for (const z of [G.z0 - 1, G.z1 + 1]) for (let x = -G.hx; x <= G.hx; x++) g.set(x, y0 + G.crown, z, b('smooth_sandstone_slab'), 1);
+}
+
 export function buildVesper(): Vesper {
   if (cached) return cached;
   const V: Vesper = { g: new Grid('vesper'), far: new Grid('volcano'), houses: [], lanterns: [], mosaic: [], awnings: [], trees: [] };
@@ -454,6 +474,7 @@ export function buildVesper(): Vesper {
   workshop(V.g, V);
   amphitheatre(V.g, V);
   streets(V.g, V);
+  gate(V.g);
   harbour(V.g, V);
   volcano(V.far);
   cached = V;
