@@ -29,7 +29,7 @@ const wallZ = (t: number) => { if (t <= WALL[0]![0]) return -1e3; for (let i = 1
 const IMPACTS: number[] = [];
 const shake = (t: number) => { let s = 0; for (const ti of IMPACTS) if (t > ti && t < ti + 0.7) s += Math.exp(-(t - ti) * 6); return Math.min(2.2, s) + smooth(T_ERUPT, T_ERUPT + 0.3, t) * 0.25; };
 const backOut = (u: number) => { const x = clamp(u) - 1; return 1 + 2.4 * x * x * x + 1.4 * x * x; };
-const DARK: Look = { ...ASH, zenith: [0.02, 0.02, 0.024], mid: [0.05, 0.045, 0.045], horizon: [0.2, 0.1, 0.06], light: [0.5, 0.42, 0.38], hemi: 0.5, fog: [0.13, 0.12, 0.12], blockLight: [1, 0.5, 0.22], emisGain: 3.2 } as Look;
+const DARK: Look = { ...ASH, zenith: [0.02, 0.02, 0.024], mid: [0.05, 0.045, 0.045], horizon: [0.95, 0.3, 0.07], glow: [1.2, 0.4, 0.1], light: [0.5, 0.42, 0.38], hemi: 0.5, fog: [0.13, 0.12, 0.12], blockLight: [1, 0.5, 0.22], emisGain: 3.2, post: { ...ASH.post, bloom: 0.8, bloomThreshold: 0.9, halation: 0.3, grade: { lift: [0.006, 0.002, 0.0], gamma: [0.96, 0.98, 1.0], gain: [1.08, 0.98, 0.92], saturation: 1.3 } as any } } as Look;
 const K: CamKey[] = [
   { t: T0, p: [150, FY + 42, -4], l: [0, -1.5, 0], fov: 50 },
   { t: 87.1, p: [74, 74, -52], l: [-2.15, -0.52, 0], fov: 56 },
@@ -118,13 +118,13 @@ export default class Act07 extends AshStage {
     for (let y = 0; y < PH; y++) { const R = rad(y) + 2; for (let x = -Math.ceil(R); x <= R; x++) for (let z = -Math.ceil(R); z <= R; z++) {
       const r = Math.hypot(x, z), rr = rad(y) + (hash2(x + y * 3, z - y * 7, 9) - 0.5) * 3.4 + Math.sin(y * 0.8 + Math.atan2(z, x) * 3) * 1.2;
       if (r > rr || r < rr - 2.2) continue;
-      const sh = hash2(x * 5 + y, z * 3 - y, 4), hot = y < 16 && sh > 0.45 + y * 0.03;
-      plume.set(x, y, z, hot ? (sh > 0.8 ? B.shroomlight! : B.orange_concrete ?? B.shroomlight!) : sh > 0.72 ? B.white_concrete! : sh > 0.3 ? B.light_gray_concrete! : B.gray_concrete!);
+      const sh = hash2(x * 5 + y, z * 3 - y, 4), hot = y < 34 && sh > 0.3 + y * 0.018;
+      plume.set(x, y, z, hot ? (sh > 0.8 ? B.shroomlight! : B.orange_concrete ?? B.shroomlight!) : sh > 0.78 ? B.light_gray_concrete! : sh > 0.35 ? B.gray_concrete! : B.black_concrete ?? B.gray_concrete!);
     } }
     const riseT = (y: number) => T_ERUPT - 0.05 + Math.pow(y / PH, 0.8) * 1.5;
     const pp = this.addPiece((t) => ({ p: [PL[0], PL[1], PL[2]], q: [0, Math.sin(t * 0.03), 0, Math.cos(t * 0.03)], s: PS }));
     this.addGrid(plume, { parent: pp.group, constLight: [15, 15], castShadow: false, span: (x, y, z) => [riseT(y) + hash2(x, z, 3) * 0.2, 1e7] });
-    for (let i = 0; i < 46; i++) { const y = (i / 46) * PH; this.fx.burst([PL[0] + (hash2(i, 1, 2) - 0.5) * 110, PL[1] + y * PS, PL[2] + 50], riseT(y), 8, PK.CLOUD, { speed: 26, dir: [0, 1, 0.3], spread: 0.9, life: 4, size: 52, col: [0.8, 0.76, 0.74], gain: 0.8, jitter: 0.4 }); }
+    for (let i = 0; i < 46; i++) { const y = (i / 46) * PH; this.fx.burst([PL[0] + (hash2(i, 1, 2) - 0.5) * 110, PL[1] + y * PS, PL[2] + 50], riseT(y), 8, PK.CLOUD, { speed: 26, dir: [0, 1, 0.3], spread: 0.9, life: 4, size: 52, col: [0.75, 0.4, 0.24], gain: 0.8, jitter: 0.4 }); }
     for (let i = 0; i < 30; i++) this.fx.burst([PL[0] + (hash2(i, 5, 2) - 0.5) * 60, PL[1] + 10, PL[2] + 40], T_ERUPT + i * 0.24, 30, PK.EMBER, { speed: 150, dir: [0, 1, 0.1], spread: 0.35, life: 3.2, size: 6, col: [1, 0.45, 0.12], gain: 5, jitter: 0.2 });
 
     // ---- bombs: glowing boulders lobbed over the temple into the town
@@ -144,12 +144,12 @@ export default class Act07 extends AshStage {
     }
 
     // ---- the wall of dust: far over the hills first, then down the forum, dark, with embers in its face
-    for (let i = 0; i < 60; i++) { const u = i / 60, tt = T_ERUPT + 0.3 + u * 1.6; this.fx.burst([(hash2(i, 1, 40) - 0.5) * 420, 30 + hash2(i, 2, 40) * 50, lerp(-330, -100, u)], tt, 6, PK.CLOUD, { speed: 22, dir: [0, 0.3, 1], spread: 0.5, life: 9, size: 60, col: [0.9, 0.86, 0.82], gain: 0.9, jitter: 0.3 }); }
+    for (let i = 0; i < 60; i++) { const u = i / 60, tt = T_ERUPT + 0.3 + u * 1.6; this.fx.burst([(hash2(i, 1, 40) - 0.5) * 420, 30 + hash2(i, 2, 40) * 50, lerp(-330, -100, u)], tt, 6, PK.CLOUD, { speed: 22, dir: [0, 0.3, 1], spread: 0.5, life: 9, size: 60, col: [0.85, 0.5, 0.3], gain: 0.9, jitter: 0.3 }); }
     for (let tt = 93.9; tt < 101.3; tt += 0.085) {
       const z = wallZ(tt), n = Math.round(tt * 100);
       for (let k = 0; k < 15; k++) {
         const x = (k - 7) * 10 + (hash2(n, k, 41) - 0.5) * 8, hy = hash2(n, k, 42), y = FY + 2 + hy * hy * 74;
-        this.fx.burst([x, y, z - 14 - hy * 10], tt, 3, PK.CLOUD, { speed: 3, dir: [0, 0.5, 1], spread: 0.45, life: 5.5, size: 15 + y * 0.3, col: hash2(n, k, 46) < 0.3 ? [0.5, 0.46, 0.43] : [1.0, 0.95, 0.9], gain: 1.0, jitter: 0.09 });
+        this.fx.burst([x, y, z - 14 - hy * 10], tt, 3, PK.CLOUD, { speed: 3, dir: [0, 0.5, 1], spread: 0.45, life: 5.5, size: 15 + y * 0.3, col: hash2(n, k, 46) < 0.3 ? [0.42, 0.24, 0.17] : [1.0, 0.44 + hy * 0.16, 0.16 + hy * 0.2], gain: 1.0, jitter: 0.09 });
       }
       for (let k = 0; k < 5; k++) this.fx.burst([(hash2(n, k, 47) - 0.5) * 100, FY + 1 + hash2(n, k, 48) * 12, z - 2], tt, 4, PK.BIT, { speed: 16, dir: [0, 0.7, 1], spread: 0.5, life: 1.6, size: 0.8, col: [0.3, 0.29, 0.28], gain: 1, jitter: 0.08 });
       for (let k = 0; k < 4; k++) this.fx.burst([(hash2(n, k, 44) - 0.5) * 110, FY + 1 + hash2(n, k, 45) * 22, z - 1], tt, 5, PK.EMBER, { speed: 9, dir: [0, 0.5, 1], spread: 0.6, life: 1.5, size: 0.3, col: [1, 0.5, 0.16], gain: 6, jitter: 0.08 });
@@ -165,7 +165,8 @@ export default class Act07 extends AshStage {
   private kidZ(t: number) { return Math.max(12, Math.min(60.5, camTrack(K, t).p[2]! - lerp(11, 7, smooth(94.4, 96, t)))); }
   protected override update(t: number) {
     const U = this.U;
-    U.uWorldSat.value = lerp(0.12, 0.3, smooth(T_ERUPT, T_ERUPT + 0.4, t)); U.uMemOut.value.setRGB(0.78, 0.79, 0.82);
+    U.uWorldSat.value = lerp(0.12, 0.08, smooth(T_ERUPT, T_ERUPT + 0.4, t)); U.uMemOut.value.setRGB(0.78, 0.79, 0.82);
+    this.fx.u.uSat.value = 1;
     U.uMem.value.set(0, 0, 30300, 30000); U.uMemEdge.value.set(0, 0, 0, 9);
     const z = this.kidZ(t), v = (this.kidZ(t + 0.05) - this.kidZ(t - 0.05)) / 0.1, run = clamp(v / 6), turn = smooth(93.95, 94.4, t), end = smooth(99.0, 99.6, t);
     const ph = z / 2.5, hop = Math.abs(Math.sin(ph * PI * 2)) * 0.16 * run, up = smooth(92.6, 93.3, t) * (1 - turn);
