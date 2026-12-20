@@ -135,7 +135,7 @@ export class Kit {
     this.brick(oh,0x4d4640,[0,8.3,-.2],[9,1.5,9.2]);this.brick(oh,0x3b3530,[0,7.9,5.2],[7,.7,2.2]);
     this.brick(oc,0x8a2f2a,[0,11.2,.1],[9,1.7,5]);this.brick(oc,0x8a2f2a,[2.6,8,2.3],[2,5.4,.6]);
     for(const [a,who] of [[arm,'old'],[part(k,'armR'),'king']] as const){
-      const b=group(a,0,-10.5,-1);b.rotation.x=-.35;if(who==='old')this.broom=b;else{this.broomK=b;b.visible=false;}
+      const b=group(a,0,-10.5,-1);b.rotation.x=-.35;if(who==='old')this.broom=b;else{this.broomK=b;b.visible=false;b.rotation.set(.5,0,.7);}
       this.brick(b,0x8a6238,[0,2,0],[.9,30,.9]);this.brick(b,0x5b3e22,[0,-13.5,0],[5.4,1.6,2]);
       for(let i=-2;i<=2;i++)this.brick(b,i%2?0xd9b45a:0xc79c3f,[i*1.05,-16.6,0],[.9,4.8,1.6]);
     }

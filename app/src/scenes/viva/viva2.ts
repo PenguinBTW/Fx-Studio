@@ -26,7 +26,7 @@ export function viva2(k:Kit):Take{
   const l2=k.lyric(k.root,41,['I KNOW SAINT PETER','WON\'T CALL MY NAME'],{...st,fill:0xffffff,edge:0x18244e,fit:17,accent:{2:0xffd35a,3:0xffd35a}});l2.node.position.set(-6,G+13,-113);l2.node.rotation.y=.35;
   const l3=k.lyric(k.root,42,['NEVER AN','HONEST WORD'],{...st,fit:14,depth:.5,accent:{2:0xffd35a}});l3.node.position.set(0,G+7.6,SZ-9);
   const l4=k.lyric(k.root,43,['BUT THAT WAS WHEN','I RULED THE WORLD'],{...st,fit:50,depth:.8,edge:0x3a0c04,accent:{5:0xffd35a,7:0xffd35a}});l4.node.position.set(-7,G+17.5,-128);
-  const TURN=215.2,BROOM=217.5;
+  const TURN=215.2,BROOM=216.9;
   const view=track([
     [208.8, 0,3.2,-70.4,          0,7.8,GATE,          54,0],
     [210.6, 1.4,3,-80,           0,G+6,-109,          54,.01],
@@ -34,7 +34,8 @@ export function viva2(k:Kit):Take{
     [214.0, 4,G+2.4,-92,         -12,G+11,-114,       56,.02],
     [215.8, 1.6,G+1.7,-95.2,     0,G+1.9,SZ,          44,-.01],
     [216.5, -.5,G+1.6,-95.5,     0,G+1.8,SZ,          42,0],
-    [217.7, .6,G+4.5,-91,        0,G+6,SZ-7,          52,.01],
+    [217.3, -.2,G+1.7,-95.2,     0,G+1.5,SZ,          46,0],
+    [218.0, .6,G+4.5,-91,        0,G+6,SZ-7,          52,.01],
     [219.2, .3,G+6,-89.6,        0,G+7.6,SZ-8,        54,0],
     [220.8, 0,G+8,-88.6,        0,G+9.5,-112,          56,0],
     [223.8, 0,G+15,-90.5, 0,G+12.5,-116, 58,0]],.7);
@@ -44,12 +45,12 @@ export function viva2(k:Kit):Take{
       const run=t<stopAt,z=max(SZ,kz(t)),turn=s(TURN,TURN+.6,t),p=run?POSES.run(beat(t)/2):t>219?POSES.dance(beat(t)/2):POSES.stand(t);
       if(run){p.armR=[-2.7+.3*sin(beat(t)*PI),0,.5];p.armL=[-2.7-.3*sin(beat(t)*PI),0,-.5];}
       else if(t<TURN){p.head=[-.4,.5*s(213,213.6,t),0];p.armR=[-.2,0,.25];}
-      else if(t<219){const take=s(BROOM-.5,BROOM,t);p.armR=[-1.3*take,0,.2];p.head=[.15*(1-take),0,0];}
+      else if(t<219){const take=s(BROOM-.5,BROOM,t);p.armR=[-.5*take,0,.2+.7*take];p.head=[.15*(1-take),0,0];}
       k.hasCrown(false);k.hasBroom(false,t>=BROOM);
       k.hero('king',t,[0,gy(0,z),z],p,PI-PI*turn,1.1,'smile',true,.6);
-      const kidF=s(215.8,217.3,t),kzz=mix(SZ+9,SZ+1.4,kidF),q=kidF<1?POSES.run(beat(t)/2):POSES.cheer(t);if(kidF<1||t<BROOM){q.armR=[-1.5,0,0];}
+      const kidF=s(215.6,216.7,t),kzz=mix(SZ+9,SZ+1.4,kidF),q=kidF<1?POSES.run(beat(t)/2):POSES.cheer(t);if(kidF<1||t<BROOM){q.armR=[-1.5,0,0];}
       kid(t,[.5,gy(.5,kzz),kzz],q,PI,.62,'smile');
-      if(abs(t-BROOM)<.009)k.spark([0,G+1.6,SZ+.6],t,1,[1,.85,.4],120);
+      if(abs(t-BROOM)<.009)k.spark([.3,G+.9,SZ+.8],t,.5,[1,.85,.4],50);
       const down=s(211.4,213.2,t);stair.position.y=mix(G+70,G,1-(1-down)**3);shaft.visible=t>211.4&&t<220;(shaft.material as any).opacity=.1*down*(1-s(218,220,t));
       const cp=view(t).p;
       for(let i=0;i<520;i++){const a=ran(i*2.3)*PI*2,r=3+ran(i*5.1)*30,d=s(209.2+ran(i*7)*2.5,213+ran(i*7)*2.5,t),ring=s(219.4,221.6,t),
