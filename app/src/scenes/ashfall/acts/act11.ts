@@ -196,7 +196,7 @@ export default class Act11 extends Act10 {
       p = [GX + lerp(-2.5, 0, u), lerp(3, 36, u * u), z + lerp(8, 30, u)]; l = [lerp(GX, 0, u), lerp(4, 130, u), lerp(z - 40, -560, u)]; fov = lerp(60, 55, u); sExt = 110;
     } else {                           // E: two small figures, the tile held up into the sun
       const u = smooth(T_SUN, T_END + 0.5, t);
-      p = [GX + lerp(1.6, 0.4, u), lerp(1.3, 1.7, u), Z_STOP + lerp(4.6, 3.6, u)]; l = [GX, lerp(4.6, 5.6, u), Z_STOP - 20]; fov = 48; sAt = [GX, 1, Z_STOP]; sExt = 40;
+      p = [GX + lerp(1.6, 0.4, u), lerp(1.3, 1.7, u), z + lerp(6.2, 5.0, u)]; l = [GX, lerp(4.4, 5.4, u), z - 20]; fov = 48; sAt = [GX, 1, Z_STOP]; sExt = 40;
     }
     return { p, l, fov, shadowAt: sAt, shadowExt: sExt, aperture: 0, far: 1600 };
   }
